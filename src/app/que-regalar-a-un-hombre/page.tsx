@@ -4,8 +4,8 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import HombreClient from './HombreClient';
 
 export const metadata: Metadata = {
-  title: 'Regalos para Hombres 【2026】 ¿Qué Regalar a un Hombre? +60 Ideas Originales (Desde 12€)',
-  description: '¿Qué regalar a un hombre que tiene de todo? Ranking con +60 regalos originales para hombres (novio, padre o amigo) desde 12€: gadgets, motor, café, Black Friday y reacondicionados Amazon 4.5★+.',
+  title: 'Regalos para Hombres (2026): +60 Ideas Originales desde 12€',
+  description: '¿Qué regalar a un hombre que tiene de todo? Top +60 regalos originales para novio, padre o amigo desde 12€: gadgets, motor, café, gaming y ofertas Amazon 4.5★+.',
   keywords: [
     'regalos para hombres',
     'regalos para hombre',

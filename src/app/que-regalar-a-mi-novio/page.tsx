@@ -4,8 +4,8 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import NovioClient from './NovioClient';
 
 export const metadata: Metadata = {
-  title: 'Un Buen Regalo para mi Novio: ¿Qué Regalar? 【2026】 Ideas de Regalos Originales',
-  description: '¿Buscas un buen regalo para tu novio? Descubre qué regalarle con ideas de regalos originales para cumpleaños, aniversario o Navidad: tecnología, gadgets y estilo.',
+  title: 'Qué Regalar a mi Novio (2026): +50 Ideas Originales desde 12€',
+  description: '¿No sabes qué regalar a tu novio? Top +50 regalos originales para cumpleaños, aniversario o Navidad desde 12€: gadgets, gaming, perfumes y planes (4.5★+).',
   keywords: [
     'un buen regalo para mi novio',
     'regalo para mi novio',

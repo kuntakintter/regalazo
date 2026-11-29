@@ -4,8 +4,8 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import Under20Client from './Under20Client';
 
 export const metadata: Metadata = {
-  title: 'Un Buen Regalo por Menos de 20€ 【2026】 Ideas de Regalos Baratos y Originales',
-  description: '¿Buscas un buen regalo por menos de 20 euros? Descubre nuestra selección de regalos baratos y originales, detalles económicos y sorpresas para amigo invisible.',
+  title: 'Regalos por Menos de 20€ (2026): +60 Ideas Baratas y Top',
+  description: '¿Buscas un regalo barato por menos de 20 euros? Top +60 ideas originales y detalles económicos (4.5★+ en Amazon) para amigo invisible, cumpleaños y Navidad.',
   keywords: [
     'un buen regalo por menos de 20 euros',
     'regalo barato menos de 20 euros',

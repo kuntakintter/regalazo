@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 
 export const metadata: Metadata = {
-  title: 'Un Buen Regalo 🗳️ Votación de Regalos en Grupo por WhatsApp: Elegir Regalo entre Amigos',
+  title: 'Votar Regalo en Grupo por WhatsApp (Gratis y Sin Registro)',
   description:
-    '¿Caos en el grupo de WhatsApp para decidir qué regalar? Selecciona tus ideas favoritas, comparte el enlace único y votad en tiempo real el regalo ganador. Gratis y sin registro.',
+    '¿Caos en WhatsApp para elegir regalo en grupo? Selecciona hasta 6 ideas, comparte un enlace único y votad el regalo ganador en 1 clic. 100% gratis.',
   keywords: [
     'votar regalo en grupo por whatsapp',
     'elegir regalo en grupo por whatsapp',

@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 
 export const metadata: Metadata = {
-  title: 'Un Buen Regalo 🎅 Carta a Papá Noel 2026 Online: Escribir, Rellenar e Imprimir Gratis',
-  description: 'Escribe tu carta mágica a Papá Noel online con buzón mágico al Polo Norte. Catálogo con más de 370 juguetes: LEGO, coches eléctricos, minimotos, quads, patinetes, gaming y cascos de seguridad.',
+  title: 'Carta a Papá Noel 2026 Online Gratis: Escribir e Imprimir',
+  description: 'Escribe tu carta mágica a Papá Noel online gratis y envíala al buzón del Polo Norte. Catálogo con +370 juguetes: LEGO, coches eléctricos, minimotos y más.',
   keywords: [
     'escribir carta a papa noel online gratis',
     'carta a papa noel online',

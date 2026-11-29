@@ -18,8 +18,8 @@ import AnalyticsAndSeoBooster from '@/components/AnalyticsAndSeoBooster';
 import { getHreflangAlternates, I18N_SEO_ROUTES } from '@/lib/i18nRoutes';
 
 export const metadata: Metadata = {
-  title: 'Un Buen Regalo 【2026】 ¿Qué Regalar? Ideas y Regalos Originales',
-  description: '¿No sabes qué regalar? Descubre en Un Buen Regalo ideas de regalo originales para bebés, niños, jóvenes y adultos con votación en grupo por WhatsApp.',
+  title: 'Un Buen Regalo (2026): ¿Qué Regalar? +500 Ideas Originales',
+  description: '¿No sabes qué regalar? Compara +500 regalos originales (4.5★+ en Amazon) por edad, precio y aficiones + votación en grupo gratis por WhatsApp.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

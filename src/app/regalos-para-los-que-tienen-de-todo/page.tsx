@@ -4,8 +4,8 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import TienenDeTodoClient from './TienenDeTodoClient';
 
 export const metadata: Metadata = {
-  title: 'Un Buen Regalo para los que Tienen de Todo 【2026】 Ideas de Regalos que Sorprenden',
-  description: '¿Buscas un buen regalo para quien ya lo tiene todo? Descubre regalos originales, gadgets insólitos y sorpresas que nadie se espera.',
+  title: 'Regalos para los que Tienen de Todo (2026): +40 Ideas Top',
+  description: '¿Qué regalar a quien ya lo tiene todo? Top +40 regalos originales, gadgets insólitos, experiencias y detalles sorprendentes (4.5★+ en Amazon) que nadie espera.',
   keywords: [
     'un buen regalo para quien tiene de todo',
     'regalo para quien tiene de todo',

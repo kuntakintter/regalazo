@@ -674,7 +674,9 @@ export function getLocalizedAgeFilterMeta(
           : `Niña de ${yr} Años`;
       const altWord = isBoy ? 'niño y chico' : 'niña y chica';
       const title = applyCurrencyDisplay(
-        `Regalos para ${personWord} 【${year}】 Top 15 Ideas y Juguetes Originales`,
+        yr === 1
+          ? `Regalos Bebé ${isBoy ? 'Niño' : 'Niña'} 1 Año (${year}): Top 25 Montessori`
+          : `Regalos ${isBoy ? 'Niño' : 'Niña'} ${yr} Años (${year}): Top 25 Ideas desde 12€`,
         targetCurrency
       );
       const h1 = applyCurrencyDisplay(
@@ -708,7 +710,7 @@ export function getLocalizedAgeFilterMeta(
     }
 
     const title = applyCurrencyDisplay(
-      `Un Buen Regalo: ${routeMeta.label} (${baseAgeLabel}) 【${year}】 Top Ideas`,
+      `${routeMeta.label} para ${baseAgeLabel} (${year}): Top Ideas`,
       targetCurrency
     );
     const h1 = applyCurrencyDisplay(
@@ -762,18 +764,18 @@ export function getLocalizedAgeFilterMeta(
     const tagline = `${combinedLabel} · ${ui.verifiedCatalogNote}`;
     const title =
       yr === 1
-        ? `Best Gifts for 1 Year Old (${isBoy ? 'Baby Boys' : 'Baby Girls'} & 1st Birthday ${year}) — TopMontessori & Toys`
-        : `Best Gifts for a ${targetNoun} 【${year}】 Top 10 Toys & Gift Ideas | ${ui.brandName}`;
+        ? `Best Gifts for 1-Year-Old ${isBoy ? 'Baby Boys' : 'Baby Girls'} (${year}): Top 25 Toys`
+        : `Best Gifts for ${yr}-Year-Old ${isBoy ? 'Boys' : 'Girls'} (${year}): Top 25 Ideas`;
     const h1 =
       yr === 1
         ? `Best Gifts for 1-Year-Old ${isBoy ? 'Baby Boys' : 'Baby Girls'} & 1st Birthday (${year})`
         : `Best ${combinedLabel} (${year}): Top-Rated Ideas & Comparison`;
     const description =
       yr === 1
-        ? `What are the best gifts for a 1 year old? Compare 25+ top-rated 1st birthday gifts & Montessori toys for 1-year-old ${isBoy ? 'baby boys' : 'baby girls'} with 4.5★+ verified Amazon reviews.`
-        : `Looking for the best gift Ideas for a ${targetNoun.toLowerCase()}? Compare top-rated ${year} toys, tech, games & birthday presents with 4.5★+ verified Amazon reviews.`;
+        ? `What are the best gifts for a 1-year-old ${isBoy ? 'boy' : 'girl'}? Compare 25+ top-rated 1st birthday & Montessori toys from $11 with 4.6★+ Amazon reviews.`
+        : `Looking for the best gifts for a ${targetNoun.toLowerCase()}? Compare 25+ top-rated ${year} toys, tech, games & birthday ideas with 4.6★+ Amazon reviews.`;
     return {
-      title: yr === 1 ? `Best Gifts for 1 Year Old (${isBoy ? 'Baby Boys' : 'Baby Girls'} & 1st Birthday ${year}) | Top Montessori & Toys` : title,
+      title,
       socialTitle: `${routeMeta.icon} ${combinedLabel} | ${ui.brandName}`,
       description,
       h1,
@@ -934,7 +936,7 @@ export function getLocalizedPassionHubFilterMeta(
   if (key === 'es' || key === 'es-us') {
     const cleanFilter = applyCurrencyDisplay(filterLabelEs, targetCurrency);
     const title = applyCurrencyDisplay(
-      `Un Buen Regalo: ${cleanFilter} (${hubLabel}) 【${year}】 Top Ideas`,
+      `${cleanFilter} · ${hubLabel} (${year}): Top Ideas Regalo`,
       targetCurrency
     );
     const h1 = applyCurrencyDisplay(

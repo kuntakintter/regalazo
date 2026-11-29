@@ -4,8 +4,8 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import MujerClient from './MujerClient';
 
 export const metadata: Metadata = {
-  title: 'Regalos para Mujeres 【2026】 ¿Qué Regalar a una Mujer? +60 Ideas Originales (Desde 12€)',
-  description: '¿Qué regalar a una mujer? Ranking con +60 regalos originales para mujeres (novia, madre, hermana o amiga) desde 12€: cosmética viral, perfumes, relax, cámaras Instax y ofertas Amazon 4.5★+.',
+  title: 'Regalos para Mujeres (2026): +60 Ideas Originales desde 12€',
+  description: '¿Qué regalar a una mujer? Top +60 regalos originales para novia, madre, hermana o amiga desde 12€: cosmética viral, perfumes, relax, Instax y Amazon 4.5★+.',
   keywords: [
     'regalos para mujeres',
     'regalos para mujer',
