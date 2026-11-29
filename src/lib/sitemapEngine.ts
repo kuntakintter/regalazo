@@ -47,12 +47,27 @@ export interface SitemapLocaleDescriptor {
   hreflang: string;
 }
 
+// Focus Googlebot crawl budget on high-converting Tier-1 markets so Google indexes
+// ES/EN/Core-EU fast instead of wasting crawl budget on 20+ low-traffic languages.
+// Secondary languages remain live for manual visitors via the language switcher.
+const CORE_SITEMAP_LOCALE_SLUGS = new Set([
+  'es-us',
+  'en',
+  'en-gb',
+  'fr',
+  'de',
+  'it',
+  'pt',
+]);
+
 export const ALL_SITEMAP_LOCALES: SitemapLocaleDescriptor[] = [
   { localeKey: 'es', hreflang: 'es' },
-  ...Object.values(I18N_SEO_ROUTES).map((r) => ({
-    localeKey: r.slug,
-    hreflang: r.hreflang,
-  })),
+  ...Object.values(I18N_SEO_ROUTES)
+    .filter((r) => CORE_SITEMAP_LOCALE_SLUGS.has(r.slug))
+    .map((r) => ({
+      localeKey: r.slug,
+      hreflang: r.hreflang,
+    })),
 ];
 
 export interface CanonicalRouteSpec {
