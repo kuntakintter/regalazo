@@ -74,6 +74,8 @@ const redirects = [
   '/gtavi /regalos-gta-6 301',
   '/adolescentes-13-a-15-anos /jovenes-13-a-15-anos 301',
   '/votacion-en-grupo /votar 301',
+  '/en/votar /en/group-gift-voting 301',
+  '/en/votar/ /en/group-gift-voting 301',
   '/regalos-15-a-30-euros /regalos-de-15-a-30-euros 301',
   '/regalos-30-a-60-euros /regalos-de-30-a-60-euros 301',
   '/regalos-20-a-50-euros /regalos-de-20-a-50-euros 301',
@@ -136,6 +138,12 @@ function pruneTxtAndRscDirs(dir) {
   }
 }
 pruneTxtAndRscDirs('out');
+// Remove shadowed legacy alternate HTML so Cloudflare Pages executes our 301 redirect instead of serving 200 OK
+for (const shadowed of ['out/en/votar', 'out/en/votar.html']) {
+  if (fs.existsSync(shadowed)) {
+    fs.rmSync(shadowed, { recursive: true, force: true });
+  }
+}
 console.log(
   `🧹 Pruned ${prunedCount} internal RSC .txt files and ${prunedDirs} RSC/empty directories (preserves clean *.html files without trailing-slash 308 redirects).`
 );
