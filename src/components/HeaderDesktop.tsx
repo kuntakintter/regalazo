@@ -329,7 +329,7 @@ export default function HeaderDesktop({
       <nav aria-label={ui.navMenu} className="bg-[#1f2833] text-white border-t border-slate-700/60 shadow-inner">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-3 py-2 text-xs">
-            {/* Botón Destacado: Reacondicionados Certificados Amazon (a la izquierda de Black Friday) */}
+            {/* Botón Destacado: Reacondicionados Certificados Amazon */}
             <Link
               href={localePath('/reacondicionados')}
               className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-950/90 hover:bg-emerald-900 border-2 border-emerald-400 hover:border-emerald-300 text-emerald-200 hover:text-white font-black text-xs tracking-wide transition-all shadow-md shadow-emerald-500/15 whitespace-nowrap shrink-0 hover:scale-105 active:scale-98"
@@ -341,22 +341,6 @@ export default function HeaderDesktop({
             >
               <span className="text-sm leading-none" aria-hidden="true">♻️</span>
               <span>{localeKey === 'es' || localeKey === 'es-us' ? 'Reacondicionados' : 'Refurbished'}</span>
-            </Link>
-
-            {/* Botón Destacado: Black Friday */}
-            <Link
-              href={localePath('/black-friday')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black hover:bg-slate-900 border-2 border-amber-400 hover:border-amber-300 text-amber-300 hover:text-amber-200 font-black text-xs tracking-wide transition-all shadow-md shadow-amber-500/15 whitespace-nowrap shrink-0 hover:scale-105 active:scale-98"
-              title={
-                localeKey === 'es' || localeKey === 'es-us'
-                  ? 'Black Friday 2026 - Ofertas con mayor descuento real'
-                  : 'Black Friday 2026 - Top Verified Real Discounts'
-              }
-            >
-              <span className="inline-flex items-center justify-center px-1 rounded bg-amber-400/20 text-amber-300 font-black text-[11px] leading-none" aria-hidden="true">
-                %
-              </span>
-              <span>{localeKey === 'es' || localeKey === 'es-us' ? 'Ver Black Friday' : 'Black Friday'}</span>
             </Link>
 
             {/* Botón Destacado: Mundo de la Competición */}

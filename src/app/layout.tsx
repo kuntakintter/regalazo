@@ -208,11 +208,11 @@ export default function RootLayout({
       },
       {
         '@type': 'SiteNavigationElement',
-        '@id': 'https://www.unbuenregalo.es/#nav-black-friday',
+        '@id': 'https://www.unbuenregalo.es/#nav-menos-20',
         position: 2,
-        name: 'Ofertas Black Friday 2026',
-        description: 'Buscador en vivo de chollos reales en Amazon ordenados de mayor a menor porcentaje de descuento.',
-        url: 'https://www.unbuenregalo.es/black-friday',
+        name: 'Regalos por Menos de 20€',
+        description: 'Más de 60 ideas de regalos baratos y originales para amigo invisible, cumpleaños y Navidad.',
+        url: 'https://www.unbuenregalo.es/regalos-menos-20-euros',
       },
       {
         '@type': 'SiteNavigationElement',

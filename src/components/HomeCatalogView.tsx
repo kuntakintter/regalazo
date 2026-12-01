@@ -29,8 +29,6 @@ import ThemeAtmosphere from '@/components/ThemeAtmosphere';
 import AmazonLiveSearchCard from '@/components/AmazonLiveSearchCard';
 import AmazonGridDiscoveryCard from '@/components/AmazonGridDiscoveryCard';
 import ChristmasCountdown from '@/components/ChristmasCountdown';
-import BlackFridayCountdown from '@/components/BlackFridayCountdown';
-import BlackFridayPopup from '@/components/BlackFridayPopup';
 import {
   PRODUCTS,
   AGE_CATEGORIES,
@@ -838,7 +836,6 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
       />
 
       <ThemeAtmosphere />
-      <BlackFridayPopup />
 
       <Header
         currentTheme="classic"
@@ -848,59 +845,6 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
       />
 
       <main className="flex-1 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-8 w-full z-10">
-        {/* BLACK FRIDAY SEASON BANNER + LIVE END COUNTDOWN */}
-        <div className="mb-2 sm:mb-4 bg-gradient-to-r from-black via-slate-950 to-black text-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 shadow-xl border-2 border-amber-400 flex flex-row flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-4 relative overflow-hidden">
-          <div className="flex items-center gap-3.5 text-center lg:text-left relative z-10">
-            <span
-              className="hidden sm:flex w-12 h-12 rounded-2xl bg-black text-amber-300 font-black text-2xl items-center justify-center shadow-lg border-2 border-amber-400 shrink-0 select-none"
-              aria-hidden="true"
-            >
-              %
-            </span>
-            <div>
-              <div className="hidden sm:flex items-center justify-center lg:justify-start gap-2 mb-0.5 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded-full bg-black border border-amber-400 text-amber-300 font-black text-[10px] uppercase tracking-wider">
-                  % BLACK FRIDAY 2026
-                </span>
-                <span className="text-xs text-amber-200 font-semibold">
-                  {isEs ? 'Descuentos Reales en Directo · Precios más bajos' : 'Live Real Discounts · Lowest Seller Prices'}
-                </span>
-              </div>
-              <p className="text-sm sm:text-lg font-black text-white">
-                {isEs
-                  ? '¡Black Friday con Miles de Productos Rebajados!'
-                  : 'Black Friday with Thousands of Real Deals!'}
-              </p>
-              <p className="hidden sm:block text-xs text-slate-200 max-w-xl">
-                {isEs
-                  ? 'Ordenados de mayor a menor % de descuento real, con buscador propio, rango de precios, edades y enlaces directos verificados.'
-                  : 'Sorted by biggest real % discount, with custom price range, age & category filters and verified links.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="sm:hidden relative z-10 order-last w-full flex justify-center">
-            <BlackFridayCountdown compact />
-          </div>
-          <div className="hidden sm:flex shrink-0 my-1 lg:my-0 flex-col items-center gap-1 relative z-10">
-            <span className="text-[10px] font-black uppercase tracking-widest text-amber-300">
-              {isEs ? 'EL BLACK FRIDAY TERMINA EN' : 'BLACK FRIDAY ENDS IN'}
-            </span>
-            <BlackFridayCountdown />
-          </div>
-
-          <Link
-            href="/black-friday"
-            className="shrink-0 px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl bg-black hover:bg-slate-900 text-amber-300 hover:text-amber-200 font-black text-xs sm:text-sm shadow-md border-2 border-amber-400 hover:scale-105 transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer relative z-10"
-          >
-            <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-black text-[11px]">
-              %
-            </span>
-            <span>{isEs ? 'Ver Black Friday' : 'View Black Friday'}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </div>
-
         {/* CHRISTMAS SANTA LETTER BANNER + COUNTDOWN */}
         <div className="mb-3 sm:mb-6 bg-gradient-to-r from-[#8a1420] via-[#5c0f18] to-[#0c2217] text-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 shadow-xl border-2 border-amber-400/90 flex flex-row lg:flex-row items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-3.5 text-center lg:text-left">
@@ -1449,31 +1393,24 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
           onApplyRecommendation={handleApplyRecommendation}
         />
 
-        {/* TRENDING DEALS & QUICK BUDGET ACTION BAR (BLACK FRIDAY & CYBER WEEK EDITION) */}
+        {/* TRENDING DEALS & QUICK BUDGET ACTION BAR (NAVIDAD & REYES EDITION) */}
         <section aria-label={ui.rightWingTitle} className="hidden sm:block my-6">
-          <div className="bg-gradient-to-r from-slate-950 via-[#131921] to-slate-950 text-white rounded-3xl p-4 sm:p-5 border-2 border-amber-400 shadow-xl relative overflow-hidden">
+          <div className="bg-gradient-to-r from-slate-950 via-[#131921] to-slate-950 text-white rounded-3xl p-4 sm:p-5 border-2 border-amber-400/80 shadow-xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-black border border-amber-400 text-amber-300 font-black text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-xs animate-pulse">
-                    <span className="inline-flex items-center justify-center px-1 py-0.2 rounded bg-amber-400/20 text-amber-300 font-black text-[11px] leading-none" aria-hidden="true">
-                      %
-                    </span>
-                    <span>{isEs ? 'BLACK FRIDAY · OFERTAS ACTIVAS' : 'BLACK FRIDAY DEALS'}</span>
-                  </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-xs">
-                    <span aria-hidden="true">🔥</span> {ui.rightWingTitle}
+                    <span aria-hidden="true">🎄</span> {isEs ? 'NAVIDAD Y REYES 2026' : 'CHRISTMAS & HOLIDAY 2026'}
                   </span>
-                  <BlackFridayCountdown compact />
                   <span className="text-xs text-amber-300 font-bold">
                     {amazonSiteName} · {activeCurrency}
                   </span>
                 </div>
                 <h2 className="text-base sm:text-lg font-black text-white leading-tight">
                   {isEs
-                    ? 'Especial Black Friday y Navidad: Regalos Top Valorados con Descuentos en Directo'
+                    ? 'Especial Navidad y Amigo Invisible: Regalos Top Valorados con Envío Rápido'
                     : `${ui.leftWingTitle} · ${ui.verifiedCatalogNote}`}
                 </h2>
                 <p className="text-xs text-slate-200 leading-snug">
@@ -1485,11 +1422,11 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
 
               <div className="flex flex-wrap items-center gap-2">
                 <Link
-                  href="/black-friday"
-                  className="px-4 py-2.5 rounded-xl bg-black hover:bg-slate-900 text-amber-300 hover:text-amber-200 font-black text-xs flex items-center gap-1.5 transition-all shadow-md hover:scale-102 active:scale-98 cursor-pointer border-2 border-amber-400"
+                  href={localePath('/navidad')}
+                  className="px-4 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 hover:text-white font-black text-xs flex items-center gap-1.5 transition-all shadow-md hover:scale-102 active:scale-98 cursor-pointer border-2 border-emerald-400"
                 >
-                  <span className="inline-flex items-center justify-center px-1 rounded bg-amber-400/20 text-amber-300 font-black">%</span>
-                  <span>{isEs ? 'Ver Black Friday' : 'View Black Friday'}</span>
+                  <span aria-hidden="true">🎄</span>
+                  <span>{isEs ? 'Ver Especial Navidad' : 'Christmas Hub'}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
                 <button

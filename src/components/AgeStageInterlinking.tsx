@@ -73,12 +73,12 @@ export default function AgeStageInterlinking({
         {/* High-Authority Seasonal & Refurbished Internal Links Cluster */}
         <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <Link
-            href={lPath('/black-friday')}
-            className="p-3 rounded-2xl bg-black hover:bg-slate-900 border-2 border-amber-400 text-amber-300 flex items-center justify-between gap-2 transition-all group"
+            href={lPath('/regalos-menos-20-euros')}
+            className="p-3 rounded-2xl bg-indigo-950 hover:bg-indigo-900 border-2 border-indigo-400 text-indigo-100 flex items-center justify-between gap-2 transition-all group"
           >
             <span className="flex items-center gap-2 text-xs font-black truncate">
-              <span className="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300">%</span>
-              <span className="truncate">Ofertas Black Friday 2026</span>
+              <span>🏷️</span>
+              <span className="truncate">Regalos Menos de 20€ (Amigo Invisible)</span>
             </span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </Link>
@@ -207,12 +207,12 @@ export default function AgeStageInterlinking({
       {/* High-Authority Seasonal & Refurbished Internal Links Cluster */}
       <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         <Link
-          href={lPath('/black-friday')}
-          className="p-3 rounded-2xl bg-black hover:bg-slate-900 border-2 border-amber-400 text-amber-300 flex items-center justify-between gap-2 transition-all group"
+          href={lPath('/regalos-menos-20-euros')}
+          className="p-3 rounded-2xl bg-indigo-950 hover:bg-indigo-900 border-2 border-indigo-400 text-indigo-100 flex items-center justify-between gap-2 transition-all group"
         >
           <span className="flex items-center gap-2 text-xs font-black truncate">
-            <span className="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300">%</span>
-            <span className="truncate">Ofertas Black Friday 2026</span>
+            <span>🏷️</span>
+            <span className="truncate">Regalos Menos de 20€ (Amigo Invisible)</span>
           </span>
           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </Link>
