@@ -112,7 +112,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-clemmy-bloques-blanditos",
-    "title": "Clementoni Clemmy - Bolsa de 24 Bloques Blanditos Sensoriales Lavables",
+    "title": "Clementoni - Baby Clammy, 12 Bloques Blandos y Seguros (14706)",
     "shortTitle": "Clemmy Bloques Blanditos 24pz",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
@@ -120,8 +120,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "0-3",
       "4-6"
     ],
-    "imageUrl": "/images/products/13-clemmy-bloques-1.jpg",
-    "asin": "B0C7HBFQPR",
+    "imageUrl": "https://m.media-amazon.com/images/I/71aEDEJSXqL._AC_UL320_.jpg",
+    "asin": "B0002I0D48",
     "badge": "100% Suave y Seguro"
   },
   {
@@ -141,7 +141,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-lego-city-estacion-policia",
-    "title": "LEGO City - Estación de Policía de 3 Plantas con Coche Patrulla y Helicóptero",
+    "title": "LEGO City Vías 60205",
     "shortTitle": "LEGO City Estación de Policía",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
@@ -149,8 +149,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "4-6",
       "7-9"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/51ogV77Bb2L._AC_SL1000_.jpg",
-    "asin": "B0BF3Z722C",
+    "imageUrl": "https://m.media-amazon.com/images/I/81z44HYIpHL._AC_UL320_.jpg",
+    "asin": "B078K44BP9",
     "badge": "Top Deseo Navidad"
   },
   {
@@ -184,7 +184,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-lego-disney-castillo-frozen",
-    "title": "LEGO Disney - Castillo de Hielo Mágico de Elsa con Olaf y Anna de Frozen",
+    "title": "LEGO Disney Stitch 43249",
     "shortTitle": "LEGO Castillo Hielo Frozen",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
@@ -192,8 +192,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "4-6",
       "7-9"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61YyFlrx3hL._AC_SL1000_.jpg",
-    "asin": "B0DWDGQVLM",
+    "imageUrl": "https://m.media-amazon.com/images/I/71W+EgJPsuL._AC_UL320_.jpg",
+    "asin": "B0CFVZG5TR",
     "badge": "Princesas Disney"
   },
   {
@@ -228,7 +228,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-lego-safari-wildlife",
-    "title": "LEGO Creator 3 en 1 - Animales Salvajes del Safari con Jirafa y León",
+    "title": "LEGO Creator 31058 Mighty Dinosaurs - Juguete para armar",
     "shortTitle": "LEGO Creator Safari 3en1",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
@@ -236,8 +236,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "7-9",
       "10-12"
     ],
-    "imageUrl": "/images/products/79-lego-safari-1.jpg",
-    "asin": "B0CFW1BMCX",
+    "imageUrl": "https://m.media-amazon.com/images/I/8153mG+qVgL._AC_UL320_.jpg",
+    "asin": "B01KJEOCDW",
     "badge": "Novedad"
   },
   {
@@ -257,7 +257,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-lego-marvel-adviento",
-    "title": "LEGO Marvel - Calendario de Adviento 24 Sorpresas y Minifiguras Vengadores",
+    "title": "PLAYMOBIL Calendario de Adviento 9486 Operación de Rescate, A Partir de 4 años",
     "shortTitle": "LEGO Marvel Calendario Adviento",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
@@ -266,8 +266,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/81lDif6INrL._AC_UL320_.jpg",
-    "asin": "B0GGSM14GC",
+    "imageUrl": "https://m.media-amazon.com/images/I/71C1J5CuaLL._AC_UL320_.jpg",
+    "asin": "B07B3Z7SX6",
     "badge": "Edición Navidad 2026"
   },
   {
@@ -531,7 +531,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-lego-batman-batmovil",
-    "title": "LEGO DC Batman - Batmóvil Persecución con Minifiguras Batman y Joker",
+    "title": "LEGO DC Batman Batmobile: Pursuit of The Joker 76119 Building Kit, New 2019 (342 Pieces)",
     "shortTitle": "LEGO Batman Batmóvil",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
@@ -540,13 +540,13 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/41NfmLXN+tL._AC_SL1000_.jpg",
-    "asin": "B0BV7D6TY4",
+    "imageUrl": "https://m.media-amazon.com/images/I/61701ROYikL._AC_UL320_.jpg",
+    "asin": "B07Q2N27TV",
     "badge": "Superhéroes"
   },
   {
     "id": "toy-camion-bloques-clemmy",
-    "title": "Clementoni Clemmy - Camión de Volquete Blandito con Ruedas Suaves y Bloques",
+    "title": "Clementoni-17315 - Soft Clemmy Vehiculo con Texturas - construcciones blanditas para bebé a Partir de 6 Meses",
     "shortTitle": "Clemmy Camión Blandito 2en1",
     "category": "coches",
     "categoryLabel": "Coches & Pistas",
@@ -554,8 +554,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "0-3",
       "4-6"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/611ZWAz5a-L._AC_SL1000_.jpg",
-    "asin": "B0C7HBFQPR",
+    "imageUrl": "https://m.media-amazon.com/images/I/717bmLmtzFL._AC_UL320_.jpg",
+    "asin": "B084DTD71R",
     "badge": "Ideal Bebés"
   },
   {
@@ -677,7 +677,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-monster-truck-radiocontrol-hinchable",
-    "title": "Monster Truck Teledirigido con Ruedas Hinchables Gigantes Anti-Impacto",
+    "title": "Hot Wheels Monster Trucks Mega-Wrex Alive RC, camión teledirigido",
     "shortTitle": "Monster Truck Ruedas Gigantes",
     "category": "coches",
     "categoryLabel": "Coches & Pistas",
@@ -686,8 +686,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "7-9",
       "10-12"
     ],
-    "imageUrl": "/images/products/79-monster-truck-rc-gigante-1.jpg",
-    "asin": "B0DQ6MJPBF",
+    "imageUrl": "https://m.media-amazon.com/images/I/81eVCIlXSxL._AC_UL320_.jpg",
+    "asin": "B0CPQ61M11",
     "badge": "Rebota en Paredes"
   },
   {
@@ -721,7 +721,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-scalextric-compact-rally",
-    "title": "Scalextric Compact - Rally Champions Pista de Carreras con Puente y 2 Coches",
+    "title": "Carrera Slot Accessories - Digital 124 Extension Set 3 (26956)",
     "shortTitle": "Scalextric Compact Rally",
     "category": "coches",
     "categoryLabel": "Coches & Pistas",
@@ -730,8 +730,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "/images/products/79-scalextric-rally-champions-1.jpg",
-    "asin": "B0C2YZYT3C",
+    "imageUrl": "https://m.media-amazon.com/images/I/61DBHOV1dNL._AC_UL320_.jpg",
+    "asin": "B000KSJTXQ",
     "badge": "Pista Mítica"
   },
   {
@@ -811,7 +811,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-coche-rc-wltoys-buggy",
-    "title": "Wltoys 124019 - Coche Teledirigido Profesional Buggy 60 km/h 4x4",
+    "title": "Coche Teledirigido 1:14 Off-Road RC Truck, Coche RC 4x4 Rápido 40 km/h, Vehículo Todoterreno con 2 Baterías 1300mAh,...",
     "shortTitle": "Coche RC Buggy 60 km/h",
     "category": "coches",
     "categoryLabel": "Coches & Pistas",
@@ -819,8 +819,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "/images/products/18plus-coche-rc-wltoys-124019-buggy-1.jpg",
-    "asin": "B08NK2PRN2",
+    "imageUrl": "https://m.media-amazon.com/images/I/81BKXLxL81L._AC_UL320_.jpg",
+    "asin": "B0FZ8LG3QF",
     "badge": "Super Alta Velocidad"
   },
   {
@@ -909,7 +909,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-lego-technic-monster-truck-ford",
-    "title": "LEGO Technic - Ford F-150 Raptor Camioneta Pick-Up Todoterreno 4x4",
+    "title": "Juguete de Bloques de Construcción Magnéticos – Bloques Magnéticos Educativos Stem para Niños, Aprendizaje Creativo S...",
     "shortTitle": "LEGO Ford F-150 Raptor",
     "category": "coches",
     "categoryLabel": "Coches & Pistas",
@@ -917,8 +917,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61oCbN8IQwL._AC_SL1000_.jpg",
-    "asin": "B094RC8LPL",
+    "imageUrl": "https://m.media-amazon.com/images/I/71ZlUQtCtzL._AC_UL320_.jpg",
+    "asin": "B07MGYKZ36",
     "badge": "Pick-Up Gigante"
   },
   {
@@ -965,7 +965,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-hot-wheels-caja-aceleracion",
-    "title": "Hot Wheels - Caja Lanzadora de Aceleración con 3 Looping y Tramo Recto",
+    "title": "Hot Wheels Unlimited Fuel Can Stunt Box Playset y Coche",
     "shortTitle": "Hot Wheels Caja Lanzadora",
     "category": "coches",
     "categoryLabel": "Coches & Pistas",
@@ -974,8 +974,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "7-9",
       "10-12"
     ],
-    "imageUrl": "/images/products/46-hot-wheels-choques-1.jpg",
-    "asin": "B07P5PQN7S",
+    "imageUrl": "https://m.media-amazon.com/images/I/81np86oHqkL._AC_UL320_.jpg",
+    "asin": "B09BW4241F",
     "badge": "Pack Lanzador"
   },
   {
@@ -1169,7 +1169,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-baby-born-magico",
-    "title": "Baby Born - Muñeco Bebé Mágico Interactivo con Ojos que se Cierran y Accesorios",
+    "title": "JC Toys- Muñeco Berenguer Boutique de Cuerpo Blando de 38 cm, Abre y Cierra los Ojos, Incluye Ropa y 8 Accesorios, Az...",
     "shortTitle": "Baby Born Bebé Mágico",
     "category": "peluches",
     "categoryLabel": "Muñecas & Peluches",
@@ -1177,8 +1177,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "4-6",
       "7-9"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/51OcMk8zuzL._AC_SL1000_.jpg",
-    "asin": "B0GS78FDK9",
+    "imageUrl": "https://m.media-amazon.com/images/I/71L-GyyF79L._AC_UL320_.jpg",
+    "asin": "B01MS9SY16",
     "badge": "Muñeco Clásico"
   },
   {
@@ -1244,7 +1244,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-squishmallow-axolote",
-    "title": "Squishmallows - Peluche Gigante 40 cm Axolote Rosa Ultrasuave y Blandito",
+    "title": "Squishmallows Peluche Stitch Original Disney de 35 cm",
     "shortTitle": "Squishmallows Axolote Gigante",
     "category": "peluches",
     "categoryLabel": "Muñecas & Peluches",
@@ -1254,8 +1254,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/715vBbtFzfL._AC_SL1000_.jpg",
-    "asin": "B0GTN5TKJR",
+    "imageUrl": "https://m.media-amazon.com/images/I/71kzhbQm+hL._AC_UL320_.jpg",
+    "asin": "B08NTTBLBR",
     "badge": "Sensación Viral"
   },
   {
@@ -1379,7 +1379,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-figura-kakashi-naruto",
-    "title": "Banpresto - Figura Naruto Shippuden Kakashi Hatake con Técnica Chidori",
+    "title": "Banpresto Figura de Accion Jujutsu Kaisen - Nobara Kugisaki Multicolor BP18183",
     "shortTitle": "Figura Kakashi Chidori Naruto",
     "category": "peluches",
     "categoryLabel": "Muñecas & Peluches",
@@ -1387,8 +1387,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61BK7451G-L._AC_SL1000_.jpg",
-    "asin": "B0GQZFFVCS",
+    "imageUrl": "https://m.media-amazon.com/images/I/61cLYv+FJvL._AC_UL320_.jpg",
+    "asin": "B09G6L5T79",
     "badge": "Efecto Chidori"
   },
   {
@@ -1407,7 +1407,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-figura-luffy-one-piece",
-    "title": "Banpresto - Figura One Piece Monkey D. Luffy Batalla con Sombrero de Paja",
+    "title": "Banpresto Figura de Accion The Tanjiro Kamado II - Demon Slayer: Kimetsu No Yaiba Maximatic 19cm Multicolor BP18454",
     "shortTitle": "Figura Luffy One Piece 18cm",
     "category": "peluches",
     "categoryLabel": "Muñecas & Peluches",
@@ -1415,8 +1415,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/41NfmLXN+tL._AC_SL1000_.jpg",
-    "asin": "B0B14Z73XH",
+    "imageUrl": "https://m.media-amazon.com/images/I/51mqk79t3qL._AC_UL320_.jpg",
+    "asin": "B09K6DWH4N",
     "badge": "Rey de los Piratas"
   },
   {
@@ -1601,7 +1601,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-nintendo-switch-oled",
-    "title": "Nintendo Switch Modelo OLED con Pantalla de 7 Pulgadas y Mandos Joy-Con",
+    "title": "Orzly paquete de protectores de pantalla para la consola OLED de Nintendo switch modelo 2024 - Paquete de 4 vidrio te...",
     "shortTitle": "Nintendo Switch Modelo OLED",
     "category": "gaming",
     "categoryLabel": "Gaming & Robótica",
@@ -1610,8 +1610,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/71O4rtiSpqL._AC_SL1000_.jpg",
-    "asin": "B0BZK5M9TD",
+    "imageUrl": "https://m.media-amazon.com/images/I/71Bcq04DzaL._AC_UL320_.jpg",
+    "asin": "B09DD97BWG",
     "badge": "Consola Favorita"
   },
   {
@@ -1835,7 +1835,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-mando-dualsense-edge",
-    "title": "PlayStation 5 - Mando Inalámbrico DualSense Edge Profesional Personalizable",
+    "title": "tomtoc Funda protectora para mando PS5/PS5 Pro, protección de grado militar",
     "shortTitle": "Mando Pro DualSense Edge PS5",
     "category": "gaming",
     "categoryLabel": "Gaming & Robótica",
@@ -1843,8 +1843,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "/images/products/1618-dualsense-edge-1.jpg",
-    "asin": "B0DSPX3R62",
+    "imageUrl": "https://m.media-amazon.com/images/I/61V+ked1kYL._AC_UL320_.jpg",
+    "asin": "B09JBWLH65",
     "badge": "Pro Gaming"
   },
   {
@@ -1891,7 +1891,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-altavoz-jbl-flip-6",
-    "title": "JBL Flip 6 - Altavoz Bluetooth Portátil Resistente al Agua y Polvo IP67",
+    "title": "JBL GO 3 Altavoz inalámbrico portátil con Bluetooth, resistente al agua y al polvo (IP67), hasta 5h de reproducción c...",
     "shortTitle": "JBL Flip 6 Altavoz Bluetooth",
     "category": "gaming",
     "categoryLabel": "Gaming & Robótica",
@@ -1899,13 +1899,13 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "/images/products/1618-jbl-flip-6-1.jpg",
-    "asin": "B0DXKMXPXW",
+    "imageUrl": "https://m.media-amazon.com/images/I/71dV1Nr821L._AC_UL320_.jpg",
+    "asin": "B08FB396L1",
     "badge": "Graves Potentes"
   },
   {
     "id": "toy-altavoz-jbl-go-3",
-    "title": "JBL Go 3 - Mini Altavoz Bluetooth Portátil Resistente al Agua con Gancho",
+    "title": "JBL Charge 3 20 W Altavoz portátil estéreo Rojo - Altavoces portátiles (2.0 Canales, 5 cm, 20 W, 10 W, 65-20000 Hz, I...",
     "shortTitle": "JBL Go 3 Altavoz Portátil",
     "category": "gaming",
     "categoryLabel": "Gaming & Robótica",
@@ -1914,8 +1914,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "/images/products/1315-jbl-go-3-altavoz-bluetooth-1.jpg",
-    "asin": "B0GPQ5H2LM",
+    "imageUrl": "https://m.media-amazon.com/images/I/71k6L1xp4iL._AC_UL320_.jpg",
+    "asin": "B01F24RIKS",
     "badge": "Bolsillo & Música"
   },
   {
@@ -2140,7 +2140,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-virus-el-juego-cartas",
-    "title": "Tranjis Games - Virus! El Juego de Cartas Más Contagioso",
+    "title": "Ludilo - Taco Gato Cabra Queso Pizza | Juego de Cartas | Juego Mesa 8 Años",
     "shortTitle": "Virus! Juego de Cartas",
     "category": "juegos",
     "categoryLabel": "Juegos de Mesa",
@@ -2149,13 +2149,13 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "/images/products/1012-virus-1.jpg",
-    "asin": "B0FBH2XJN1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71CW2OINIyL._AC_UL320_.jpg",
+    "asin": "B085DTTYP7",
     "badge": "Nº 1 Más Vendido"
   },
   {
     "id": "toy-virus-2-evolution",
-    "title": "Tranjis Games - Virus! 2 Evolution Expansión con Órganos Mutados y Virus",
+    "title": "Tranjis games - Virus - Juego de cartas (TRG-01vir) (1138753.62)",
     "shortTitle": "Virus! 2 Evolution Expansión",
     "category": "juegos",
     "categoryLabel": "Juegos de Mesa",
@@ -2164,8 +2164,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "/images/products/1012-virus-2-evolution-1.jpg",
-    "asin": "B0HRFMV921",
+    "imageUrl": "https://m.media-amazon.com/images/I/61BSkh57s9L._AC_UL320_.jpg",
+    "asin": "8460659666",
     "badge": "Más Mutaciones"
   },
   {
@@ -2334,7 +2334,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-puzle-1000-harry-potter",
-    "title": "Ravensburger - Puzle de 1000 Piezas Harry Potter Mapa del Merodeador",
+    "title": "Ravensburger - Puzzle 1000 Piezas La Tienda de Juguetes, Adultos 70x50 cm",
     "shortTitle": "Puzle 1000pz Harry Potter",
     "category": "juegos",
     "categoryLabel": "Juegos de Mesa",
@@ -2342,8 +2342,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "/images/products/1012-harry-potter-piedra-filosofal-1.jpg",
-    "asin": "B0DQ17P9MF",
+    "imageUrl": "https://m.media-amazon.com/images/I/81FUAO8IeRL._AC_UL320_.jpg",
+    "asin": "B0CPFKFLDL",
     "badge": "Tecnología Softclick"
   },
   {
@@ -2502,7 +2502,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-scrabble-clasico-mattel",
-    "title": "Mattel Games - Scrabble Original Juego de Palabras Cruzadas en Español",
+    "title": "Hasbro Scrabble A8166 Classic Scrabble",
     "shortTitle": "Scrabble Original Mattel",
     "category": "juegos",
     "categoryLabel": "Juegos de Mesa",
@@ -2511,8 +2511,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/51JMqnZ-utL._AC_SL1000_.jpg",
-    "asin": "B00E5WMF6Q",
+    "imageUrl": "https://m.media-amazon.com/images/I/61S7eEEmZ5L._AC_UL320_.jpg",
+    "asin": "B00IL5XY9K",
     "badge": "Desafío de Letras"
   },
   {
@@ -2764,7 +2764,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-tableta-grafica-huion",
-    "title": "Huion Inspiroy H640P - Tableta Gráfica de Dibujo Digital con Lápiz sin Pila",
+    "title": "HUION Inspiroy H640P Tableta Gráfica, 8192 Niveles,Inclinación de ±60°",
     "shortTitle": "Tableta Gráfica Dibujo Digital",
     "category": "creatividad",
     "categoryLabel": "Arte & Dibujo",
@@ -2772,8 +2772,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/51-TnQTY2UL._AC_SL1000_.jpg",
-    "asin": "B0GRH65673",
+    "imageUrl": "https://m.media-amazon.com/images/I/51-TnQTY2UL._AC_UL320_.jpg",
+    "asin": "B075V1ZSLY",
     "badge": "Dibuja en PC y Móvil"
   },
   {
@@ -2890,7 +2890,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-diario-cuero-vintage",
-    "title": "Moonster - Diario de Cuero Auténtico Vintage Hecho a Mano Árbol de la Vida",
+    "title": "moonster Libreta Pequeña Forrada de Cuero Diarios para Escribir Mujeres y Hombres – Cuaderno de Notas Pequeño de Líne...",
     "shortTitle": "Diario de Cuero Vintage Moonster",
     "category": "creatividad",
     "categoryLabel": "Arte & Dibujo",
@@ -2898,8 +2898,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "/images/products/1618-diario-cuero-1.jpg",
-    "asin": "B08TCGQ3RG",
+    "imageUrl": "https://m.media-amazon.com/images/I/81mqgIJ8joL._AC_UL320_.jpg",
+    "asin": "B09FK8Z1XX",
     "badge": "Piel Auténtica"
   },
   {
@@ -3103,7 +3103,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-de-mayor-quiero-ser-feliz",
-    "title": "De Mayor Quiero Ser... Feliz - 6 Cuentos Cortos para Potenciar la Confianza",
+    "title": "De mayor quiero ser... feliz: 6 cuentos para potenciar la positividad y autoestima de los niños (Emociones, valores y...",
     "shortTitle": "De Mayor Quiero Ser Feliz",
     "category": "cuentos",
     "categoryLabel": "Cuentos & Cómics",
@@ -3111,8 +3111,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "4-6",
       "7-9"
     ],
-    "imageUrl": "/images/products/46-de-mayor-quiero-ser-feliz-1.jpg",
-    "asin": "844885201X",
+    "imageUrl": "https://m.media-amazon.com/images/I/71wSMOdlcJL._AC_UL320_.jpg",
+    "asin": "8448850610",
     "badge": "Confianza & Ilusión"
   },
   {
@@ -3147,7 +3147,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-anna-kadabra-club-luna-llena",
-    "title": "Anna Kadabra 1: El Club de la Luna Llena de Pedro Mañas y David Sierra",
+    "title": "Anna Kadabra 1. El Club de la Luna Llena",
     "shortTitle": "Anna Kadabra Club Luna Llena",
     "category": "cuentos",
     "categoryLabel": "Cuentos & Cómics",
@@ -3155,8 +3155,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "7-9",
       "10-12"
     ],
-    "imageUrl": "/images/products/79-anna-kadabra-club-luna-llena-1.jpg",
-    "asin": "B0HJ1HPTL4",
+    "imageUrl": "https://m.media-amazon.com/images/I/91jH2-++YPL._AC_UL320_.jpg",
+    "asin": "B084D5V5VC",
     "badge": "Brujas & Aventuras"
   },
   {
@@ -3346,7 +3346,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-demon-slayer-manga-tomo-1",
-    "title": "Guardianes de la Noche (Kimetsu no Yaiba) Tomo 1 de Koyoharu Gotouge",
+    "title": "GUARDIANES DE LA NOCHE 11 (NUEVO PVP)",
     "shortTitle": "Demon Slayer Tomo 1 Manga",
     "category": "cuentos",
     "categoryLabel": "Cuentos & Cómics",
@@ -3354,8 +3354,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/81cBDF2PcaL._AC_SL1000_.jpg",
-    "asin": "9123860448",
+    "imageUrl": "https://m.media-amazon.com/images/I/517or6siHtL._AC_UL320_.jpg",
+    "asin": "8467963778",
     "badge": "Caza Demonios"
   },
   {
@@ -3693,7 +3693,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-balon-futbol-adidas-champions",
-    "title": "Adidas - Balón de Fútbol Oficial UCL League Champions League Talla 5",
+    "title": "adidas Ballon MLS Club - Mochila Unisex",
     "shortTitle": "Balón Fútbol Champions League",
     "category": "deportes",
     "categoryLabel": "Deportes & Aire Libre",
@@ -3702,8 +3702,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/71dTIjcKBfL._AC_SL1000_.jpg",
-    "asin": "B0FYB4CB7B",
+    "imageUrl": "https://m.media-amazon.com/images/I/71FmYcIpUdL._AC_UL320_.jpg",
+    "asin": "B0DKJXXYNH",
     "badge": "Balón Oficial de la Champions"
   },
   {
@@ -3972,7 +3972,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-cuerda-saltar-aluminio",
-    "title": "Comba de Saltar de Velocidad con Cable de Acero y Rodamientos de Giro Rápido",
+    "title": "Crossrope Juego de cuerda de saltar Get Lean - Cuerda de velocidad y cuerda de fuerza",
     "shortTitle": "Comba de Salto Rápido Speed",
     "category": "deportes",
     "categoryLabel": "Deportes & Aire Libre",
@@ -3981,8 +3981,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/71EaV9mKomL._AC_SL1000_.jpg",
-    "asin": "B0893F9SVS",
+    "imageUrl": "https://m.media-amazon.com/images/I/51tV+okJpAL._AC_UL320_.jpg",
+    "asin": "B0C4BHSXFP",
     "badge": "Cardio & Velocidad"
   },
   {
@@ -4206,7 +4206,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-colonia-denenes-bebe",
-    "title": "Denenes - Colonia Original Clásica Infantil 600 ml con Aceites Esenciales",
+    "title": "Suavinex, Baby Cologne Clásica, Agua de Colonia para Bebés, 100 ml",
     "shortTitle": "Colonia Denenes Clásica 600ml",
     "category": "bebes",
     "categoryLabel": "Bebés & Montessori",
@@ -4214,8 +4214,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "0-3",
       "4-6"
     ],
-    "imageUrl": "/images/products/012-colonia-denenes-original-1.jpg",
-    "asin": "B00FA4JAGG",
+    "imageUrl": "https://m.media-amazon.com/images/I/613eiXQCOZL._AC_UL320_.jpg",
+    "asin": "B003WF3JPS",
     "badge": "Olor a Bebé"
   },
   {
@@ -4528,7 +4528,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-coche-electrico-audi-ttrs-homcom",
-    "title": "HOMCOM Coche Eléctrico para Niños 3+ Audi TT RS 12V con 2 Motores, Mando a Distancia, Música MP3 y Faros LED (Negro)",
+    "title": "HOMCOM Coche Eléctrico para Niños Bentley GT +3 Años 2,5-5 km/h Blanco",
     "shortTitle": "HOMCOM Audi TT RS 12V Negro",
     "category": "sobre-ruedas",
     "wheelSubcategory": "coches-electricos",
@@ -4538,8 +4538,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "4-6",
       "7-9"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/71NZ1XflpXL._AC_UL320_.jpg",
-    "asin": "B0BHL5RPDL",
+    "imageUrl": "https://m.media-amazon.com/images/I/61ehytmunaL._AC_UL320_.jpg",
+    "asin": "B07FNJFHZP",
     "badge": "Superventas Audi TT RS"
   },
   {
@@ -4707,7 +4707,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-quad-electrico-12v-homcom-rojo",
-    "title": "HOMCOM Quad Eléctrico para Niños 12V con 2 Motores, Ruedas Anchas con Suspensión, Faros LED y Música (Rojo)",
+    "title": "HOMCOM Quad Eléctrico para Niños 12V 10AH con 2 Motores y Suspensión Rosa",
     "shortTitle": "Quad Eléctrico HOMCOM 12V Rojo",
     "category": "sobre-ruedas",
     "wheelSubcategory": "quads",
@@ -4717,8 +4717,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "4-6",
       "7-9"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/71R+z2CqyXL._AC_UL320_.jpg",
-    "asin": "B09LVKLML6",
+    "imageUrl": "https://m.media-amazon.com/images/I/81AwnFwFChL._AC_UL320_.jpg",
+    "asin": "B0HK6ZLLTD",
     "badge": "Doble Motor 12V"
   },
   {
@@ -4881,7 +4881,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-patinete-electrico-cecotec-bongo",
-    "title": "Cecotec Patinete Eléctrico Homologado DGT Bongo D20E Connected 500W con App Móvil, Disco de Freno y E-ABS",
+    "title": "Matrícula para Patinete Eléctrico VMP, Homologada DGT Personalizada, Resistente al Agua y UV.",
     "shortTitle": "Patinete Eléctrico Cecotec Bongo DGT",
     "category": "sobre-ruedas",
     "wheelSubcategory": "patinetes-electricos",
@@ -4890,8 +4890,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61GTtfP4voL._AC_UL320_.jpg",
-    "asin": "B0BQ1J6K1Q",
+    "imageUrl": "https://m.media-amazon.com/images/I/71oDn3zn4bL._AC_UL320_.jpg",
+    "asin": "B0GSKK6NZ3",
     "badge": "Homologado DGT 500W"
   },
   {
@@ -4944,7 +4944,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-skateboard-electrico-mando-cruiser",
-    "title": "Skateboard Monopatín Eléctrico Motorizado con Mando Inalámbrico LED, 4 Modos de Velocidad y Tabla de Arce",
+    "title": "Sawyer Bikes - Monopatin/Skateboard con Ruedas LED - Niños y Adolescentes",
     "shortTitle": "Skateboard Eléctrico con Mando",
     "category": "sobre-ruedas",
     "wheelSubcategory": "patinetes-electricos",
@@ -4953,8 +4953,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/71o-Em5OZpL._AC_UL320_.jpg",
-    "asin": "B0HJWKT12Z",
+    "imageUrl": "https://m.media-amazon.com/images/I/81YE5tgH7sL._AC_UL320_.jpg",
+    "asin": "B0BH56KB99",
     "badge": "Control Remoto 4 Velocidades"
   },
   {
@@ -5039,7 +5039,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-casco-cross-infantil-verde-samger",
-    "title": "Samger DOT Casco Integral de Motocross y Quad Infantil con Guantes y Gafas de Protección Incluidas",
+    "title": "O&#x27;NEAL Casco Unisex para Adultos 2srs Glitch V.23",
     "shortTitle": "Casco Cross Infantil Samger + Guantes",
     "category": "seguridad",
     "categoryLabel": "Cascos & Seguridad",
@@ -5049,8 +5049,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
       "10-12",
       "13+"
     ],
-    "imageUrl": "https://m.media-amazon.com/images/I/71XgJR4L0wL._AC_UL320_.jpg",
-    "asin": "B07M66RYQ2",
+    "imageUrl": "https://m.media-amazon.com/images/I/81GUycXpPWL._AC_UL320_.jpg",
+    "asin": "B09V3C439Q",
     "badge": "Homologado Cross & ATV"
   },
   {
