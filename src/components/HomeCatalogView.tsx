@@ -1,15 +1,16 @@
 'use client';
 
-import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { parsePrice, getAmazonProductUrl, getAmazonSearchUrl } from '@/lib/amazon';
+import { parsePrice } from '@/lib/amazon';
 import { generateProductItemListSchema } from '@/lib/schemaProduct';
 import { matchesAnyKeywordWordSafe, matchesPriceFilter } from '@/lib/filterUtils';
 import { SEO_AGE_ROUTES } from '@/lib/seoRoutes';
 import { SEO_FILTER_ROUTES } from '@/lib/filterRoutes';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
+import { useVoting } from '@/context/VotingContext';
 import {
   applyCurrencyDisplay,
   getHubStrings,
@@ -46,7 +47,6 @@ import { matchesSearchQuery } from '@/utils/search';
 import { LiveSearchResult } from '@/app/api/live-search/route';
 import { I18nRouteConfig } from '@/lib/i18nRoutes';
 import {
-  BadgePercent,
   Gift,
   Baby,
   Puzzle,
@@ -56,60 +56,40 @@ import {
   Headphones,
   Gamepad2,
   Wine,
-  ShieldCheck,
-  TrendingUp,
   Search,
-  Star,
   Bot,
   Loader2,
   RefreshCw,
   ShoppingBag,
   SlidersHorizontal,
   ArrowRight,
-  ExternalLink,
-  X,
+  Clock,
+  MessageCircle,
 } from 'lucide-react';
 
-interface QuickPromptConfig {
-  id: string;
-  emoji: string;
-  termKey?: string;
-  hubSlug?: string;
-  priceKey?: string;
-  esLabel?: string;
-  query: string;
-  price?: string;
-  category?: string;
-  gender?: 'boy' | 'girl' | 'reveal' | 'all';
-  sort?: 'featured' | 'price-asc' | 'price-desc' | 'rating';
+function getMadridDaySeed(): number {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Madrid',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+    const numeric = Number(parts.replace(/-/g, ''));
+    return Number.isFinite(numeric) && numeric > 0 ? numeric : 20261202;
+  } catch {
+    return 20261202;
+  }
 }
 
-const QUICK_PROMPTS: QuickPromptConfig[] = [
-  { id: 'men', emoji: '👨', termKey: 'Regalos para Él', query: '', gender: 'boy' },
-  { id: 'women', emoji: '👩', termKey: 'Regalos para Ella', query: '', gender: 'girl' },
-  { id: 'boyfriend', emoji: '❤️', termKey: 'Qué Regalar a mi Novio', query: 'novio' },
-  { id: 'under20', emoji: '🏷️', priceKey: '<20', query: '', price: '<20', sort: 'price-asc' },
-  {
-    id: 'under15',
-    emoji: '🎁',
-    priceKey: '<15',
-    esLabel: 'Amigo Invisible (<15 €)',
-    query: '',
-    price: '<15',
-    sort: 'price-asc',
-  },
-  { id: 'gaming', emoji: '🎮', hubSlug: 'gaming', query: 'gaming' },
-  {
-    id: 'wheels',
-    emoji: '🏎️',
-    termKey: 'Sobre Ruedas: Coches, Quads y Patinetes',
-    query: '',
-    category: 'Sobre Ruedas: Coches, Quads y Patinetes',
-  },
-  { id: 'kids', emoji: '👶', termKey: 'Bebés (0-12 meses)', query: 'bebe' },
-  { id: 'bikers', emoji: '🏍️', hubSlug: 'motoristas', query: 'moto' },
-  { id: 'coffee', emoji: '☕', hubSlug: 'amantes-del-cafe', query: 'cafe' },
-];
+function getDailyHash(id: string, seed: number): number {
+  let hash = seed * 2654435761;
+  for (let i = 0; i < id.length; i++) {
+    hash = Math.imul(hash ^ id.charCodeAt(i), 2246822519);
+  }
+  hash = Math.imul(hash ^ (hash >>> 15), 3266489917);
+  return ((hash ^ (hash >>> 16)) >>> 0) / 4294967296;
+}
 
 const HOME_FEATURED_FILTERS = [
   'regalos-para-el',
@@ -160,6 +140,7 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
     isRtl,
   } = useActiveLocale();
 
+  const { setIsDrawerOpen } = useVoting();
   const effectiveLocaleKey = i18nConfig
     ? normalizeLocaleKey(i18nConfig.slug)
     : routeLocaleKey;
@@ -175,140 +156,20 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
   const [selectedPrice, setSelectedPrice] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>('featured');
-  const [visibleCount, setVisibleCount] = useState<number>(18);
+  const [visibleCount, setVisibleCount] = useState<number>(20);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
-  const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(true);
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
+  const [dailySeed, setDailySeed] = useState<number>(0);
+
+  // Hydration-safe daily rotation at 00:00 Europe/Madrid
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches) {
-      setShowAdvancedFilters(false);
-    }
+    setDailySeed(getMadridDaySeed());
+    const interval = setInterval(() => {
+      const nextSeed = getMadridDaySeed();
+      setDailySeed((prev) => (prev === nextSeed ? prev : nextSeed));
+    }, 60_000);
+    return () => clearInterval(interval);
   }, []);
-  const [isHeroSearchFocused, setIsHeroSearchFocused] = useState<boolean>(false);
-  const heroSearchRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleHeroClickOutside(event: MouseEvent) {
-      if (heroSearchRef.current && !heroSearchRef.current.contains(event.target as Node)) {
-        setIsHeroSearchFocused(false);
-      }
-    }
-    document.addEventListener('mousedown', handleHeroClickOutside);
-    return () => document.removeEventListener('mousedown', handleHeroClickOutside);
-  }, []);
-
-  const getPromptLabel = (prompt: QuickPromptConfig): string => {
-    if (prompt.priceKey) {
-      if (effectiveLocaleKey === 'es' && prompt.esLabel) {
-        return `${prompt.emoji} ${prompt.esLabel}`;
-      }
-      return `${prompt.emoji} ${tBudget(prompt.priceKey)}`;
-    }
-    if (prompt.hubSlug) {
-      return `${prompt.emoji} ${getHubStrings(effectiveLocaleKey, prompt.hubSlug).breadcrumbLabel}`;
-    }
-    if (prompt.termKey) {
-      return `${prompt.emoji} ${tTerm(prompt.termKey)}`;
-    }
-    return prompt.emoji;
-  };
-
-  // Sample diverse products across categories so every 2x2 wing slide is varied
-  const sampleDiverseShowcase = (pool: Product[], count: number = 16, seed: number = 0): Product[] => {
-    const categoryMap: Record<string, Product[]> = {};
-    pool.forEach((p) => {
-      const cat = p.category || 'Varios';
-      if (!categoryMap[cat]) categoryMap[cat] = [];
-      categoryMap[cat].push(p);
-    });
-
-    const categories = Object.keys(categoryMap);
-    if (categories.length === 0) return pool.slice(0, count);
-
-    categories.forEach((cat) => {
-      categoryMap[cat].sort(
-        (a, b) => (b.reviewsCount || 0) * (b.rating || 1) - (a.reviewsCount || 0) * (a.rating || 1)
-      );
-    });
-
-    const offset = seed % categories.length;
-    const rotatedCategories = [...categories.slice(offset), ...categories.slice(0, offset)];
-
-    const result: Product[] = [];
-    const pointers: Record<string, number> = {};
-    rotatedCategories.forEach((cat) => (pointers[cat] = 0));
-
-    let iteration = 0;
-    while (result.length < count && iteration < 40) {
-      iteration++;
-      let addedInRound = false;
-
-      for (const cat of rotatedCategories) {
-        if (result.length >= count) break;
-        const list = categoryMap[cat];
-        const ptr = pointers[cat];
-        if (ptr < list.length) {
-          result.push(list[ptr]);
-          pointers[cat] = ptr + 1;
-          addedInRound = true;
-        }
-      }
-
-      if (!addedInRound) break;
-    }
-
-    return result.length > 0 ? result : pool.slice(0, count);
-  };
-
-  const topShowcasePool = useMemo(() => {
-    const highRated = PRODUCTS.filter((p) => p.rating >= 4.6 && p.imageUrl);
-    return sampleDiverseShowcase(highRated, 16, 0);
-  }, []);
-
-  const budgetShowcasePool = useMemo(() => {
-    const topIds = new Set(topShowcasePool.map((p) => p.id));
-    const budgetItems = PRODUCTS.filter((p) => {
-      const price = parsePrice(p.priceText);
-      return price > 0 && price <= 20 && p.imageUrl && !topIds.has(p.id);
-    });
-    return sampleDiverseShowcase(budgetItems, 16, 3);
-  }, [topShowcasePool]);
-
-  const [leftCarouselIndex, setLeftCarouselIndex] = useState(0);
-  const [rightCarouselIndex, setRightCarouselIndex] = useState(0);
-  const [isLeftPaused, setIsLeftPaused] = useState(false);
-  const [isRightPaused, setIsRightPaused] = useState(false);
-
-  const leftSlides = useMemo(() => {
-    const slides: Product[][] = [];
-    for (let i = 0; i < topShowcasePool.length; i += 4) {
-      slides.push(topShowcasePool.slice(i, i + 4));
-    }
-    return slides;
-  }, [topShowcasePool]);
-
-  const rightSlides = useMemo(() => {
-    const slides: Product[][] = [];
-    for (let i = 0; i < budgetShowcasePool.length; i += 4) {
-      slides.push(budgetShowcasePool.slice(i, i + 4));
-    }
-    return slides;
-  }, [budgetShowcasePool]);
-
-  useEffect(() => {
-    if (isLeftPaused || leftSlides.length <= 1) return;
-    const timer = setInterval(() => {
-      setLeftCarouselIndex((prev) => (prev + 1) % leftSlides.length);
-    }, 10000);
-    return () => clearInterval(timer);
-  }, [isLeftPaused, leftSlides.length]);
-
-  useEffect(() => {
-    if (isRightPaused || rightSlides.length <= 1) return;
-    const timer = setInterval(() => {
-      setRightCarouselIndex((prev) => (prev + 1) % rightSlides.length);
-    }, 10000);
-    return () => clearInterval(timer);
-  }, [isRightPaused, rightSlides.length]);
 
   const [liveAmazonProducts, setLiveAmazonProducts] = useState<LiveSearchResult[]>([]);
   const [isLoadingLive, setIsLoadingLive] = useState(false);
@@ -317,6 +178,7 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
     query: string;
     price?: string;
     category?: string;
+    age?: string;
     gender?: 'boy' | 'girl' | 'reveal' | 'all';
     sort?: 'featured' | 'price-asc' | 'price-desc' | 'rating';
   }) => {
@@ -324,27 +186,17 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
     setSelectedPrice(promptItem.price || 'all');
     setSelectedGender(promptItem.gender || 'all');
     setSortBy(promptItem.sort || 'featured');
-    setSelectedAge('all');
+    setSelectedAge(promptItem.age || 'all');
     if (promptItem.category) {
       setSelectedCategory(promptItem.category);
-      setShowAdvancedFilters(true);
     } else {
       setSelectedCategory('all');
     }
     setSelectedClothingSub('all');
     setSelectedAnimeSub('all');
     setSelectedWheelsSub('all');
+    setVisibleCount(20);
     setLiveAmazonProducts([]);
-    setTimeout(() => {
-      const el = document.getElementById('catalogo-productos');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
-  };
-
-  const handleHeroSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const el = document.getElementById('catalogo-productos');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSelectAge = (age: string) => {
@@ -525,12 +377,56 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
 
   const sortedFilteredProducts = useMemo(() => {
     const list = [...filteredProducts];
+    const isDefaultHomeFeed =
+      sortBy === 'featured' &&
+      selectedAge === 'all' &&
+      selectedCategory === 'all' &&
+      selectedGender === 'all' &&
+      selectedPrice === 'all' &&
+      searchQuery.trim() === '';
+
     if (sortBy === 'price-asc') {
       list.sort((a, b) => parsePrice(a.priceText) - parsePrice(b.priceText));
     } else if (sortBy === 'price-desc') {
       list.sort((a, b) => parsePrice(b.priceText) - parsePrice(a.priceText));
     } else if (sortBy === 'rating') {
       list.sort((a, b) => b.rating - a.rating);
+    } else if (isDefaultHomeFeed && dailySeed > 0) {
+      // Daily 00:00 (Europe/Madrid) curated rotation of top-rated >=4.6★ products
+      const topPool = list.filter((p) => p.rating >= 4.6 && p.imageUrl);
+      const restPool = list.filter((p) => !(p.rating >= 4.6 && p.imageUrl));
+
+      topPool.sort((a, b) => {
+        const scoreA =
+          (a.rating || 4.6) * 20 +
+          Math.min(Math.log10((a.reviewsCount || 10) + 1) * 8, 32) +
+          getDailyHash(a.id, dailySeed) * 45;
+        const scoreB =
+          (b.rating || 4.6) * 20 +
+          Math.min(Math.log10((b.reviewsCount || 10) + 1) * 8, 32) +
+          getDailyHash(b.id, dailySeed) * 45;
+        return scoreB - scoreA;
+      });
+
+      // Diversify the top 20 slots so no two adjacent cards repeat the same subcategory
+      const diversifiedTop: Product[] = [];
+      const remainingTop = [...topPool];
+      const usedSubcatsInWindow: string[] = [];
+
+      while (diversifiedTop.length < 20 && remainingTop.length > 0) {
+        const pickIdx = remainingTop.findIndex(
+          (item) => !usedSubcatsInWindow.slice(-3).includes(item.subcategory)
+        );
+        const chosen = remainingTop.splice(pickIdx >= 0 ? pickIdx : 0, 1)[0];
+        diversifiedTop.push(chosen);
+        usedSubcatsInWindow.push(chosen.subcategory);
+      }
+
+      restPool.sort(
+        (a, b) => (b.reviewsCount || 0) * (b.rating || 1) - (a.reviewsCount || 0) * (a.rating || 1)
+      );
+
+      return [...diversifiedTop, ...remainingTop, ...restPool];
     } else {
       list.sort((a, b) => {
         if (selectedGender === 'girl') {
@@ -546,7 +442,16 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
       });
     }
     return list;
-  }, [filteredProducts, sortBy, selectedGender]);
+  }, [
+    filteredProducts,
+    sortBy,
+    selectedGender,
+    selectedAge,
+    selectedCategory,
+    selectedPrice,
+    searchQuery,
+    dailySeed,
+  ]);
 
   // Structured Data ItemList matching active currency & Amazon region
   const itemListSchema = useMemo(() => {
@@ -827,7 +732,7 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen relative flex flex-col bg-[#eaeded] text-slate-900 selection:bg-amber-500 selection:text-slate-950 overflow-x-hidden w-full max-w-full"
+      className="min-h-screen relative flex flex-col bg-[#f1f3f6] text-slate-900 selection:bg-amber-500 selection:text-slate-950 overflow-x-hidden w-full max-w-full"
     >
       {/* Product Stars & Reviews ItemList Schema for Google */}
       <script
@@ -844,543 +749,147 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
         onSearchChange={handleSearchChange}
       />
 
-      <main className="flex-1 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-8 w-full z-10">
-        {/* CHRISTMAS SANTA LETTER BANNER + COUNTDOWN */}
-        <div className="mb-3 sm:mb-6 bg-gradient-to-r from-[#8a1420] via-[#5c0f18] to-[#0c2217] text-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 shadow-xl border-2 border-amber-400/90 flex flex-row lg:flex-row items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-3.5 text-center lg:text-left">
-            <span className="hidden sm:inline text-4xl animate-bounce select-none shrink-0" aria-hidden="true">
-              🎅
-            </span>
-            <div>
-              <div className="hidden sm:flex items-center justify-center lg:justify-start gap-2 mb-0.5">
-                <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-wider">
-                  {ui.badgeUpdated2026}
+      <main className="flex-1 max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 w-full z-10">
+        {/* V3 VIBRANT 3-CARD EDITORIAL HERO SHOWCASE (Native smooth rounded-2xl overflow-hidden) */}
+        <section aria-label="Destacados de temporada" className="mb-5 sm:mb-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
+            {/* CARD 1 (LEFT 6 COLS): CARTA MÁGICA A PAPÁ NOEL */}
+            <div className="lg:col-span-6 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#8a1420] via-[#6b111b] to-[#1a0b10] text-white shadow-md ring-1 ring-amber-400/35 p-5 sm:p-6 flex flex-col justify-between min-h-[220px] sm:min-h-[248px] group">
+              <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amber-400/10 blur-3xl pointer-events-none" />
+              <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#fde047] text-slate-950 font-black text-[10px] uppercase tracking-wider shadow-xs">
+                  {isEs ? 'ESPECIAL NAVIDAD 2026 · GRATIS' : ui.badgeUpdated2026}
                 </span>
-                <span className="text-xs text-amber-200">{santaHub.eyebrow}</span>
-              </div>
-              <p className="text-sm sm:text-lg font-black text-white">
-                {isEs ? '🎅 ¿Aún no has escrito la Carta a Papá Noel?' : santaHub.breadcrumbLabel}
-              </p>
-              <p className="hidden sm:block text-xs text-slate-100 max-w-xl">
-                {isEs
-                  ? 'Elige entre más de 370 juguetes oficiales (coches eléctricos, minimotos, quads, LEGO, patinetes, gaming) y envíala al buzón mágico.'
-                  : santaHub.subtitle}
-              </p>
-            </div>
-          </div>
-
-          <div className="hidden sm:block shrink-0 my-1 lg:my-0">
-            <ChristmasCountdown />
-          </div>
-
-          <Link
-            href={localePath('/carta-papa-noel')}
-            className="shrink-0 px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-md hover:scale-105 transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer"
-          >
-            <span>✉️ {ui.navLetter}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        {/* HERO SECTION: LEFT WING + CENTER SEARCH ENGINE + RIGHT WING */}
-        <section className="mb-4 sm:mb-8">
-          <div className="flex flex-col xl:flex-row items-start justify-center gap-5">
-            {/* LEFT SHOWCASE WING */}
-            <aside
-              aria-label={ui.leftWingAria}
-              onMouseEnter={() => setIsLeftPaused(true)}
-              onMouseLeave={() => setIsLeftPaused(false)}
-              className="hidden lg:flex flex-col w-64 xl:w-72 2xl:w-80 shrink-0 bg-gradient-to-b from-amber-50/80 via-white to-amber-50/40 rounded-3xl p-5 shadow-lg shadow-amber-900/5 border-2 border-amber-400/90 relative group overflow-hidden"
-            >
-              <div>
-                <div className="bg-[#131921] -mx-5 -mt-5 px-4 py-3.5 border-b-2 border-amber-400/60 flex items-center justify-between mb-3 text-white">
-                  <div>
-                    <p className="text-sm font-black text-[#febd69] flex items-center gap-1.5 uppercase tracking-wide">
-                      <span aria-hidden="true">🔥</span>
-                      <span>{ui.leftWingTitle}</span>
-                    </p>
-                    <p className="text-[11px] text-amber-200/90 font-medium">{ui.leftWingSubtitle}</p>
-                  </div>
+                <div className="hidden sm:block scale-90 origin-right">
+                  <ChristmasCountdown />
                 </div>
+              </div>
 
-                <div className="overflow-hidden w-full rounded-2xl">
-                  <div
-                    className="flex transition-transform duration-700 ease-out"
-                    style={{ transform: `translateX(-${leftCarouselIndex * 100}%)` }}
+              <div className="relative z-10 flex items-end justify-between gap-4">
+                <div className="max-w-[65%] sm:max-w-[62%]">
+                  <h2 className="text-2xl sm:text-[28px] font-black tracking-tight leading-[1.12] text-white mb-2">
+                    {isEs ? (
+                      <>
+                        Carta Mágica a{' '}
+                        <span className="block text-[#ffd814]">Papá Noel Online</span>
+                      </>
+                    ) : (
+                      santaHub.breadcrumbLabel
+                    )}
+                  </h2>
+                  <p className="text-xs sm:text-[13px] text-rose-100/90 leading-snug mb-4 max-w-sm">
+                    {isEs
+                      ? 'Elige juguetes del catálogo, imprime y envía tu carta al Polo Norte.'
+                      : santaHub.subtitle}
+                  </p>
+                  <Link
+                    href={localePath('/carta-papa-noel')}
+                    className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] text-slate-950 font-black text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
                   >
-                    {leftSlides.map((slideProducts, sIdx) => {
-                      const isHiddenSlide = sIdx !== leftCarouselIndex;
-                      return (
-                        <div
-                          key={sIdx}
-                          aria-hidden={isHiddenSlide}
-                          inert={isHiddenSlide ? true : undefined}
-                          className="w-full shrink-0 grid grid-cols-2 gap-2.5"
-                        >
-                          {slideProducts.map((item) => {
-                            const amazonUrl = getAmazonProductUrl(
-                              item.asin,
-                              item.searchQuery || item.title,
-                              amazonRegion
-                            );
-                            const shortTitle = item.title.split(' - ')[0].trim();
-                            return (
-                              <a
-                                key={item.id}
-                                href={amazonUrl}
-                                target="_blank"
-                                rel="noopener noreferrer sponsored"
-                                tabIndex={isHiddenSlide ? -1 : undefined}
-                                className="group/item flex flex-col p-2 rounded-2xl bg-white hover:bg-amber-100/60 border border-amber-200/80 hover:border-amber-400 transition-all cursor-pointer shadow-xs hover:shadow-md"
-                              >
-                                <div className="relative w-full aspect-square bg-white rounded-xl overflow-hidden mb-1.5 p-1 border border-amber-100">
-                                  <Image
-                                    src={item.imageUrl}
-                                    alt={shortTitle}
-                                    fill
-                                    sizes="(max-width: 640px) 120px, 150px"
-                                    className="object-contain p-1 group-hover/item:scale-105 transition-transform"
-                                  />
-                                </div>
-                                <span className="text-[11px] font-bold text-slate-800 truncate h-4 leading-4 block group-hover/item:text-amber-900 transition-colors">
-                                  {shortTitle}
-                                </span>
-                                <div className="flex items-center justify-between mt-0.5">
-                                  <span className="text-xs font-black text-slate-950">
-                                    {formatPrice(item.priceText)}
-                                  </span>
-                                  <span className="text-[10px] text-amber-800 font-bold flex items-center gap-0.5">
-                                    <Star className="w-2.5 h-2.5 fill-amber-500 text-amber-500" aria-hidden="true" />
-                                    {item.rating}
-                                  </span>
-                                </div>
-                              </a>
-                            );
-                          })}
-                        </div>
-                      );
-                    })}
-                  </div>
+                    <span>{isEs ? 'Escribir Carta Gratis' : ui.navLetter}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
                 </div>
 
-                <div className="flex items-center justify-center gap-1 mt-3">
-                  {leftSlides.map((_, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setLeftCarouselIndex(idx)}
-                      aria-current={leftCarouselIndex === idx ? 'true' : undefined}
-                      aria-label={`${ui.slideIndicatorAria} ${idx + 1}`}
-                      className="min-w-6 min-h-6 inline-flex items-center justify-center p-1 rounded-full cursor-pointer"
-                    >
-                      <span
-                        className={`block w-3.5 h-1.5 rounded-full origin-center transition-transform transition-colors ${
-                          leftCarouselIndex === idx
-                            ? 'scale-x-100 bg-amber-600'
-                            : 'scale-x-50 bg-slate-400 hover:bg-slate-500'
-                        }`}
-                      />
-                    </button>
-                  ))}
+                <div className="relative w-28 h-28 sm:w-40 sm:h-40 shrink-0 -mb-2 -mr-1 select-none pointer-events-none">
+                  <Image
+                    src="/images/cast-papa-noel-rodolfo.png"
+                    alt="Papá Noel y Rodolfo"
+                    fill
+                    sizes="(max-width: 640px) 112px, 160px"
+                    priority
+                    className="object-contain object-bottom drop-shadow-[0_8px_18px_rgba(0,0,0,0.45)] group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
               </div>
+            </div>
 
-              <button
-                type="button"
-                onClick={() => handleQuickPrompt({ query: '', sort: 'rating' })}
-                className="w-full pt-2.5 mt-3 border-t border-amber-200 text-xs font-bold text-amber-900 hover:text-amber-950 flex items-center justify-between group/link cursor-pointer bg-amber-100/80 -mx-5 -mb-5 px-5 py-3 text-left"
-              >
-                <span>{isEs ? 'Ver catálogo superventas' : ui.navAllIdeas}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" aria-hidden="true" />
-              </button>
-            </aside>
-
-            {/* CENTER SEARCH ENGINE */}
-            <div className="flex-1 w-full max-w-3xl 2xl:max-w-4xl text-center py-3 sm:py-8 px-3 sm:px-8 bg-white rounded-2xl sm:rounded-3xl shadow-md border-2 border-slate-300 flex flex-col justify-between">
-              <div>
-                <div className="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold mb-3 shadow-2xs border border-amber-200 bg-amber-50/80 text-amber-950">
-                  <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span>
-                    {i18nConfig
-                      ? `${i18nConfig.flag} ${i18nConfig.brandTranslation} · ${i18nConfig.nativeName} · ${activeCurrency}`
-                      : `Buscador Inteligente Global · Edición ${new Date().getFullYear()} (€ / $)`}
-                  </span>
-                </div>
-
-                <h1 className="text-xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.15] mb-2 sm:mb-3 text-slate-900">
-                  {localizedAgeMeta ? (
-                    <span>{localizedAgeMeta.h1}</span>
-                  ) : i18nConfig ? (
-                    <span>{applyCurrencyDisplay(i18nConfig.h1, activeCurrency)}</span>
+            {/* CARD 2 (MIDDLE 3 COLS): MUNDO DE LA COMPETICIÓN */}
+            <div className="lg:col-span-3 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#141418] via-[#2b0b12] to-[#5c0d17] text-white shadow-md ring-1 ring-red-500/35 p-5 flex flex-col justify-between min-h-[210px] sm:min-h-[248px] group">
+              <div className="relative z-10">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#dc2626] text-white font-black text-[10px] uppercase tracking-wider mb-3">
+                  F1 · MOTOGP · SIMRACING
+                </span>
+                <h2 className="text-xl sm:text-[22px] font-black tracking-tight leading-[1.15] text-white mb-1.5">
+                  {isEs ? (
+                    <>
+                      Mundo de la{' '}
+                      <span className="block text-[#fde047]">Competición</span>
+                    </>
                   ) : (
-                    <span>
-                      Ideas de Regalos Originales:{' '}
-                      <span className="inline-block pr-2.5 pb-1 bg-clip-text text-transparent bg-gradient-to-r from-amber-700 via-orange-700 to-indigo-700">
-                        ¿Qué Regalar en 2026?
-                      </span>
-                    </span>
+                    'Motorsport Hub'
                   )}
-                </h1>
-
-                <p className="hidden sm:block text-xs sm:text-sm lg:text-base text-slate-600 leading-relaxed mb-4 max-w-2xl mx-auto">
-                  {localizedAgeMeta
-                    ? localizedAgeMeta.description
-                    : i18nConfig
-                    ? applyCurrencyDisplay(i18nConfig.subtitle, activeCurrency)
-                    : 'Encuentra qué regalar a hombres, mujeres, niños o amigos invisibles. Selección de productos mejor valorados en Amazon con comparativas de precios reales (€ / $) y votación en grupo por WhatsApp.'}
+                </h2>
+                <p className="text-xs text-slate-200/90 leading-snug mb-3">
+                  {isEs
+                    ? '+315 regalos de Ferrari, Alonso, Márquez 93 y Scalextric.'
+                    : 'F1, MotoGP, Ferrari & SimRacing official gifts.'}
                 </p>
-
-                {/* MAIN SEARCH BAR */}
-                <div ref={heroSearchRef} className="relative max-w-2xl mx-auto mb-2 sm:mb-4 z-40 text-left">
-                  <form
-                    onSubmit={(e) => {
-                      setIsHeroSearchFocused(false);
-                      handleHeroSearchSubmit(e);
-                    }}
-                  >
-                    <div className="relative flex items-center shadow-md rounded-2xl bg-white border-2 border-slate-300 hover:border-slate-400 focus-within:border-[#febd69] focus-within:ring-4 focus-within:ring-amber-100 transition-all p-1.5 sm:p-2">
-                      <div className="pl-3 pr-2 text-slate-500">
-                        <Search className="w-5 h-5 text-slate-500" aria-hidden="true" />
-                      </div>
-                      <input
-                        type="text"
-                        value={searchQuery}
-                        onFocus={() => setIsHeroSearchFocused(true)}
-                        onChange={(e) => {
-                          handleSearchChange(e.target.value);
-                          setIsHeroSearchFocused(true);
-                        }}
-                        aria-label={i18nConfig?.searchPlaceholder || ui.headerSearchPlaceholder}
-                        placeholder={
-                          i18nConfig?.searchPlaceholder || ui.headerSearchPlaceholder
-                        }
-                        className="w-full bg-transparent px-2 py-2 text-sm sm:text-base text-slate-800 placeholder-slate-500 focus:outline-none"
-                      />
-                      {isLoadingLive && searchQuery.trim().length >= 2 && (
-                        <Loader2 className="w-4 h-4 text-slate-500 animate-spin mr-1.5 shrink-0" />
-                      )}
-                      {searchQuery && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            handleSearchChange('');
-                            setIsHeroSearchFocused(false);
-                          }}
-                          aria-label={ui.headerClearSearch}
-                          className="min-w-7 min-h-7 flex items-center justify-center p-1.5 text-slate-600 hover:text-slate-900 rounded-lg mr-1 cursor-pointer transition-colors"
-                          title={ui.headerClearSearch}
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      )}
-                      <button
-                        type="submit"
-                        aria-label={ui.headerSearchButton}
-                        className="px-5 sm:px-6 py-2.5 bg-[#febd69] hover:bg-[#f3a847] active:bg-[#e47911] text-slate-950 font-black text-sm rounded-xl transition-colors shadow-xs shrink-0 flex items-center gap-1.5 cursor-pointer border border-[#febd69]"
-                      >
-                        <Search className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
-                        <span className="hidden sm:inline">{ui.headerSearchButton}</span>
-                      </button>
-                    </div>
-                  </form>
-
-                  {isHeroSearchFocused && searchQuery.trim().length >= 2 && (
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-150 max-h-[75vh] overflow-y-auto">
-                      {filteredProducts.length > 0 && (
-                        <div>
-                          <div className="p-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-700 uppercase tracking-wider">
-                            <span>{ui.searchRecommendedCatalog}</span>
-                            <span className="text-indigo-700">
-                              {filteredProducts.length} {ui.productsUnit}
-                            </span>
-                          </div>
-
-                          <div className="divide-y divide-slate-100">
-                            {filteredProducts.slice(0, 5).map((product) => (
-                              <button
-                                key={product.id}
-                                type="button"
-                                onClick={() => {
-                                  setIsHeroSearchFocused(false);
-                                  handleSearchChange(product.title);
-                                  const target = document.getElementById('catalogo-productos');
-                                  if (target) target.scrollIntoView({ behavior: 'smooth' });
-                                }}
-                                className="w-full text-left p-3 hover:bg-indigo-50/60 transition-colors flex items-center gap-2.5 cursor-pointer"
-                              >
-                                <span className="relative block w-11 h-11 rounded-lg bg-slate-50 shrink-0 overflow-hidden border border-slate-200">
-                                  <Image
-                                    src={product.imageUrl}
-                                    alt={product.title}
-                                    fill
-                                    sizes="44px"
-                                    className="object-contain p-1"
-                                  />
-                                </span>
-                                <span className="block flex-1 min-w-0">
-                                  <span className="block text-xs font-bold text-slate-900 truncate">
-                                    {product.title}
-                                  </span>
-                                  <span className="flex items-center gap-2 mt-0.5">
-                                    <span className="text-xs font-black text-indigo-700">
-                                      {formatPrice(product.priceText)}
-                                    </span>
-                                    <span className="text-[10px] text-slate-600 flex items-center gap-0.5">
-                                      <Star className="w-3 h-3 text-amber-500 fill-amber-400" />
-                                      {product.rating}
-                                    </span>
-                                  </span>
-                                </span>
-                                <ArrowRight className="w-4 h-4 text-slate-500 shrink-0" />
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {liveAmazonProducts.length > 0 && (
-                        <div className={filteredProducts.length > 0 ? 'border-t-2 border-slate-100' : ''}>
-                          <div className="p-2.5 bg-gradient-to-r from-amber-50/80 to-orange-50/50 border-b border-amber-100 flex items-center justify-between text-[11px] font-bold text-amber-900 uppercase tracking-wider">
-                            <div className="flex items-center gap-1.5">
-                              <ShoppingBag className="w-3.5 h-3.5 text-amber-700" />
-                              <span>
-                                {ui.searchLiveFrom} {amazonSiteName}
-                              </span>
-                            </div>
-                            <span className="text-[9px] bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded-full font-black">
-                              {ui.searchLivePrices}
-                            </span>
-                          </div>
-
-                          <div className="divide-y divide-slate-100">
-                            {liveAmazonProducts.slice(0, 5).map((item) => (
-                              <a
-                                key={item.asin}
-                                href={item.url}
-                                target="_blank"
-                                rel="noopener noreferrer sponsored"
-                                onClick={() => setIsHeroSearchFocused(false)}
-                                className="p-3 hover:bg-amber-50/50 transition-colors flex items-center gap-2.5 cursor-pointer"
-                              >
-                                <div className="relative w-11 h-11 rounded-lg bg-white shrink-0 overflow-hidden border border-slate-200 shadow-2xs">
-                                  {item.imageUrl ? (
-                                    <Image
-                                      src={item.imageUrl}
-                                      alt={item.title}
-                                      fill
-                                      sizes="44px"
-                                      unoptimized
-                                      className="object-contain p-1"
-                                    />
-                                  ) : (
-                                    <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-500">
-                                      <ShoppingBag className="w-4 h-4" />
-                                    </div>
-                                  )}
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                  <p className="text-xs font-bold text-slate-900 line-clamp-1">
-                                    {item.title}
-                                  </p>
-                                  <div className="flex items-center gap-2 mt-0.5">
-                                    <span className="text-xs font-black text-amber-800">
-                                      {formatPrice(item.priceText)}
-                                    </span>
-                                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/60">
-                                      Prime
-                                    </span>
-                                  </div>
-                                </div>
-                                <div className="flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-100 text-amber-950 text-[11px] font-bold shrink-0">
-                                  <span>{ui.searchBuyBtn}</span>
-                                  <ExternalLink className="w-3 h-3" />
-                                </div>
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {(filteredProducts.length > 0 || liveAmazonProducts.length > 0) && (
-                        <div className="p-2.5 bg-slate-50 border-t border-slate-100">
-                          <a
-                            href={getAmazonSearchUrl(searchQuery.trim(), amazonRegion)}
-                            target="_blank"
-                            rel="noopener noreferrer sponsored"
-                            className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 text-xs font-black shadow-xs"
-                          >
-                            <span>
-                              {ui.searchDirectOn} {amazonSiteName}
-                            </span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {/* QUICK INSPIRATION CHIPS */}
-                <div className="flex flex-nowrap sm:flex-wrap items-center sm:justify-center gap-2 mb-2 sm:mb-6 max-w-3xl mx-auto overflow-x-auto sm:overflow-visible pb-1 sm:pb-0 [&>*]:shrink-0 [&>*]:whitespace-nowrap">
-                  <span className="text-xs font-semibold text-slate-600 mr-1 flex items-center gap-1">
-                    {ui.navFilters}:
-                  </span>
-                  {QUICK_PROMPTS.map((prompt) => {
-                    const label = getPromptLabel(prompt);
-                    return (
-                      <button
-                        key={prompt.id}
-                        type="button"
-                        onClick={() => handleQuickPrompt(prompt)}
-                        className="text-xs px-3.5 py-2 sm:py-1.5 min-h-[40px] inline-flex items-center rounded-full font-semibold bg-slate-50 hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 hover:text-slate-950 transition-all shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* AI GIFT FINDER POPUP TRIGGER */}
-                <div className="flex items-center justify-center gap-3 mb-1 sm:mb-3.5">
-                  <button
-                    type="button"
-                    onClick={() => setIsAiModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#232f3e] hover:bg-[#131921] text-amber-300 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-102 active:scale-98 cursor-pointer"
-                  >
-                    <Bot className="w-4 h-4 text-amber-400 animate-pulse" aria-hidden="true" />
-                    <span>{ui.aiWizardOpenBtn}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
-                  </button>
-                </div>
               </div>
 
-              {/* Trust Badges */}
-              <div className="hidden sm:flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs font-medium text-slate-600 pt-3 border-t border-slate-100">
-                <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-700" aria-hidden="true" />
-                  {ui.trustGuarantee} ({amazonSiteName})
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <TrendingUp className="w-4 h-4 text-amber-700" aria-hidden="true" />
-                  {ui.trustRatings}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <BadgePercent className="w-4 h-4 text-orange-700" aria-hidden="true" />
-                  {ui.trustStock}
-                </span>
+              <div className="relative z-10 flex items-end justify-between gap-2 mt-auto">
+                <Link
+                  href={localePath('/competicion')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-black text-xs shadow-sm transition-colors cursor-pointer shrink-0"
+                >
+                  <span>{isEs ? 'Explorar' : 'Explore'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <div className="relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl bg-white p-1.5 shadow-md overflow-hidden shrink-0">
+                  <Image
+                    src="https://m.media-amazon.com/images/I/71SJzfPx9FL._AC_UL320_.jpg"
+                    alt="LEGO Speed Champions Ferrari F1"
+                    fill
+                    sizes="112px"
+                    unoptimized
+                    className="object-contain p-1 group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
               </div>
             </div>
 
-            {/* RIGHT SHOWCASE WING */}
-            <aside
-              aria-label={ui.rightWingAria}
-              onMouseEnter={() => setIsRightPaused(true)}
-              onMouseLeave={() => setIsRightPaused(false)}
-              className="hidden lg:flex flex-col w-64 xl:w-72 2xl:w-80 shrink-0 bg-gradient-to-b from-emerald-50/80 via-white to-emerald-50/40 rounded-3xl p-5 shadow-lg shadow-emerald-900/5 border-2 border-emerald-400/90 relative group overflow-hidden"
-            >
-              <div>
-                <div className="bg-[#131921] -mx-5 -mt-5 px-4 py-3.5 border-b-2 border-emerald-400/60 flex items-center justify-between mb-3 text-white">
-                  <div>
-                    <p className="text-sm font-black text-emerald-300 flex items-center gap-1.5 uppercase tracking-wide">
-                      <span aria-hidden="true">⚡</span>
-                      <span>{tBudget('<20')}</span>
-                    </p>
-                    <p className="text-[11px] text-emerald-200/90 font-medium">{ui.rightWingSubtitle}</p>
-                  </div>
-                </div>
-
-                <div className="overflow-hidden w-full rounded-2xl">
-                  <div
-                    className="flex transition-transform duration-700 ease-out"
-                    style={{ transform: `translateX(-${rightCarouselIndex * 100}%)` }}
-                  >
-                    {rightSlides.map((slideProducts, sIdx) => {
-                      const isHiddenSlide = sIdx !== rightCarouselIndex;
-                      return (
-                        <div
-                          key={sIdx}
-                          aria-hidden={isHiddenSlide}
-                          inert={isHiddenSlide ? true : undefined}
-                          className="w-full shrink-0 grid grid-cols-2 gap-2.5"
-                        >
-                          {slideProducts.map((item) => {
-                            const amazonUrl = getAmazonProductUrl(
-                              item.asin,
-                              item.searchQuery || item.title,
-                              amazonRegion
-                            );
-                            const shortTitle = item.title.split(' - ')[0].trim();
-                            return (
-                              <a
-                                key={item.id}
-                                href={amazonUrl}
-                                target="_blank"
-                                rel="noopener noreferrer sponsored"
-                                tabIndex={isHiddenSlide ? -1 : undefined}
-                                className="group/item flex flex-col p-2 rounded-2xl bg-white hover:bg-emerald-100/60 border border-emerald-200/80 hover:border-emerald-400 transition-all cursor-pointer shadow-xs hover:shadow-md"
-                              >
-                                <div className="relative w-full aspect-square bg-white rounded-xl overflow-hidden mb-1.5 p-1 border border-emerald-100">
-                                  <Image
-                                    src={item.imageUrl}
-                                    alt={shortTitle}
-                                    fill
-                                    sizes="(max-width: 640px) 120px, 150px"
-                                    className="object-contain p-1 group-hover/item:scale-105 transition-transform"
-                                  />
-                                </div>
-                                <span className="text-[11px] font-bold text-slate-800 truncate h-4 leading-4 block group-hover/item:text-emerald-900 transition-colors">
-                                  {shortTitle}
-                                </span>
-                                <div className="flex items-center justify-between mt-0.5">
-                                  <span className="text-xs font-black text-emerald-800">
-                                    {formatPrice(item.priceText)}
-                                  </span>
-                                  <span className="text-[10px] text-slate-700 font-bold">
-                                    {ui.badgeTop}
-                                  </span>
-                                </div>
-                              </a>
-                            );
-                          })}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-center gap-1 mt-3">
-                  {rightSlides.map((_, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setRightCarouselIndex(idx)}
-                      aria-current={rightCarouselIndex === idx ? 'true' : undefined}
-                      aria-label={`${ui.slideIndicatorAria} ${idx + 1}`}
-                      className="min-w-6 min-h-6 inline-flex items-center justify-center p-1 rounded-full cursor-pointer"
-                    >
-                      <span
-                        className={`block w-3.5 h-1.5 rounded-full origin-center transition-transform transition-colors ${
-                          rightCarouselIndex === idx
-                            ? 'scale-x-100 bg-emerald-700'
-                            : 'scale-x-50 bg-slate-400 hover:bg-slate-500'
-                        }`}
-                      />
-                    </button>
-                  ))}
-                </div>
+            {/* CARD 3 (RIGHT 3 COLS): REACONDICIONADOS HASTA -50% */}
+            <div className="lg:col-span-3 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#064e3b] via-[#043f30] to-[#022c22] text-white shadow-md ring-1 ring-emerald-400/35 p-5 flex flex-col justify-between min-h-[210px] sm:min-h-[248px] group">
+              <div className="relative z-10">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-400 text-slate-950 font-black text-[10px] uppercase tracking-wider mb-3">
+                  {isEs ? '1 AÑO GARANTÍA AMAZON' : '1-YEAR AMAZON WARRANTY'}
+                </span>
+                <h2 className="text-xl sm:text-[22px] font-black tracking-tight leading-[1.15] text-white mb-1.5">
+                  {isEs ? (
+                    <>
+                      Reacondicionados{' '}
+                      <span className="block text-emerald-300">hasta -50%</span>
+                    </>
+                  ) : (
+                    'Renewed up to -50%'
+                  )}
+                </h2>
+                <p className="text-xs text-emerald-100/90 leading-snug mb-3">
+                  {isEs
+                    ? 'iPhone, iPad y cafeteras como nuevos con test de 40 puntos.'
+                    : 'Certified iPhone, iPad & espresso machines.'}
+                </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => handleQuickPrompt({ query: '', price: '<20', sort: 'price-asc' })}
-                className="w-full pt-2.5 mt-3 border-t border-emerald-200 text-xs font-bold text-emerald-900 hover:text-emerald-950 flex items-center justify-between group/link cursor-pointer bg-emerald-100/80 -mx-5 -mb-5 px-5 py-3 text-left"
-              >
-                <span>
-                  {ui.showcaseViewOffer} ({tBudget('<20')})
-                </span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" aria-hidden="true" />
-              </button>
-            </aside>
+              <div className="relative z-10 flex items-end justify-between gap-2 mt-auto">
+                <Link
+                  href={localePath('/reacondicionados')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-black text-xs shadow-sm transition-colors cursor-pointer shrink-0"
+                >
+                  <span>{isEs ? 'Ver Chollos' : 'View Deals'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <div className="relative w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-white p-1.5 shadow-md overflow-hidden shrink-0">
+                  <Image
+                    src="/images/products/phone-iphone-15.jpg"
+                    alt="iPhone 15 Reacondicionado"
+                    fill
+                    sizes="80px"
+                    className="object-contain p-1 group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1393,105 +902,58 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
           onApplyRecommendation={handleApplyRecommendation}
         />
 
-        {/* TRENDING DEALS & QUICK BUDGET ACTION BAR (NAVIDAD & REYES EDITION) */}
-        <section aria-label={ui.rightWingTitle} className="hidden sm:block my-6">
-          <div className="bg-gradient-to-r from-slate-950 via-[#131921] to-slate-950 text-white rounded-3xl p-4 sm:p-5 border-2 border-amber-400/80 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-xs">
-                    <span aria-hidden="true">🎄</span> {isEs ? 'NAVIDAD Y REYES 2026' : 'CHRISTMAS & HOLIDAY 2026'}
+        {/* CATALOG TOOLBAR + COMPACT 1-ROW QUICK FILTERS */}
+        <div id="catalogo-productos" className="pt-0">
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs mb-4 sm:mb-5">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div>
+                <h1 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight flex flex-wrap items-center gap-2">
+                  <span>
+                    {selectedCategory !== 'all'
+                      ? tTerm(selectedCategory)
+                      : currentAgeMeta && localizedAgeMeta
+                      ? localizedAgeMeta.h1
+                      : i18nConfig
+                      ? applyCurrencyDisplay(i18nConfig.h1, activeCurrency)
+                      : isEs
+                      ? 'Los Regalos Mejor Valorados Hoy'
+                      : ui.showingAllCatalog}
                   </span>
-                  <span className="text-xs text-amber-300 font-bold">
-                    {amazonSiteName} · {activeCurrency}
+                  {searchQuery.trim() && (
+                    <span className="text-xs font-bold text-[#007185] bg-cyan-50 border border-cyan-200 px-2.5 py-0.5 rounded-full">
+                      &ldquo;{searchQuery}&rdquo;
+                    </span>
+                  )}
+                </h1>
+                <p className="text-xs text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                  <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                    {isEs ? 'Actualizado cada día a las 00:00' : 'Updated daily at 00:00'}
                   </span>
-                </div>
-                <h2 className="text-base sm:text-lg font-black text-white leading-tight">
-                  {isEs
-                    ? 'Especial Navidad y Amigo Invisible: Regalos Top Valorados con Envío Rápido'
-                    : `${ui.leftWingTitle} · ${ui.verifiedCatalogNote}`}
-                </h2>
-                <p className="text-xs text-slate-200 leading-snug">
-                  {isEs
-                    ? 'Precios actualizados hoy en Amazon con envío rápido Prime y plazo de devolución ampliado para Navidad.'
-                    : `${ui.trustPrimeShipping} · ${ui.trustFreeReturns}`}
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    <strong className="text-slate-800 font-bold">
+                      {filteredProducts.length + liveAmazonProducts.length}
+                    </strong>{' '}
+                    {ui.productsUnit} · {amazonSiteName}
+                  </span>
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <Link
-                  href={localePath('/navidad')}
-                  className="px-4 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 hover:text-white font-black text-xs flex items-center gap-1.5 transition-all shadow-md hover:scale-102 active:scale-98 cursor-pointer border-2 border-emerald-400"
-                >
-                  <span aria-hidden="true">🎄</span>
-                  <span>{isEs ? 'Ver Especial Navidad' : 'Christmas Hub'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
                 <button
                   type="button"
-                  onClick={() => handleQuickPrompt({ query: 'ofertas', sort: 'rating' })}
-                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black text-xs flex items-center gap-1.5 transition-all shadow-md hover:scale-102 active:scale-98 cursor-pointer"
+                  onClick={() => setIsAiModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-[#232f3e] hover:bg-[#131921] text-white font-bold text-xs transition-colors cursor-pointer shrink-0"
                 >
-                  <span>🔥 {ui.sortRating}</span>
+                  <Bot className="w-3.5 h-3.5 text-[#ffd814]" aria-hidden="true" />
+                  <span>{isEs ? 'Asistente IA' : ui.aiWizardOpenBtn}</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleQuickPrompt({ query: '', price: '<20', sort: 'price-asc' })}
-                  className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs flex items-center gap-1.5 transition-all hover:scale-102 active:scale-98 cursor-pointer"
-                >
-                  <span>💸 {tBudget('<20')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleQuickPrompt({ query: '', price: '<15', sort: 'price-asc' })}
-                  className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs flex items-center gap-1.5 transition-all hover:scale-102 active:scale-98 cursor-pointer"
-                >
-                  <span>🎁 {tBudget('<15')}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* CATALOG SECTION */}
-        <div id="catalogo-productos" className="pt-0 sm:pt-2">
-          <div className="bg-white border border-slate-200/90 rounded-2xl p-2.5 sm:p-4 shadow-xs mb-3 sm:mb-6">
-            <div
-              className={`flex flex-wrap items-center justify-between gap-3 ${
-                !showAdvancedFilters ? 'pb-3 border-b border-slate-100' : ''
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="w-2 h-6 rounded-full bg-amber-500 shrink-0"></span>
-                <div>
-                  <h2 className="text-base sm:text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <span>
-                      {selectedCategory !== 'all'
-                        ? tTerm(selectedCategory)
-                        : currentAgeMeta
-                        ? tTerm(currentAgeMeta.label)
-                        : ui.showingAllCatalog}
-                    </span>
-                    {searchQuery.trim() && (
-                      <span className="text-[11px] font-bold text-amber-900 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-full">
-                        &ldquo;{searchQuery}&rdquo;
-                      </span>
-                    )}
-                  </h2>
-                  <p className="text-[11px] text-slate-600">
-                    <strong className="text-slate-900 font-bold">
-                      {filteredProducts.length + liveAmazonProducts.length}
-                    </strong>{' '}
-                    {ui.productsUnit} · {ui.amazonStoreBadge}
-                  </p>
-                </div>
-              </div>
-
-              <div className="w-full sm:w-auto flex items-center gap-2">
-                <div className="flex-1 sm:flex-none flex items-center justify-between sm:justify-start gap-1.5 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 min-w-0">
-                  <span className="text-[11px] text-slate-600 font-bold shrink-0 whitespace-nowrap">{ui.sortLabel}:</span>
+                <div className="flex items-center gap-1.5 h-9 bg-slate-50 border border-slate-200 rounded-xl px-2.5 min-w-0">
+                  <span className="text-[11px] text-slate-500 font-semibold shrink-0 hidden sm:inline">
+                    {ui.sortLabel}:
+                  </span>
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'rating')}
@@ -1510,103 +972,113 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                   onClick={() => setShowAdvancedFilters((prev) => !prev)}
                   aria-expanded={showAdvancedFilters}
                   aria-label={showAdvancedFilters ? ui.hideFilters : ui.showMoreFilters}
-                  title={showAdvancedFilters ? ui.hideFilters : ui.showMoreFilters}
-                  className={`inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:px-3 text-xs font-bold rounded-xl border transition-all cursor-pointer shrink-0 whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold rounded-xl border transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
                     showAdvancedFilters
-                      ? 'bg-amber-100 text-amber-950 border-amber-300'
-                      : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                      ? 'bg-[#131921] text-white border-[#131921]'
+                      : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300'
                   }`}
                 >
-                  <SlidersHorizontal className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-700 shrink-0" aria-hidden="true" />
-                  <span className="hidden sm:inline">
-                    {showAdvancedFilters ? ui.hideFilters : ui.showMoreFilters}
-                  </span>
+                  <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{isEs ? 'Filtros' : showAdvancedFilters ? ui.hideFilters : ui.showMoreFilters}</span>
                 </button>
               </div>
             </div>
 
-            {!showAdvancedFilters && (
-              <div className="pt-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mr-0.5 w-full sm:w-auto mb-0.5 sm:mb-0">
-                    {ui.maxBudgetLabel}:
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPrice('all')}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
-                      selectedPrice === 'all'
-                        ? 'bg-slate-900 text-white border-slate-900'
-                        : 'bg-gradient-to-b from-white to-indigo-50/35 text-slate-800 border-indigo-200/85 hover:border-indigo-400 hover:bg-indigo-50/70'
-                    }`}
-                  >
-                    {ui.ageAllShort}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPrice('<15')}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
-                      selectedPrice === '<15'
-                        ? 'bg-emerald-700 text-white'
-                        : 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200/80'
-                    }`}
-                  >
-                    <span aria-hidden="true">🟢</span>
-                    <span>{tBudget('<15')}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPrice('15-30')}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
-                      selectedPrice === '15-30'
-                        ? 'bg-amber-400 text-slate-950'
-                        : 'bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200/80'
-                    }`}
-                  >
-                    <span aria-hidden="true">🟡</span>
-                    <span>{tBudget('15-30')}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPrice('30-60')}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
-                      selectedPrice === '30-60'
-                        ? 'bg-purple-700 text-white'
-                        : 'bg-purple-50 text-purple-900 hover:bg-purple-100 border border-purple-200/80'
-                    }`}
-                  >
-                    <span aria-hidden="true">🟣</span>
-                    <span>{tBudget('30-60')}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPrice('>60')}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
-                      selectedPrice === '>60'
-                        ? 'bg-indigo-700 text-white'
-                        : 'bg-indigo-50 text-indigo-900 hover:bg-indigo-100 border border-indigo-200/80'
-                    }`}
-                  >
-                    <span aria-hidden="true">💎</span>
-                    <span>{tBudget('>60')}</span>
-                  </button>
-                </div>
+            {/* 1-ROW QUICK FILTER PILLS */}
+            <div className="pt-3 flex items-center gap-2 overflow-x-auto pb-0.5 [&>*]:shrink-0 [&>*]:whitespace-nowrap">
+              {[
+                {
+                  id: 'all',
+                  label: isEs ? 'Todos' : ui.ageAllShort,
+                  active:
+                    selectedAge === 'all' &&
+                    selectedGender === 'all' &&
+                    selectedPrice === 'all' &&
+                    selectedCategory === 'all' &&
+                    !searchQuery,
+                  action: () => handleQuickPrompt({ query: '' }),
+                },
+                {
+                  id: 'babies',
+                  label: isEs ? 'Bebés 0-3' : tTerm('Bebés (0-12 meses)'),
+                  active: selectedAge === '1-3' || selectedAge === '0-12m',
+                  action: () => handleQuickPrompt({ query: '', age: '1-3' }),
+                },
+                {
+                  id: 'kids',
+                  label: isEs ? 'Niños 4-12' : '4-12',
+                  active: selectedAge === '7-9',
+                  action: () => handleQuickPrompt({ query: '', age: '7-9' }),
+                },
+                {
+                  id: 'teens',
+                  label: isEs ? 'Adolescentes' : 'Teens',
+                  active: selectedAge === '13-15',
+                  action: () => handleQuickPrompt({ query: '', age: '13-15' }),
+                },
+                {
+                  id: 'men',
+                  label: isEs ? 'Hombre' : tTerm('Regalos para Él'),
+                  active: selectedGender === 'boy',
+                  action: () => handleQuickPrompt({ query: '', gender: 'boy' }),
+                },
+                {
+                  id: 'women',
+                  label: isEs ? 'Mujer' : tTerm('Regalos para Ella'),
+                  active: selectedGender === 'girl',
+                  action: () => handleQuickPrompt({ query: '', gender: 'girl' }),
+                },
+                {
+                  id: 'under20',
+                  label: isEs ? 'Menos de 20 €' : tBudget('<20'),
+                  active: selectedPrice === '<20',
+                  action: () => handleQuickPrompt({ query: '', price: '<20', sort: 'price-asc' }),
+                },
+                {
+                  id: 'under15',
+                  label: isEs ? 'Amigo Invisible (<15 €)' : tBudget('<15'),
+                  active: selectedPrice === '<15',
+                  action: () => handleQuickPrompt({ query: '', price: '<15', sort: 'price-asc' }),
+                },
+                {
+                  id: 'gaming',
+                  label: 'Gaming',
+                  active: searchQuery === 'gaming',
+                  action: () => handleQuickPrompt({ query: 'gaming' }),
+                },
+              ].map((pill) => (
+                <button
+                  key={pill.id}
+                  type="button"
+                  onClick={pill.action}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer border ${
+                    pill.active
+                      ? 'bg-[#131921] text-white border-[#131921] shadow-xs'
+                      : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  {pill.label}
+                </button>
+              ))}
 
-                {selectedPrice !== 'all' && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPrice('all')}
-                    className="text-[11px] font-bold text-rose-700 hover:underline cursor-pointer shrink-0 ml-auto"
-                  >
-                    ✕ {ui.clearFilters}
-                  </button>
-                )}
-              </div>
-            )}
+              {(selectedAge !== 'all' ||
+                selectedGender !== 'all' ||
+                selectedPrice !== 'all' ||
+                selectedCategory !== 'all' ||
+                searchQuery.trim() !== '') && (
+                <button
+                  type="button"
+                  onClick={() => handleQuickPrompt({ query: '' })}
+                  className="text-xs font-bold text-rose-700 hover:underline cursor-pointer pl-2 ml-auto"
+                >
+                  ✕ {ui.clearFilters}
+                </button>
+              )}
+            </div>
           </div>
 
           {showAdvancedFilters && (
-            <div className="animate-in fade-in duration-200 mb-6">
+            <div className="animate-in fade-in duration-200 mb-5">
               <FilterBar
                 selectedAge={selectedAge}
                 onSelectAge={handleSelectAge}
@@ -1699,7 +1171,7 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
         {/* PRODUCTS GRID */}
         {filteredProducts.length > 0 ? (
           <>
-            <section className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5 lg:gap-3 mb-12">
+            <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 mb-10">
               {sortedFilteredProducts.slice(0, visibleCount).map((product, idx) => (
                 <ProductCard
                   key={product.id}
@@ -1739,25 +1211,53 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
             </section>
 
             {sortedFilteredProducts.length > visibleCount && (
-              <div className="mb-12 flex flex-col items-center justify-center gap-2">
+              <div className="mb-10 flex flex-col items-center justify-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setVisibleCount((prev) => prev + 18)}
-                  className="px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-700 to-indigo-800 hover:from-indigo-800 hover:to-indigo-900 text-white font-black text-sm shadow-md hover:shadow-lg hover:shadow-indigo-500/20 transition-all flex items-center gap-2.5 cursor-pointer hover:scale-102 active:scale-98"
+                  onClick={() => setVisibleCount((prev) => prev + 20)}
+                  className="px-8 py-3.5 rounded-xl bg-[#131921] hover:bg-[#232f3e] text-white font-bold text-sm shadow-sm transition-colors flex items-center gap-2.5 cursor-pointer"
                 >
-                  <RefreshCw className="w-4 h-4 text-amber-300" aria-hidden="true" />
+                  <RefreshCw className="w-4 h-4 text-[#ffd814]" aria-hidden="true" />
                   <span>
                     {isEs
-                      ? 'Cargar más ideas de regalo (+18 productos)'
-                      : `${ui.amazonGridBtn} (+18 ${ui.productsUnit})`}
+                      ? 'Cargar más ideas de regalo (+20 productos)'
+                      : `${ui.amazonGridBtn} (+20 ${ui.productsUnit})`}
                   </span>
                 </button>
-                <span className="text-xs text-slate-700 font-medium">
+                <span className="text-xs text-slate-600 font-medium">
                   {Math.min(visibleCount, sortedFilteredProducts.length)} / {sortedFilteredProducts.length}{' '}
                   {ui.ideasUnit}
                 </span>
               </div>
             )}
+
+            {/* SLEEK DARK-NAVY WHATSAPP GROUP VOTING BAND */}
+            <section
+              aria-label={ui.navVoting}
+              className="mb-10 rounded-2xl bg-[#131921] text-white px-5 py-5 sm:px-7 sm:py-6 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            >
+              <div className="space-y-1">
+                <h2 className="text-base sm:text-xl font-black tracking-tight text-white">
+                  {isEs
+                    ? '¿Regalo en grupo? Decide sin discusiones por WhatsApp'
+                    : votingHub.breadcrumbLabel}
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300">
+                  {isEs
+                    ? 'Añade tus favoritos con el corazón y comparte el enlace de votación en 1 clic.'
+                    : votingHub.subtitle}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsDrawerOpen(true)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-black text-xs sm:text-sm shadow-sm transition-colors cursor-pointer shrink-0"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>{isEs ? 'Crear votación' : ui.navVoting}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </section>
 
             {(selectedCategory !== 'all' ||
               selectedAge !== 'all' ||
@@ -1826,7 +1326,7 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                   </button>
                 </div>
 
-                <section className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5 lg:gap-3 mb-12">
+                <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 mb-10">
                   {sortedLiveAmazonProducts.map((liveProd) => (
                     <LiveAmazonProductCard
                       key={liveProd.asin}

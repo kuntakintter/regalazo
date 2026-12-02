@@ -325,53 +325,26 @@ export default function HeaderDesktop({
         </div>
       </div>
 
-      {/* 2. SUB-NAV MENÚ DE ESCRITORIO */}
-      <nav aria-label={ui.navMenu} className="bg-[#1f2833] text-white border-t border-slate-700/60 shadow-inner">
+      {/* 2. SUB-NAV MENÚ DE ESCRITORIO — Estilo Amazon limpio sin bordes neón */}
+      <nav aria-label={ui.navMenu} className="bg-[#232f3e] text-white border-t border-white/10">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center gap-3 py-2 text-xs">
-            {/* Botón Destacado: Reacondicionados Certificados Amazon */}
-            <Link
-              href={localePath('/reacondicionados')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-950/90 hover:bg-emerald-900 border-2 border-emerald-400 hover:border-emerald-300 text-emerald-200 hover:text-white font-black text-xs tracking-wide transition-all shadow-md shadow-emerald-500/15 whitespace-nowrap shrink-0 hover:scale-105 active:scale-98"
-              title={
-                localeKey === 'es' || localeKey === 'es-us'
-                  ? 'Productos Reacondicionados Certificados de Amazon - 100% Funcionales con 1 Año de Garantía'
-                  : 'Certified Amazon Renewed Tech - 100% Functional with 1-Year Official Warranty'
-              }
-            >
-              <span className="text-sm leading-none" aria-hidden="true">♻️</span>
-              <span>{localeKey === 'es' || localeKey === 'es-us' ? 'Reacondicionados' : 'Refurbished'}</span>
-            </Link>
-
-            {/* Botón Destacado: Mundo de la Competición */}
-            <Link
-              href={localePath('/competicion')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-600/35 via-rose-700/25 to-amber-600/30 hover:from-red-600/60 hover:to-amber-500/50 border border-red-500/60 hover:border-red-400 text-white font-black text-xs tracking-wide transition-all shadow-md whitespace-nowrap shrink-0 hover:scale-105 active:scale-98 ring-1 ring-red-500/40 group"
-              title={tTerm('Mundo de la Competición')}
-            >
-              <span className="text-sm group-hover:scale-115 transition-transform" aria-hidden="true">🏁</span>
-              <span className="font-black bg-gradient-to-r from-white via-red-100 to-amber-200 bg-clip-text text-transparent">
-                {tTerm('Mundo de la Competición')}
-              </span>
-            </Link>
-
+          <div className="flex items-center justify-center gap-1 xl:gap-2 py-1.5 text-[13px]">
             {/* Dropdown Edades */}
             <div ref={agesDropdownRef} className="relative shrink-0">
               <button
                 type="button"
                 onClick={() => setIsAgesOpen((prev) => !prev)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap shadow-2xs ${
+                className={`flex items-center gap-1 px-3 py-1.5 rounded-md text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   isAgesOpen
-                    ? 'bg-[#febd69] text-slate-950 shadow-md ring-2 ring-amber-300/40'
-                    : 'bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 hover:text-amber-100 border border-amber-400/30 hover:border-amber-400/50'
+                    ? 'bg-white/15 text-[#febd69]'
+                    : 'text-white hover:bg-white/10 hover:text-[#febd69]'
                 }`}
                 aria-expanded={isAgesOpen}
               >
-                <span aria-hidden="true">🎁</span>
                 <span>{ui.navAges}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    isAgesOpen ? 'rotate-180 text-slate-950' : 'text-amber-300/80'
+                    isAgesOpen ? 'rotate-180 text-[#febd69]' : 'text-slate-300'
                   }`}
                 />
               </button>
@@ -451,17 +424,16 @@ export default function HeaderDesktop({
                 type="button"
                 onClick={() => setIsPassionsOpen(!isPassionsOpen)}
                 aria-expanded={isPassionsOpen}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs tracking-wide transition-all shadow-2xs cursor-pointer select-none whitespace-nowrap shrink-0 hover:scale-102 active:scale-98 ${
+                className={`flex items-center gap-1 px-3 py-1.5 rounded-md text-[13px] font-semibold transition-colors cursor-pointer select-none whitespace-nowrap shrink-0 ${
                   isPassionsOpen
-                    ? 'bg-purple-500/25 border-purple-400 text-white ring-1 ring-purple-400/50'
-                    : 'bg-white/5 hover:bg-white/15 border-white/10 hover:border-white/25 text-slate-100 hover:text-white font-medium'
+                    ? 'bg-white/15 text-[#febd69]'
+                    : 'text-white hover:bg-white/10 hover:text-[#febd69]'
                 }`}
               >
-                <span aria-hidden="true">🎯</span>
-                <span className="font-semibold">{ui.navThemes}</span>
+                <span>{ui.navThemes}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    isPassionsOpen ? 'rotate-180 text-purple-300' : 'text-slate-300'
+                    isPassionsOpen ? 'rotate-180 text-[#febd69]' : 'text-slate-300'
                   }`}
                 />
               </button>
@@ -512,38 +484,66 @@ export default function HeaderDesktop({
               )}
             </div>
 
-            {/* 3. VOTAR EN GRUPO */}
+            {/* 3. MENOS DE 20€ */}
+            <Link
+              href={localePath('/regalos-menos-20-euros')}
+              className="px-3 py-1.5 rounded-md text-[13px] font-semibold text-white hover:bg-white/10 hover:text-[#febd69] transition-colors whitespace-nowrap shrink-0"
+            >
+              {localeKey === 'es' || localeKey === 'es-us' ? 'Menos de 20 €' : 'Under €20'}
+            </Link>
+
+            {/* 4. REACONDICIONADOS */}
+            <Link
+              href={localePath('/reacondicionados')}
+              className="px-3 py-1.5 rounded-md text-[13px] font-semibold text-emerald-300 hover:bg-white/10 hover:text-emerald-200 transition-colors whitespace-nowrap shrink-0"
+              title={
+                localeKey === 'es' || localeKey === 'es-us'
+                  ? 'Productos Reacondicionados Certificados de Amazon - 100% Funcionales con 1 Año de Garantía'
+                  : 'Certified Amazon Renewed Tech - 100% Functional with 1-Year Official Warranty'
+              }
+            >
+              {localeKey === 'es' || localeKey === 'es-us' ? 'Reacondicionados -50%' : 'Refurbished -50%'}
+            </Link>
+
+            {/* 5. MUNDO DE LA COMPETICIÓN */}
+            <Link
+              href={localePath('/competicion')}
+              className="px-3 py-1.5 rounded-md text-[13px] font-semibold text-rose-300 hover:bg-white/10 hover:text-rose-200 transition-colors whitespace-nowrap shrink-0"
+              title={tTerm('Mundo de la Competición')}
+            >
+              {tTerm('Mundo de la Competición')}
+            </Link>
+
+            {/* 6. CARTA PAPÁ NOEL */}
+            <Link
+              href={localePath('/carta-papa-noel')}
+              className="px-3 py-1.5 rounded-md text-[13px] font-semibold text-amber-300 hover:bg-white/10 hover:text-amber-200 transition-colors whitespace-nowrap shrink-0"
+            >
+              {ui.navLetter}
+            </Link>
+
+            {/* 7. GTA 6 */}
+            <Link
+              href={localePath('/regalos-gta-6')}
+              className="px-3 py-1.5 rounded-md text-[13px] font-semibold text-pink-300 hover:bg-white/10 hover:text-pink-200 transition-colors whitespace-nowrap shrink-0"
+            >
+              GTA 6
+            </Link>
+
+            {/* 8. VOTAR EN GRUPO */}
             <button
               type="button"
               onClick={() => setIsDrawerOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-linear-to-r from-emerald-500/25 to-teal-500/25 hover:from-emerald-500/40 hover:to-teal-500/40 border border-emerald-400/50 hover:border-emerald-300 text-emerald-100 hover:text-white font-black text-xs tracking-wide transition-all shadow-md whitespace-nowrap shrink-0 hover:scale-105 active:scale-98 ring-1 ring-emerald-400/30 cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13px] font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               title={ui.navVoting}
             >
-              <span aria-hidden="true">🗳️</span>
               <span>{ui.navVoting}</span>
-              {' '}
-              <span className="text-[10px] font-black bg-emerald-400 text-slate-950 px-1.5 py-0.2 rounded-full ml-0.5">
-                {voteItems.length}
-              </span>
+              {voteItems.length > 0 && (
+                <span className="text-[10px] font-black bg-[#febd69] text-slate-950 px-1.5 py-0.5 rounded-full leading-none">
+                  {voteItems.length}
+                </span>
+              )}
             </button>
-
-            {/* 4. GTA 6 */}
-            <Link
-              href={localePath('/regalos-gta-6')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-500/25 via-purple-500/25 to-cyan-500/25 hover:from-pink-500/40 hover:to-cyan-500/40 border border-pink-400/50 hover:border-pink-300 text-pink-200 hover:text-white font-black text-xs tracking-wide transition-all shadow-md whitespace-nowrap shrink-0 hover:scale-105 active:scale-98 ring-1 ring-pink-400/30"
-            >
-              <span>🌴</span>
-              <span>GTA 6</span>
-            </Link>
-
-            {/* 5. NAVIDAD & CARTA PAPÁ NOEL */}
-            <Link
-              href={localePath('/carta-papa-noel')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-linear-to-r from-red-600/30 to-amber-500/30 hover:from-red-600/40 hover:to-amber-500/40 border border-amber-400/50 text-amber-200 hover:text-white font-black text-xs tracking-wide transition-all shadow-md whitespace-nowrap shrink-0 hover:scale-105 active:scale-98 ring-1 ring-amber-400/30"
-            >
-              <span>🎅</span>
-              <span>{ui.navLetter}</span>
-            </Link>
           </div>
         </div>
       </nav>

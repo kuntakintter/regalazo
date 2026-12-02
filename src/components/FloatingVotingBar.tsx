@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useVoting } from '@/context/VotingContext';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
 import { ChevronRight } from 'lucide-react';
@@ -8,17 +8,8 @@ import { ChevronRight } from 'lucide-react';
 export default function FloatingVotingBar() {
   const { voteItems, setIsDrawerOpen, isDrawerOpen } = useVoting();
   const { ui, isRtl } = useActiveLocale();
-  const [hasScrolled, setHasScrolled] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setHasScrolled(window.scrollY > 280);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const isVisible = (hasScrolled || voteItems.length > 0) && !isDrawerOpen;
+  const isVisible = voteItems.length > 0 && !isDrawerOpen;
 
   if (!isVisible) return null;
 
