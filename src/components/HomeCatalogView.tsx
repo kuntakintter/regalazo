@@ -117,23 +117,19 @@ function getDailyHash(id: string, seed: number): number {
 const HERO_COMPETICION_SLIDES = [
   {
     src: 'https://m.media-amazon.com/images/I/71SJzfPx9FL._AC_UL320_.jpg',
-    alt: 'LEGO Speed Champions Ferrari F1',
+    alt: 'LEGO Speed Champions Ferrari SF-24 F1',
   },
   {
     src: 'https://m.media-amazon.com/images/I/717GupwNxQL._AC_UL320_.jpg',
-    alt: 'LEGO Speed Champions Aston Martin F1',
+    alt: 'LEGO Speed Champions Aston Martin Alonso F1',
   },
   {
-    src: 'https://m.media-amazon.com/images/I/81qIkZfF+KL._AC_UL320_.jpg',
-    alt: 'Regalos MotoGP y Competición',
+    src: 'https://m.media-amazon.com/images/I/71vf7FTHtAL._AC_UL320_.jpg',
+    alt: 'Thrustmaster T300RS GT Volante Simracing',
   },
   {
-    src: 'https://m.media-amazon.com/images/I/61FXZnbeq0L._AC_SL1500_.jpg',
-    alt: 'SimRacing y Scalextric',
-  },
-  {
-    src: 'https://m.media-amazon.com/images/I/414vmZOTmVL._AC_SL1500_.jpg',
-    alt: 'Merchandising Oficial F1 y MotoGP',
+    src: 'https://m.media-amazon.com/images/I/51JZNf+GOML._AC_SX342_.jpg',
+    alt: 'Gorra Oficial Aston Martin F1 Fernando Alonso 14',
   },
 ] as const;
 
@@ -148,11 +144,7 @@ const HERO_REACONDICIONADOS_SLIDES = [
   },
   {
     src: 'https://m.media-amazon.com/images/I/61O+88bbbSL._AC_UL320_.jpg',
-    alt: 'Cafeteras y Hogar Reacondicionados',
-  },
-  {
-    src: 'https://m.media-amazon.com/images/I/71iWkjXCu9L._AC_UL320_.jpg',
-    alt: 'Auriculares y Electrónica Reacondicionada',
+    alt: 'Cafeteras Espresso Reacondicionadas',
   },
   {
     src: 'https://m.media-amazon.com/images/I/51nIKENY-jL._AC_UL320_.jpg',
@@ -923,22 +915,34 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                   <span>{isEs ? 'Explorar' : 'Explore'}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
-                <div className="relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl bg-white p-1.5 shadow-md overflow-hidden shrink-0">
-                  {HERO_COMPETICION_SLIDES.map((slide, idx) => (
-                    <Image
-                      key={slide.src}
-                      src={slide.src}
-                      alt={slide.alt}
-                      fill
-                      sizes="112px"
-                      unoptimized
-                      className={`object-contain p-1.5 transition-all duration-700 ease-in-out ${
-                        idx === compSlideIdx
-                          ? 'opacity-100 scale-100'
-                          : 'opacity-0 scale-95 pointer-events-none'
-                      }`}
-                    />
-                  ))}
+                <div className="flex flex-col items-center gap-1.5 shrink-0">
+                  <div className="relative w-28 h-22 sm:w-32 sm:h-24 rounded-xl bg-white p-2 shadow-md overflow-hidden ring-1 ring-white/20">
+                    {HERO_COMPETICION_SLIDES.map((slide, idx) => (
+                      <Image
+                        key={slide.src}
+                        src={slide.src}
+                        alt={slide.alt}
+                        fill
+                        sizes="128px"
+                        unoptimized
+                        className={`object-contain p-1.5 transition-all duration-700 ease-in-out ${
+                          idx === compSlideIdx
+                            ? 'opacity-100 scale-100'
+                            : 'opacity-0 scale-95 pointer-events-none'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-1" aria-hidden="true">
+                    {HERO_COMPETICION_SLIDES.map((slide, idx) => (
+                      <span
+                        key={slide.src}
+                        className={`h-1 rounded-full transition-all duration-300 ${
+                          idx === compSlideIdx ? 'w-3.5 bg-[#fde047]' : 'w-1 bg-white/35'
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -974,22 +978,34 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                   <span>{isEs ? 'Ver Chollos' : 'View Deals'}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
-                <div className="relative w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-white p-1.5 shadow-md overflow-hidden shrink-0">
-                  {HERO_REACONDICIONADOS_SLIDES.map((slide, idx) => (
-                    <Image
-                      key={slide.src}
-                      src={slide.src}
-                      alt={slide.alt}
-                      fill
-                      sizes="80px"
-                      unoptimized={slide.src.startsWith('http')}
-                      className={`object-contain p-1.5 transition-all duration-700 ease-in-out ${
-                        idx === reacSlideIdx
-                          ? 'opacity-100 scale-100'
-                          : 'opacity-0 scale-95 pointer-events-none'
-                      }`}
-                    />
-                  ))}
+                <div className="flex flex-col items-center gap-1.5 shrink-0">
+                  <div className="relative w-28 h-22 sm:w-32 sm:h-24 rounded-xl bg-white p-2 shadow-md overflow-hidden ring-1 ring-white/20">
+                    {HERO_REACONDICIONADOS_SLIDES.map((slide, idx) => (
+                      <Image
+                        key={slide.src}
+                        src={slide.src}
+                        alt={slide.alt}
+                        fill
+                        sizes="128px"
+                        unoptimized={slide.src.startsWith('http')}
+                        className={`object-contain p-1.5 transition-all duration-700 ease-in-out ${
+                          idx === reacSlideIdx
+                            ? 'opacity-100 scale-100'
+                            : 'opacity-0 scale-95 pointer-events-none'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-1" aria-hidden="true">
+                    {HERO_REACONDICIONADOS_SLIDES.map((slide, idx) => (
+                      <span
+                        key={slide.src}
+                        className={`h-1 rounded-full transition-all duration-300 ${
+                          idx === reacSlideIdx ? 'w-3.5 bg-emerald-300' : 'w-1 bg-white/35'
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
