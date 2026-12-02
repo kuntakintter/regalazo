@@ -1052,12 +1052,6 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                       {midnightCountdown ?? '00:00:00'}
                     </span>
                   </span>
-                  <span className="hidden sm:inline text-slate-300" aria-hidden="true">
-                    |
-                  </span>
-                  <span className="text-emerald-700 font-semibold">
-                    {isEs ? 'Renovación diaria 00:00' : 'Resets daily at 00:00'}
-                  </span>
                   <span aria-hidden="true">·</span>
                   <span>
                     <strong className="text-slate-800 font-bold">
