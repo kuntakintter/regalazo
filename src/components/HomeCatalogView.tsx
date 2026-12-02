@@ -114,6 +114,52 @@ function getDailyHash(id: string, seed: number): number {
   return ((hash ^ (hash >>> 16)) >>> 0) / 4294967296;
 }
 
+const HERO_COMPETICION_SLIDES = [
+  {
+    src: 'https://m.media-amazon.com/images/I/71SJzfPx9FL._AC_UL320_.jpg',
+    alt: 'LEGO Speed Champions Ferrari F1',
+  },
+  {
+    src: 'https://m.media-amazon.com/images/I/717GupwNxQL._AC_UL320_.jpg',
+    alt: 'LEGO Speed Champions Aston Martin F1',
+  },
+  {
+    src: 'https://m.media-amazon.com/images/I/81qIkZfF+KL._AC_UL320_.jpg',
+    alt: 'Regalos MotoGP y Competición',
+  },
+  {
+    src: 'https://m.media-amazon.com/images/I/61FXZnbeq0L._AC_SL1500_.jpg',
+    alt: 'SimRacing y Scalextric',
+  },
+  {
+    src: 'https://m.media-amazon.com/images/I/414vmZOTmVL._AC_SL1500_.jpg',
+    alt: 'Merchandising Oficial F1 y MotoGP',
+  },
+] as const;
+
+const HERO_REACONDICIONADOS_SLIDES = [
+  {
+    src: '/images/products/phone-iphone-15.jpg',
+    alt: 'iPhone 15 Reacondicionado',
+  },
+  {
+    src: 'https://m.media-amazon.com/images/I/713S72KCbFL._AC_UL320_.jpg',
+    alt: 'Portátiles y Tablets Reacondicionados',
+  },
+  {
+    src: 'https://m.media-amazon.com/images/I/61O+88bbbSL._AC_UL320_.jpg',
+    alt: 'Cafeteras y Hogar Reacondicionados',
+  },
+  {
+    src: 'https://m.media-amazon.com/images/I/71iWkjXCu9L._AC_UL320_.jpg',
+    alt: 'Auriculares y Electrónica Reacondicionada',
+  },
+  {
+    src: 'https://m.media-amazon.com/images/I/51nIKENY-jL._AC_UL320_.jpg',
+    alt: 'Smartphones Reacondicionados con Garantía',
+  },
+] as const;
+
 const HOME_FEATURED_FILTERS = [
   'regalos-para-el',
   'regalos-para-ella',
@@ -184,6 +230,22 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
   const [dailySeed, setDailySeed] = useState<number>(0);
   const [midnightCountdown, setMidnightCountdown] = useState<string | null>(null);
+  const [compSlideIdx, setCompSlideIdx] = useState<number>(0);
+  const [reacSlideIdx, setReacSlideIdx] = useState<number>(0);
+
+  // Subtle auto-rotating mini-carousels for Hero Competición & Reacondicionados photos
+  useEffect(() => {
+    const compTimer = setInterval(() => {
+      setCompSlideIdx((prev) => (prev + 1) % HERO_COMPETICION_SLIDES.length);
+    }, 3200);
+    const reacTimer = setInterval(() => {
+      setReacSlideIdx((prev) => (prev + 1) % HERO_REACONDICIONADOS_SLIDES.length);
+    }, 3800);
+    return () => {
+      clearInterval(compTimer);
+      clearInterval(reacTimer);
+    };
+  }, []);
 
   // Hydration-safe daily rotation & live countdown to 00:00 Europe/Madrid
   useEffect(() => {
@@ -862,14 +924,21 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
                 <div className="relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl bg-white p-1.5 shadow-md overflow-hidden shrink-0">
-                  <Image
-                    src="https://m.media-amazon.com/images/I/71SJzfPx9FL._AC_UL320_.jpg"
-                    alt="LEGO Speed Champions Ferrari F1"
-                    fill
-                    sizes="112px"
-                    unoptimized
-                    className="object-contain p-1 group-hover:scale-105 transition-transform duration-300"
-                  />
+                  {HERO_COMPETICION_SLIDES.map((slide, idx) => (
+                    <Image
+                      key={slide.src}
+                      src={slide.src}
+                      alt={slide.alt}
+                      fill
+                      sizes="112px"
+                      unoptimized
+                      className={`object-contain p-1.5 transition-all duration-700 ease-in-out ${
+                        idx === compSlideIdx
+                          ? 'opacity-100 scale-100'
+                          : 'opacity-0 scale-95 pointer-events-none'
+                      }`}
+                    />
+                  ))}
                 </div>
               </div>
             </div>
@@ -906,13 +975,21 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
                 <div className="relative w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-white p-1.5 shadow-md overflow-hidden shrink-0">
-                  <Image
-                    src="/images/products/phone-iphone-15.jpg"
-                    alt="iPhone 15 Reacondicionado"
-                    fill
-                    sizes="80px"
-                    className="object-contain p-1 group-hover:scale-105 transition-transform duration-300"
-                  />
+                  {HERO_REACONDICIONADOS_SLIDES.map((slide, idx) => (
+                    <Image
+                      key={slide.src}
+                      src={slide.src}
+                      alt={slide.alt}
+                      fill
+                      sizes="80px"
+                      unoptimized={slide.src.startsWith('http')}
+                      className={`object-contain p-1.5 transition-all duration-700 ease-in-out ${
+                        idx === reacSlideIdx
+                          ? 'opacity-100 scale-100'
+                          : 'opacity-0 scale-95 pointer-events-none'
+                      }`}
+                    />
+                  ))}
                 </div>
               </div>
             </div>
