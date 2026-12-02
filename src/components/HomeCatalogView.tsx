@@ -942,7 +942,7 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                       : i18nConfig
                       ? applyCurrencyDisplay(i18nConfig.h1, activeCurrency)
                       : isEs
-                      ? 'Los Regalos Mejor Valorados Hoy'
+                      ? 'Ideas de Regalos Originales: Los Mejor Valorados Hoy'
                       : ui.showingAllCatalog}
                   </span>
                   {searchQuery.trim() && (
