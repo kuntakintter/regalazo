@@ -105,6 +105,60 @@ function getMadridMidnightCountdown(): string {
   }
 }
 
+function getHomeCommissionTier(p: Product): 'high-impulse' | 'fashion-perfume' | 'low-tech' | 'standard' {
+  const text = `${p.category || ''} ${p.subcategory || ''} ${p.title || ''}`.toLowerCase();
+  const price = parsePrice(p.priceText);
+
+  if (
+    text.includes('smartphone') ||
+    text.includes('telefonía') ||
+    text.includes('telefonia') ||
+    text.includes('móvil') ||
+    text.includes('galaxy s2') ||
+    text.includes('iphone') ||
+    text.includes('portátil') ||
+    text.includes('portatil') ||
+    text.includes('consola') ||
+    (price > 350 && (text.includes('electrónica') || text.includes('tecnología') || text.includes('tv')))
+  ) {
+    return 'low-tech';
+  }
+
+  if (
+    text.includes('perfum') ||
+    text.includes('colonia') ||
+    text.includes('fragancia') ||
+    text.includes('ropa') ||
+    text.includes('moda') ||
+    text.includes('bolso') ||
+    text.includes('calzado') ||
+    text.includes('zapatilla')
+  ) {
+    return 'fashion-perfume';
+  }
+
+  if (
+    price >= 14 &&
+    price <= 140 &&
+    (text.includes('juguete') ||
+      text.includes('lego') ||
+      text.includes('mesa') ||
+      text.includes('libro') ||
+      text.includes('hogar') ||
+      text.includes('cocina') ||
+      text.includes('café') ||
+      text.includes('cafe') ||
+      text.includes('bebé') ||
+      text.includes('bebe') ||
+      text.includes('montessori') ||
+      text.includes('construcción'))
+  ) {
+    return 'high-impulse';
+  }
+
+  return 'standard';
+}
+
 function getDailyHash(id: string, seed: number): number {
   let hash = seed * 2654435761;
   for (let i = 0; i < id.length; i++) {
@@ -471,33 +525,64 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
       list.sort((a, b) => parsePrice(b.priceText) - parsePrice(a.priceText));
     } else if (sortBy === 'rating') {
       list.sort((a, b) => b.rating - a.rating);
-    } else if (isDefaultHomeFeed && dailySeed > 0) {
-      // Daily 00:00 (Europe/Madrid) curated rotation of top-rated >=4.6★ products
+    } else if (isDefaultHomeFeed) {
+      // Daily 00:00 (Europe/Madrid) balanced rotation:
+      // - Keep top-rated (>=4.6★) impulse gifts (7%-10% Amazon categories) up front
+      // - Push expensive low-commission smartphones/tech out of row 1
+      // - Strictly cap perfume/fashion/bags (max 1 in first 4, max 2 in first 12) so Home stays varied!
       const topPool = list.filter((p) => p.rating >= 4.6 && p.imageUrl);
       const restPool = list.filter((p) => !(p.rating >= 4.6 && p.imageUrl));
 
-      topPool.sort((a, b) => {
-        const scoreA =
-          (a.rating || 4.6) * 20 +
-          Math.min(Math.log10((a.reviewsCount || 10) + 1) * 8, 32) +
-          getDailyHash(a.id, dailySeed) * 45;
-        const scoreB =
-          (b.rating || 4.6) * 20 +
-          Math.min(Math.log10((b.reviewsCount || 10) + 1) * 8, 32) +
-          getDailyHash(b.id, dailySeed) * 45;
-        return scoreB - scoreA;
-      });
+      const scoreProduct = (p: Product) => {
+        const tier = getHomeCommissionTier(p);
+        const tierBonus =
+          tier === 'high-impulse'
+            ? 14
+            : tier === 'fashion-perfume'
+            ? 10
+            : tier === 'low-tech'
+            ? -38
+            : 0;
+        const hashBoost = dailySeed > 0 ? getDailyHash(p.id, dailySeed) * 42 : 0;
+        return (
+          (p.rating || 4.6) * 20 +
+          Math.min(Math.log10((p.reviewsCount || 10) + 1) * 8, 32) +
+          tierBonus +
+          hashBoost
+        );
+      };
 
-      // Diversify the top 20 slots so no two adjacent cards repeat the same subcategory
+      topPool.sort((a, b) => scoreProduct(b) - scoreProduct(a));
+
+      // Diversify the top 20 slots with strict category balance and fashion/perfume cap
       const diversifiedTop: Product[] = [];
       const remainingTop = [...topPool];
       const usedSubcatsInWindow: string[] = [];
+      let fashionPerfumeInTop4 = 0;
+      let fashionPerfumeInTop12 = 0;
 
       while (diversifiedTop.length < 20 && remainingTop.length > 0) {
-        const pickIdx = remainingTop.findIndex(
-          (item) => !usedSubcatsInWindow.slice(-3).includes(item.subcategory)
-        );
+        const slotIndex = diversifiedTop.length;
+        const pickIdx = remainingTop.findIndex((item) => {
+          const tier = getHomeCommissionTier(item);
+          // Never put expensive low-commission phones/tech in the first 8 slots
+          if (slotIndex < 8 && tier === 'low-tech') return false;
+          // Cap perfume/fashion/bags so homepage stays a diverse gift store
+          if (tier === 'fashion-perfume') {
+            if (slotIndex < 4 && fashionPerfumeInTop4 >= 1) return false;
+            if (slotIndex < 12 && fashionPerfumeInTop12 >= 2) return false;
+          }
+          // Avoid repeating same subcategory within 4-card window
+          if (usedSubcatsInWindow.slice(-3).includes(item.subcategory)) return false;
+          return true;
+        });
+
         const chosen = remainingTop.splice(pickIdx >= 0 ? pickIdx : 0, 1)[0];
+        const chosenTier = getHomeCommissionTier(chosen);
+        if (chosenTier === 'fashion-perfume') {
+          if (slotIndex < 4) fashionPerfumeInTop4++;
+          if (slotIndex < 12) fashionPerfumeInTop12++;
+        }
         diversifiedTop.push(chosen);
         usedSubcatsInWindow.push(chosen.subcategory);
       }

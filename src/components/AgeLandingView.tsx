@@ -135,7 +135,7 @@ export default function AgeLandingView({
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen relative flex flex-col bg-slate-50 text-slate-900 selection:bg-indigo-600 selection:text-white"
+      className="min-h-screen relative flex flex-col bg-[#f1f3f6] text-slate-900 selection:bg-indigo-600 selection:text-white"
     >
       <ThemeAtmosphere />
 
@@ -288,7 +288,7 @@ export default function AgeLandingView({
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5 lg:gap-3 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 mb-12">
             {ageProducts.map((product) => (
               <ProductCard
                 key={product.id}

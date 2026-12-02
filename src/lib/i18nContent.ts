@@ -339,22 +339,34 @@ export function getLocalizedAgeMeta(
     ageCat?.label || (ageSlug === 'fiesta-revelacion-genero' ? 'Fiesta Revelación de Género' : ageSlug),
     targetCurrency
   );
-  const label = ageRoute?.specificYear
+  const isEnSpecificYear = Boolean(ageRoute?.specificYear && (key === 'en' || key === 'en-gb'));
+  const specificYr = ageRoute?.specificYear;
+  const label = specificYr
     ? key === 'en' || key === 'en-gb'
-      ? ageRoute.specificYear === 1
-        ? 'Gifts for 1-Year-Old Babies & Toddlers'
-        : ageRoute.specificYear >= 16
-        ? `Gifts for ${ageRoute.specificYear}-Year-Old Teens & Youth`
-        : `Gifts for ${ageRoute.specificYear}-Year-Old Kids`
-      : `${baseLabel} · ${ageRoute.specificYear}`
+      ? specificYr === 1
+        ? 'Best Gifts for 1 Year Olds'
+        : specificYr >= 16
+        ? `Best Gifts for ${specificYr} Year Old Teens`
+        : `Best Gifts for ${specificYr} Year Olds`
+      : `${baseLabel} · ${specificYr}`
     : baseLabel;
   const tagline = `${ui.verifiedCatalogNote} · ${label}`;
-  const title = `${label} ${ui.ageTitleSuffix}`;
-  const description = applyCurrencyDisplay(
-    ui.ageDescTemplate.replace('{label}', label).replace('{tagline}', tagline),
-    targetCurrency
-  );
-  const h1 = `${ui.brandName}: ${label} (${ui.badgeUpdated2026})`;
+  const title = isEnSpecificYear
+    ? specificYr === 1
+      ? 'Best Gifts for 1 Year Old (2026): Top Montessori & Baby Toys'
+      : specificYr && specificYr >= 16
+      ? `Best Gifts for ${specificYr} Year Olds (2026): Top Teen Gift Ideas`
+      : `Best Gifts for ${specificYr} Year Olds (2026): Top Toys & Gift Ideas`
+    : `${label} ${ui.ageTitleSuffix}`;
+  const description = isEnSpecificYear && specificYr === 1
+    ? 'Looking for the best gifts for a 1 year old? Compare top-rated Montessori wooden toys, walkers & 1st birthday gift ideas for boys and girls (2026).'
+    : applyCurrencyDisplay(
+        ui.ageDescTemplate.replace('{label}', label).replace('{tagline}', tagline),
+        targetCurrency
+      );
+  const h1 = isEnSpecificYear && specificYr === 1
+    ? 'Best Gifts for 1 Year Old (2026): Top-Rated Baby & Montessori Toys'
+    : `${ui.brandName}: ${label} (${ui.badgeUpdated2026})`;
 
   return {
     title,
