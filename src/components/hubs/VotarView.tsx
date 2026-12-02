@@ -18,8 +18,6 @@ import {
   ThumbsUp,
   Check,
   ExternalLink,
-  Share2,
-  ShieldCheck,
   ArrowRight,
   ChevronRight,
   Trash2,
@@ -27,6 +25,9 @@ import {
   Copy,
   Vote,
   ShoppingBag,
+  Users,
+  Heart,
+  MessageCircle,
 } from 'lucide-react';
 
 interface HubViewProps {
@@ -248,27 +249,62 @@ function VotingContent() {
   // Mode 1: Active poll view (?ids=...)
   if (matchedProducts.length > 0) {
     return (
-      <div className="max-w-5xl mx-auto py-8 sm:py-12 px-4 sm:px-6">
-        <div className="text-center mb-8 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold mb-4 bg-amber-100 text-amber-900 border border-amber-300 shadow-2xs">
-            <Vote className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-            <span>{niche.modeVoterBadge}</span>
-            <span className="text-amber-600" aria-hidden="true">•</span>
-            <span>
-              {totalVotes} {niche.totalVotesLabel}
-            </span>
+      <div className="max-w-[1440px] mx-auto py-5 sm:py-8 px-3.5 sm:px-6 lg:px-8">
+        {/* V3 DARK NAVY EDITORIAL HERO */}
+        <section className="rounded-2xl overflow-hidden bg-gradient-to-br from-[#131921] via-[#1c2633] to-[#0f172a] text-white p-6 sm:p-8 shadow-md mb-6 sm:mb-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                <Users className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                <span>{niche.modeVoterBadge}</span>
+                <span className="text-emerald-400/60" aria-hidden="true">·</span>
+                <span className="text-white">
+                  {totalVotes} {niche.totalVotesLabel}
+                </span>
+              </div>
+
+              <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white">
+                {niche.titlePrefixFor}{' '}
+                <span className="text-[#ffd814]">{recipientDisplay}</span>
+              </h1>
+
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                {hubMeta.subtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={handleShareWhatsApp}
+                className="px-4 py-2.5 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>{isEs ? 'Enviar por WhatsApp' : niche.shareWhatsAppBtn}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                    <span className="text-emerald-300">{niche.copiedBtn}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 text-slate-300" aria-hidden="true" />
+                    <span>{niche.copyLinkBtn}</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
-
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-3">
-            {niche.titlePrefixFor}{' '}
-            <span className="text-indigo-700">{recipientDisplay}</span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">{hubMeta.subtitle}</p>
-        </div>
+        </section>
 
         {/* Candidates Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 mb-12 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 mb-10 items-stretch">
           {matchedProducts.map((product) => {
             const directUrl = getAmazonProductUrl(
               product.asin,
@@ -283,117 +319,116 @@ function VotingContent() {
             return (
               <div
                 key={product.id}
-                className={`flex flex-col justify-between p-4 rounded-3xl bg-white border-2 transition-all relative ${
+                className={`flex flex-col justify-between rounded-2xl bg-white transition-all relative overflow-hidden ${
                   isVoted
-                    ? 'border-emerald-700 shadow-xl ring-4 ring-emerald-100'
+                    ? 'border-2 border-emerald-600 shadow-lg ring-2 ring-emerald-500/15'
                     : isLeader
-                    ? 'border-amber-400 shadow-lg'
-                    : 'border-slate-300 hover:border-slate-400 shadow-md'
+                    ? 'border-2 border-amber-400 shadow-md'
+                    : 'border border-slate-200 hover:border-slate-300 shadow-xs hover:shadow-md'
                 }`}
               >
-                {isVoted ? (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-700 text-white font-black text-[11px] px-3 py-0.5 rounded-full shadow-md flex items-center gap-1 uppercase tracking-wider z-20 whitespace-nowrap">
-                    <Check className="w-3 h-3" aria-hidden="true" />
-                    <span>{niche.votedBtn}</span>
-                  </div>
-                ) : isLeader ? (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-slate-950 font-black text-[11px] px-3 py-0.5 rounded-full shadow-md flex items-center gap-1 uppercase tracking-wider z-20 whitespace-nowrap">
-                    <Trophy className="w-3 h-3" aria-hidden="true" />
-                    <span>{niche.leaderBadge}</span>
-                  </div>
-                ) : null}
+                <div className="p-3.5 sm:p-4 flex flex-col flex-1">
+                  <div className="relative aspect-square w-full mb-3.5 bg-[#f8fafc] rounded-xl overflow-hidden p-3 flex items-center justify-center border border-slate-100">
+                    {isVoted ? (
+                      <div className="absolute top-2.5 left-2.5 bg-emerald-600 text-white font-bold text-[10px] px-2.5 py-1 rounded-md shadow-xs flex items-center gap-1 uppercase tracking-wider z-20">
+                        <Check className="w-3 h-3" aria-hidden="true" />
+                        <span>{niche.votedBtn}</span>
+                      </div>
+                    ) : isLeader ? (
+                      <div className="absolute top-2.5 left-2.5 bg-[#131921] text-[#ffd814] font-bold text-[10px] px-2.5 py-1 rounded-md shadow-xs flex items-center gap-1 uppercase tracking-wider z-20">
+                        <Trophy className="w-3 h-3" aria-hidden="true" />
+                        <span>{niche.leaderBadge}</span>
+                      </div>
+                    ) : null}
 
-                <div>
-                  <div className="relative aspect-square w-full mb-3 bg-slate-50 rounded-2xl overflow-hidden p-2 flex items-center justify-center border border-slate-100">
                     <button
                       type="button"
                       onClick={() => handleRemoveCandidateFromPoll(product.id)}
                       title={ui.removeFromVote}
                       aria-label={`${ui.removeFromVote}: ${product.title}`}
-                      className="absolute top-2 right-2 z-20 w-7 h-7 rounded-full bg-white/90 hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200/90 shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
+                      className="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-lg bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
+
                     <Image
                       src={product.imageUrl}
                       alt={product.title}
                       fill
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                      className="object-contain p-2"
+                      className="object-contain p-3"
                       unoptimized={product.imageUrl.startsWith('http')}
                     />
-                    <span className="absolute bottom-2 right-2 text-[10px] font-bold bg-slate-900/90 text-white px-2 py-0.5 rounded-md flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3 text-emerald-400" aria-hidden="true" />
-                      Prime · {amazonSiteName}
-                    </span>
                   </div>
 
-                  <span className="text-[11px] text-slate-600 font-medium truncate block mb-1">
+                  <span className="text-[11px] text-[#007185] font-semibold truncate block mb-1">
                     {tTerm(product.subcategory || product.category)}
                   </span>
 
-                  <h2 className="font-bold text-sm text-slate-900 line-clamp-2 leading-snug mb-2 min-h-[2.5rem]">
+                  <h2 className="font-bold text-sm text-slate-900 line-clamp-2 leading-snug mb-2.5 min-h-[2.5rem]">
                     {product.title}
                   </h2>
 
-                  <div className="flex items-baseline justify-between mb-3">
-                    <span className="text-xl font-black text-slate-950">
+                  <div className="flex items-baseline justify-between mb-3.5">
+                    <span className="text-xl font-black text-slate-950 tracking-tight">
                       {formatPrice(product.priceText)}
                     </span>
-                    <span className="text-xs text-amber-800 font-bold">★ {product.rating}</span>
+                    <span className="text-xs font-extrabold text-[#00a8e1]">
+                      ✓prime
+                    </span>
                   </div>
-                </div>
 
-                <div>
-                  <div className="mb-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
-                      <span>
-                        {productVotes} {niche.votesWord}
-                      </span>
-                      <span className="text-slate-900">{percentage}%</span>
-                    </div>
-                    <div
-                      role="progressbar"
-                      aria-valuenow={percentage}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-label={`${product.title}: ${percentage}%`}
-                      className="w-full h-2 bg-slate-200 rounded-full overflow-hidden"
-                    >
+                  <div className="mt-auto">
+                    <div className="mb-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                      <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                        <span>
+                          {productVotes} {niche.votesWord}
+                        </span>
+                        <span className="text-slate-950 tabular-nums">{percentage}%</span>
+                      </div>
                       <div
-                        className={`h-full transition-all duration-500 rounded-full ${
-                          isVoted ? 'bg-emerald-700' : 'bg-amber-500'
-                        }`}
-                        style={{ width: `${percentage}%` }}
-                      />
+                        role="progressbar"
+                        aria-valuenow={percentage}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-label={`${product.title}: ${percentage}%`}
+                        className="w-full h-2 bg-slate-200 rounded-full overflow-hidden"
+                      >
+                        <div
+                          className={`h-full transition-all duration-500 rounded-full ${
+                            isVoted ? 'bg-emerald-600' : isLeader ? 'bg-amber-500' : 'bg-[#131921]'
+                          }`}
+                          style={{ width: `${percentage}%` }}
+                        />
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => handleVote(product.id)}
-                      className={`w-full py-2.5 px-3 rounded-full font-black text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer ${
-                        isVoted
-                          ? 'bg-emerald-700 text-white ring-2 ring-emerald-300'
-                          : 'bg-slate-900 hover:bg-slate-800 text-white hover:scale-102 active:scale-98'
-                      }`}
-                    >
-                      <ThumbsUp className={`w-3.5 h-3.5 ${isVoted ? 'fill-white' : ''}`} aria-hidden="true" />
-                      <span>{isVoted ? niche.votedBtn : niche.voteBtn}</span>
-                      <span className="sr-only"> — {product.title}</span>
-                    </button>
+                    <div className="space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => handleVote(product.id)}
+                        className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                          isVoted
+                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                            : 'bg-[#131921] hover:bg-[#232f3e] text-white'
+                        }`}
+                      >
+                        <ThumbsUp className={`w-3.5 h-3.5 ${isVoted ? 'fill-white' : ''}`} aria-hidden="true" />
+                        <span>{isVoted ? niche.votedBtn : niche.voteBtn}</span>
+                        <span className="sr-only"> — {product.title}</span>
+                      </button>
 
-                    <a
-                      href={directUrl}
-                      target="_blank"
-                      rel="nofollow sponsored noopener noreferrer"
-                      className="w-full py-2 px-3 rounded-full text-xs font-semibold text-slate-950 bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] border border-[#fcd200] shadow-2xs text-center flex items-center justify-center gap-1.5 transition-all cursor-pointer"
-                    >
-                      <span>{niche.buyBtn}</span>
-                      <span className="sr-only"> — {product.title}</span>
-                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                    </a>
+                      <a
+                        href={directUrl}
+                        target="_blank"
+                        rel="nofollow sponsored noopener noreferrer"
+                        className="w-full py-2 px-3 rounded-xl text-xs font-bold text-slate-950 bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] border border-[#fcd200] text-center flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <span>{niche.buyBtn}</span>
+                        <span className="sr-only"> — {product.title}</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -401,49 +436,55 @@ function VotingContent() {
           })}
         </div>
 
-        {/* Share Box */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-amber-500/10 to-orange-500/10 border-2 border-emerald-600/30 text-center max-w-2xl mx-auto mb-12 shadow-sm">
-          <h2 className="text-lg sm:text-xl font-black text-slate-900 mb-2">
-            {niche.shareWhatsAppBtn}
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mb-5">{hubMeta.subtitle}</p>
+        {/* Bottom Dark Navy Action Band */}
+        <div className="p-6 sm:p-7 rounded-2xl bg-[#131921] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-md mb-8">
+          <div className="space-y-1 max-w-xl">
+            <h2 className="text-lg sm:text-xl font-black text-white">
+              {isEs ? '¿Ya tenéis ganador? Guárdalo o compártelo' : niche.shareWhatsAppBtn}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300">
+              {isEs
+                ? 'Envía esta encuesta al grupo de WhatsApp o guarda todos los finalistas directamente en tu lista de Amazon.'
+                : hubMeta.subtitle}
+            </p>
+          </div>
 
-          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => handleOpenAmazonCart(matchedProducts)}
-              className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer border border-amber-600/30"
+              className="px-4 py-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>
                 {isEs
-                  ? `🛒 Añadir los ${matchedProducts.length} regalos a la lista / cesta de ${amazonSiteName}`
-                  : `🛒 Add all ${matchedProducts.length} gifts to ${amazonSiteName} Cart / List`}
+                  ? `Añadir los ${matchedProducts.length} a ${amazonSiteName}`
+                  : `Add all ${matchedProducts.length} to ${amazonSiteName}`}
               </span>
             </button>
 
             <button
               type="button"
               onClick={handleShareWhatsApp}
-              className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer"
             >
-              <Share2 className="w-4 h-4" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>{niche.shareWhatsAppBtn}</span>
             </button>
 
             <button
               type="button"
               onClick={handleCopy}
-              className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition-all cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-                  <span className="text-emerald-800">{niche.copiedBtn}</span>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                  <span className="text-emerald-300">{niche.copiedBtn}</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5 text-slate-700" aria-hidden="true" />
+                  <Copy className="w-3.5 h-3.5 text-slate-300" aria-hidden="true" />
                   <span>{niche.copyLinkBtn}</span>
                 </>
               )}
@@ -451,10 +492,10 @@ function VotingContent() {
           </div>
         </div>
 
-        <div className="text-center pt-4">
+        <div className="text-center">
           <Link
             href={localePath('/#catalogo-productos')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:text-indigo-900 hover:underline py-1"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#007185] hover:underline py-1"
           >
             <span>{niche.createYourOwnBtn}</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -466,24 +507,75 @@ function VotingContent() {
 
   // Mode 2: Creator / Empty overview
   return (
-    <div className="max-w-4xl mx-auto py-8 sm:py-12 px-4 sm:px-6">
-      <div className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider mb-4 bg-amber-100 text-amber-900 border border-amber-300 shadow-2xs">
-          <span>🗳️ {niche.modeCreatorBadge}</span>
+    <div className="max-w-5xl mx-auto py-5 sm:py-8 px-3.5 sm:px-6">
+      {/* V3 DARK NAVY EDITORIAL HERO */}
+      <section className="rounded-2xl overflow-hidden bg-gradient-to-br from-[#131921] via-[#1c2633] to-[#0f172a] text-white p-6 sm:p-8 shadow-md mb-6 sm:mb-8">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-4 bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+            <Users className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+            <span>{isEs ? 'Votación en grupo · Gratis · Sin registro' : niche.modeCreatorBadge}</span>
+          </div>
+          <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight mb-3">
+            {hubMeta.h1}
+          </h1>
+          <p className="text-xs sm:text-base text-slate-300 leading-relaxed mb-6">
+            {hubMeta.subtitle}
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
-          {hubMeta.h1}
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">{hubMeta.subtitle}</p>
-      </div>
+
+        {/* 3 Clean Steps Inside Hero */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10">
+          <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+            <div className="w-9 h-9 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-400/25 flex items-center justify-center shrink-0">
+              <Heart className="w-4 h-4 fill-rose-400" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-xs font-bold text-white">
+                {isEs ? '1. Selecciona finalistas' : '1. Pick candidates'}
+              </p>
+              <p className="text-[11px] text-slate-300 mt-0.5 leading-snug">
+                {isEs ? 'Pulsa el corazón en 2 a 6 regalos del catálogo.' : 'Save 2 to 6 gift ideas from the catalog.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+            <div className="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-400/25 flex items-center justify-center shrink-0">
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-xs font-bold text-white">
+                {isEs ? '2. Comparte por WhatsApp' : '2. Share on WhatsApp'}
+              </p>
+              <p className="text-[11px] text-slate-300 mt-0.5 leading-snug">
+                {isEs ? 'Envía un único enlace al grupo sin crear cuentas.' : 'Send one clean link to the group, no signup.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+            <div className="w-9 h-9 rounded-lg bg-amber-400/15 text-[#ffd814] border border-amber-400/25 flex items-center justify-center shrink-0">
+              <Trophy className="w-4 h-4" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-xs font-bold text-white">
+                {isEs ? '3. Gana el más votado' : '3. Winner takes all'}
+              </p>
+              <p className="text-[11px] text-slate-300 mt-0.5 leading-snug">
+                {isEs ? 'Todos votan en 1 clic y compráis directo en Amazon.' : 'Everyone votes in 1 click and buys on Amazon.'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* User's current draft shortlist from VotingContext */}
       {voteItems.length > 0 ? (
-        <div className="bg-white rounded-3xl border-2 border-emerald-600/30 p-6 sm:p-8 shadow-md mb-10 space-y-6">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs mb-8 space-y-6">
           <div>
             <label
               htmlFor="voting-recipient-input"
-              className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2"
+              className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-2"
             >
               {niche.titlePrefixFor}
             </label>
@@ -493,7 +585,7 @@ function VotingContent() {
               value={recipientName}
               onChange={(e) => setRecipientName(e.target.value)}
               placeholder={niche.recipientPlaceholder}
-              className="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 text-sm text-slate-900 focus:border-emerald-700 focus:bg-white outline-none"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 focus:border-[#131921] focus:bg-white focus:ring-2 focus:ring-slate-200 outline-none transition-all"
             />
           </div>
 
@@ -508,21 +600,21 @@ function VotingContent() {
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200"
+                  className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/90 hover:border-slate-300 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <a
                       href={itemAmazonUrl}
                       target="_blank"
                       rel="nofollow sponsored noopener noreferrer"
-                      className="relative w-12 h-12 rounded-xl overflow-hidden bg-white border border-slate-200 shrink-0"
+                      className="relative w-14 h-14 rounded-lg overflow-hidden bg-white border border-slate-200 shrink-0"
                     >
                       <Image
                         src={item.imageUrl}
                         alt={item.title}
                         fill
-                        sizes="48px"
-                        className="object-contain p-1"
+                        sizes="56px"
+                        className="object-contain p-1.5"
                         unoptimized={item.imageUrl.startsWith('http')}
                       />
                     </a>
@@ -531,17 +623,17 @@ function VotingContent() {
                         href={itemAmazonUrl}
                         target="_blank"
                         rel="nofollow sponsored noopener noreferrer"
-                        className="text-xs font-bold text-slate-900 hover:text-amber-700 truncate block"
+                        className="text-xs font-bold text-slate-900 hover:text-[#007185] truncate block"
                       >
                         {item.title}
                       </a>
-                      <div className="flex items-center gap-2 mt-0.5">
-                        <p className="text-xs font-black text-emerald-800">{formatPrice(item.priceText)}</p>
+                      <div className="flex items-center gap-2 mt-1">
+                        <p className="text-sm font-black text-slate-950">{formatPrice(item.priceText)}</p>
                         <a
                           href={itemAmazonUrl}
                           target="_blank"
                           rel="nofollow sponsored noopener noreferrer"
-                          className="text-[10px] font-bold text-[#007185] hover:underline inline-flex items-center gap-0.5"
+                          className="text-[11px] font-semibold text-[#007185] hover:underline inline-flex items-center gap-0.5"
                         >
                           <span>{amazonSiteName}</span>
                           <ExternalLink className="w-2.5 h-2.5" />
@@ -553,7 +645,7 @@ function VotingContent() {
                     type="button"
                     onClick={() => removeItem(item.id)}
                     aria-label={`${ui.removeFromVote} — ${item.title}`}
-                    className="min-w-8 min-h-8 p-1.5 rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 cursor-pointer"
+                    className="min-w-8 min-h-8 p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -568,53 +660,54 @@ function VotingContent() {
             </p>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => handleOpenAmazonCart(voteItems)}
-                className="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm flex items-center gap-2 shadow-md cursor-pointer border border-amber-600/30"
-              >
-                <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>
-                  {isEs
-                    ? voteItems.length > 1
-                      ? `🛒 Añadir los ${voteItems.length} regalos a la lista / cesta de ${amazonSiteName}`
-                      : `🛒 Añadir este regalo a la lista / cesta de ${amazonSiteName}`
-                    : voteItems.length > 1
-                      ? `🛒 Add all ${voteItems.length} gifts to ${amazonSiteName} Cart / List`
-                      : `🛒 Add this gift to ${amazonSiteName} Cart / List`}
-                </span>
-              </button>
-
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+            <div className="flex flex-wrap items-center gap-2.5">
               {voteItems.length >= 2 && (
                 <>
                   <button
                     type="button"
                     onClick={handleShareWhatsApp}
-                    className="px-5 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-md cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
                   >
-                    <Share2 className="w-4 h-4" aria-hidden="true" />
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>{niche.shareWhatsAppBtn}</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleCopy}
                     disabled={!activeShareUrl}
-                    className="px-4 py-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {copied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                      <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-slate-700" aria-hidden="true" />
+                      <Copy className="w-3.5 h-3.5 text-slate-600" aria-hidden="true" />
                     )}
                     <span>{copied ? niche.copiedBtn : niche.copyLinkBtn}</span>
                   </button>
                 </>
               )}
+
+              <button
+                type="button"
+                onClick={() => handleOpenAmazonCart(voteItems)}
+                className="px-4 py-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer border border-[#fcd200]"
+              >
+                <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {isEs
+                    ? voteItems.length > 1
+                      ? `Añadir los ${voteItems.length} a ${amazonSiteName}`
+                      : `Añadir a ${amazonSiteName}`
+                    : voteItems.length > 1
+                      ? `Add all ${voteItems.length} to ${amazonSiteName}`
+                      : `Add to ${amazonSiteName}`}
+                </span>
+              </button>
+
               <Link
                 href={localePath('/#catalogo-productos')}
-                className="px-4 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl bg-[#131921] hover:bg-[#232f3e] text-white font-bold text-xs flex items-center gap-1.5 transition-colors"
               >
                 <span>{niche.addFromCatalogBtn}</span>
               </Link>
@@ -623,23 +716,52 @@ function VotingContent() {
             <button
               type="button"
               onClick={clearList}
-              className="text-xs font-bold text-slate-600 hover:text-rose-700 underline cursor-pointer"
+              className="text-xs font-semibold text-slate-500 hover:text-rose-600 underline cursor-pointer"
             >
               {niche.clearPollBtn}
             </button>
           </div>
         </div>
       ) : (
-        <div className="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-xs mb-10">
-          <h2 className="text-xl font-black text-slate-900 mb-2">{niche.emptyTitle}</h2>
-          <p className="text-sm text-slate-600 max-w-xl mx-auto mb-6">{niche.emptyDesc}</p>
+        <div className="bg-white rounded-2xl border border-slate-200 p-7 sm:p-10 text-center shadow-xs mb-8">
+          <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mx-auto mb-4" aria-hidden="true">
+            <Vote className="w-6 h-6" />
+          </div>
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-2">{niche.emptyTitle}</h2>
+          <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto mb-6 leading-relaxed">
+            {niche.emptyDesc}
+          </p>
           <Link
             href={localePath('/#catalogo-productos')}
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow-md transition-all"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] text-slate-950 font-black text-sm shadow-xs border border-[#fcd200] transition-colors"
           >
             <span>{niche.emptyCta}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
+
+          {isEs && (
+            <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-center gap-2 text-xs">
+              <span className="text-slate-500 font-medium">Accesos rápidos:</span>
+              <Link
+                href={localePath('/regalos-menos-20-euros')}
+                className="px-3 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-700 transition-colors"
+              >
+                Menos de 20 €
+              </Link>
+              <Link
+                href={localePath('/competicion')}
+                className="px-3 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-700 transition-colors"
+              >
+                Mundo de la Competición
+              </Link>
+              <Link
+                href={localePath('/reacondicionados')}
+                className="px-3 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-700 transition-colors"
+              >
+                Reacondicionados -50%
+              </Link>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -699,7 +821,7 @@ export default function VotarView({ omitSchema = false }: HubViewProps) {
   );
 
   return (
-    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#f8fafc] flex flex-col">
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#f1f3f6] flex flex-col">
       {!omitSchema && (
         <>
           <script
@@ -717,12 +839,12 @@ export default function VotarView({ omitSchema = false }: HubViewProps) {
 
       <nav
         aria-label="Breadcrumb"
-        className="max-w-5xl mx-auto px-4 sm:px-6 pt-4 w-full text-xs text-slate-600 flex items-center gap-1.5"
+        className="max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 w-full text-xs text-slate-600 flex items-center gap-1.5"
       >
-        <Link href={localePath('/')} className="hover:text-indigo-700 font-medium py-1">
+        <Link href={localePath('/')} className="hover:text-[#007185] font-medium py-1">
           {ui.breadcrumbHome}
         </Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
+        <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
         <span className="font-bold text-slate-900">{hubMeta.breadcrumbLabel}</span>
       </nav>
 
@@ -730,16 +852,18 @@ export default function VotarView({ omitSchema = false }: HubViewProps) {
         <VotingContent />
 
         {/* Editorial Guide & FAQs */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-8 space-y-8">
-          <section className="rounded-3xl p-6 sm:p-10 border border-slate-200 bg-white text-slate-800 shadow-xs">
-            <h2 className="text-2xl sm:text-3xl font-black mb-5 tracking-tight text-slate-900">
+        <div className="max-w-5xl mx-auto px-3.5 sm:px-6 pb-10 space-y-6">
+          <section className="rounded-2xl p-6 sm:p-8 border border-slate-200 bg-white text-slate-800 shadow-xs">
+            <h2 className="text-xl sm:text-2xl font-black mb-5 tracking-tight text-slate-900">
               {niche.guideTitle}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm leading-relaxed text-slate-600">
               {niche.guideCards.map((card, idx) => (
-                <div key={idx} className="space-y-2">
-                  <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
-                    {card.icon && <span aria-hidden="true">{card.icon}</span>}
+                <div key={idx} className="space-y-2 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <h3 className="font-bold text-sm sm:text-base text-slate-900 flex items-center gap-2">
+                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#131921] text-[#ffd814] text-xs font-black shrink-0">
+                      {idx + 1}
+                    </span>
                     <span>{card.title}</span>
                   </h3>
                   <p>{card.body}</p>

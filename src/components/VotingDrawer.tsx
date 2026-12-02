@@ -18,7 +18,7 @@ import {
   Heart,
   MessageCircle,
   Trophy,
-  Sparkles,
+  ListChecks,
   Vote,
 } from 'lucide-react';
 
@@ -100,19 +100,19 @@ export default function VotingDrawer() {
         className="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-300"
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-200 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white flex items-center justify-between shadow-sm">
+        <div className="p-4 sm:p-5 border-b border-slate-800 bg-[#131921] text-white flex items-center justify-between">
           <div className="flex items-center gap-3 min-w-0">
             <div
-              className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center shadow-md shrink-0"
+              className="w-10 h-10 rounded-xl bg-[#ffd814] text-slate-950 flex items-center justify-center shadow-xs shrink-0"
               aria-hidden="true"
             >
-              <Vote className="w-5 h-5 stroke-[2.5]" />
+              <Vote className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div className="min-w-0">
               <h2 className="font-black text-white text-base sm:text-lg leading-tight truncate">
                 {ui.votingDrawerTitle}
               </h2>
-              <p className="text-xs font-semibold text-amber-300 line-clamp-1">
+              <p className="text-xs font-semibold text-slate-300 line-clamp-1">
                 {voteItems.length} {ui.floatingBarCandidates}
               </p>
             </div>
@@ -123,85 +123,85 @@ export default function VotingDrawer() {
             className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             aria-label={ui.navClose}
           >
-            <X className="w-5 h-5" />
+            <X className="w-4.5 h-4.5" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#f8fafc]">
           {isEs ? (
-            <div className="p-3 sm:p-3.5 bg-gradient-to-br from-slate-50 via-white to-amber-50/60 border-2 border-slate-200/90 rounded-2xl shadow-sm">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wide mb-2.5">
-                <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-500 text-slate-950 shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
+            <div className="p-3.5 bg-white border border-slate-200 rounded-2xl shadow-2xs">
+              <div className="flex items-center gap-2 text-xs font-black text-slate-900 uppercase tracking-wide mb-3">
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#131921] text-[#ffd814]">
+                  <ListChecks className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />
                 </span>
-                <span>¿Cómo funciona? En 3 pasos:</span>
+                <span>Cómo funciona en 3 pasos</span>
               </div>
 
-              <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-center">
+              <div className="grid grid-cols-3 gap-2 text-center">
                 {/* 1. Elige */}
-                <div className="p-2 sm:p-2.5 bg-gradient-to-br from-rose-500 via-rose-600 to-pink-600 text-white rounded-2xl border-2 border-rose-400/80 shadow-md hover:shadow-lg transition-all flex flex-col items-center justify-between min-w-0">
+                <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200/80 flex flex-col items-center justify-between min-w-0">
                   <div
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white text-rose-600 flex items-center justify-center mb-1.5 shadow-sm ring-2 ring-white/60 shrink-0"
+                    className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center mb-1.5 shrink-0"
                     aria-hidden="true"
                   >
-                    <Heart className="w-4.5 h-4.5 fill-rose-600 stroke-[2.5]" />
+                    <Heart className="w-4 h-4 fill-rose-600 stroke-[2]" />
                   </div>
-                  <strong className="text-xs sm:text-[13px] font-black text-white leading-tight whitespace-nowrap tracking-tight block drop-shadow-xs">
+                  <strong className="text-xs font-bold text-slate-900 leading-tight block">
                     1. Elige
                   </strong>
-                  <span className="text-[10px] sm:text-[11px] font-bold text-rose-100 leading-tight mt-1">
-                    De 2 a 6 regalos
+                  <span className="text-[10px] font-medium text-slate-500 leading-tight mt-0.5">
+                    2 a 6 regalos
                   </span>
                 </div>
 
                 {/* 2. Comparte */}
-                <div className="p-2 sm:p-2.5 bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-700 text-white rounded-2xl border-2 border-emerald-400/80 shadow-md hover:shadow-lg transition-all flex flex-col items-center justify-between min-w-0">
+                <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200/80 flex flex-col items-center justify-between min-w-0">
                   <div
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white text-emerald-700 flex items-center justify-center mb-1.5 shadow-sm ring-2 ring-white/60 shrink-0"
+                    className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center mb-1.5 shrink-0"
                     aria-hidden="true"
                   >
-                    <MessageCircle className="w-4.5 h-4.5 fill-emerald-700 stroke-[2.5]" />
+                    <MessageCircle className="w-4 h-4 stroke-[2.2]" />
                   </div>
-                  <strong className="text-xs sm:text-[13px] font-black text-white leading-tight whitespace-nowrap tracking-tight block drop-shadow-xs">
+                  <strong className="text-xs font-bold text-slate-900 leading-tight block">
                     2. Comparte
                   </strong>
-                  <span className="text-[10px] sm:text-[11px] font-bold text-emerald-100 leading-tight mt-1">
+                  <span className="text-[10px] font-medium text-slate-500 leading-tight mt-0.5">
                     Por WhatsApp
                   </span>
                 </div>
 
-                {/* 3. ¡Votan! */}
-                <div className="p-2 sm:p-2.5 bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-700 text-white rounded-2xl border-2 border-indigo-400/80 shadow-md hover:shadow-lg transition-all flex flex-col items-center justify-between min-w-0">
+                {/* 3. Deciden */}
+                <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200/80 flex flex-col items-center justify-between min-w-0">
                   <div
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white text-indigo-700 flex items-center justify-center mb-1.5 shadow-sm ring-2 ring-white/60 shrink-0"
+                    className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center mb-1.5 shrink-0"
                     aria-hidden="true"
                   >
-                    <Trophy className="w-4.5 h-4.5 stroke-[2.5]" />
+                    <Trophy className="w-4 h-4 stroke-[2.2]" />
                   </div>
-                  <strong className="text-xs sm:text-[13px] font-black text-white leading-tight whitespace-nowrap tracking-tight block drop-shadow-xs">
-                    3. ¡Votan!
+                  <strong className="text-xs font-bold text-slate-900 leading-tight block">
+                    3. Votan
                   </strong>
-                  <span className="text-[10px] sm:text-[11px] font-bold text-indigo-100 leading-tight mt-1">
-                    Eligen en 1 clic
+                  <span className="text-[10px] font-medium text-slate-500 leading-tight mt-0.5">
+                    En 1 clic
                   </span>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="p-3.5 sm:p-4 bg-gradient-to-br from-slate-50 via-white to-amber-50/60 border-2 border-slate-200/90 rounded-2xl shadow-sm">
+            <div className="p-3.5 sm:p-4 bg-white border border-slate-200 rounded-2xl shadow-2xs">
               <p className="text-xs sm:text-sm font-black text-slate-900 mb-1">
                 {ui.votingDrawerSubtitle}
               </p>
-              <p className="text-xs font-medium text-slate-700 leading-relaxed">
+              <p className="text-xs font-medium text-slate-600 leading-relaxed">
                 {ui.onboardingBody}
               </p>
             </div>
           )}
 
           {/* Recipient Name Input */}
-          <div>
-            <label htmlFor="recipient-name" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+          <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
+            <label htmlFor="recipient-name" className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
               {ui.votingRecipientLabel}
             </label>
             <input
@@ -210,21 +210,21 @@ export default function VotingDrawer() {
               value={recipientName}
               onChange={(e) => setRecipientName(e.target.value)}
               placeholder={ui.votingRecipientPlaceholder}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-sm text-slate-900 placeholder-slate-500 outline-none transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#131921] focus:ring-2 focus:ring-slate-200 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all"
             />
           </div>
 
           {/* Selected Products List */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                 {voteItems.length} {ui.floatingBarCandidates}
               </span>
               {voteItems.length > 0 && (
                 <button
                   type="button"
                   onClick={clearList}
-                  className="text-[11px] text-rose-700 hover:text-rose-800 font-bold hover:underline cursor-pointer"
+                  className="text-[11px] text-rose-600 hover:text-rose-700 font-bold hover:underline cursor-pointer"
                 >
                   {ui.votingClearBtn}
                 </button>
@@ -232,18 +232,20 @@ export default function VotingDrawer() {
             </div>
 
             {voteItems.length === 0 ? (
-              <div className="p-8 text-center bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
-                <span className="text-3xl block mb-2" aria-hidden="true">🎁</span>
-                <p className="text-sm font-bold text-slate-800 mb-1">
+              <div className="p-7 text-center bg-white rounded-2xl border border-dashed border-slate-300">
+                <div className="w-11 h-11 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3" aria-hidden="true">
+                  <Heart className="w-5 h-5" />
+                </div>
+                <p className="text-sm font-bold text-slate-900 mb-1">
                   {ui.votingDrawerEmpty}
                 </p>
-                <p className="text-xs text-slate-600 mb-4">
+                <p className="text-xs text-slate-500 mb-4 max-w-xs mx-auto">
                   {ui.votingDrawerEmptyHint}
                 </p>
                 <button
                   type="button"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#131921] hover:bg-[#232f3e] text-white font-bold text-xs transition-colors cursor-pointer"
                 >
                   {ui.navAllIdeas}
                 </button>
@@ -324,29 +326,29 @@ export default function VotingDrawer() {
 
         {/* Footer Actions */}
         {voteItems.length >= 1 ? (
-          <div className="p-3.5 sm:p-4 border-t-2 border-slate-200 bg-gradient-to-b from-slate-50 to-slate-100/90 space-y-2.5">
+          <div className="p-3.5 sm:p-4 border-t border-slate-200 bg-white space-y-2.5">
             {voteItems.length >= 2 ? (
               <>
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={handleShareWhatsApp}
-                    className="py-3 px-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all cursor-pointer border border-emerald-800/20 active:scale-95"
+                    className="py-2.5 px-3 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                   >
-                    <MessageCircle className="w-4.5 h-4.5 shrink-0 stroke-[2.5]" />
+                    <MessageCircle className="w-4 h-4 shrink-0" />
                     <span className="truncate">
-                      {isEs ? 'Enviar por WhatsApp' : ui.votingWhatsAppBtn}
+                      {isEs ? 'Enviar WhatsApp' : ui.votingWhatsAppBtn}
                     </span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleOpenAmazonCart}
-                    className="py-3 px-3 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all cursor-pointer border border-amber-600/40 active:scale-95"
+                    className="py-2.5 px-3 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer border border-[#fcd200]"
                   >
-                    <ShoppingBag className="w-4.5 h-4.5 shrink-0 stroke-[2.5]" />
+                    <ShoppingBag className="w-4 h-4 shrink-0" />
                     <span className="truncate">
-                      {isEs ? 'Añadir a lista Amazon' : `Add to ${amazonSiteName} List`}
+                      {isEs ? 'Lista Amazon' : `${amazonSiteName} List`}
                     </span>
                   </button>
                 </div>
@@ -355,16 +357,16 @@ export default function VotingDrawer() {
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className="py-2.5 px-3 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-300 text-slate-900 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-4.5 h-4.5 text-emerald-600 shrink-0 stroke-[2.5]" />
+                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span className="text-emerald-700 truncate">{ui.votingCopiedBtn}</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-4.5 h-4.5 text-slate-700 shrink-0 stroke-[2.2]" />
+                        <Copy className="w-4 h-4 text-slate-600 shrink-0" />
                         <span className="truncate">{ui.votingCopyBtn}</span>
                       </>
                     )}
@@ -374,11 +376,11 @@ export default function VotingDrawer() {
                     href={shareUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2.5 px-3 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-95"
+                    className="py-2.5 px-3 rounded-xl bg-[#131921] hover:bg-[#232f3e] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     title={ui.votingOpenPollBtn}
                   >
                     <span className="truncate">{ui.votingOpenPollBtn}</span>
-                    <ArrowRight className={`w-4.5 h-4.5 shrink-0 stroke-[2.5] ${isRtl ? 'rotate-180' : ''}`} />
+                    <ArrowRight className={`w-4 h-4 shrink-0 ${isRtl ? 'rotate-180' : ''}`} />
                   </a>
                 </div>
               </>
@@ -387,17 +389,17 @@ export default function VotingDrawer() {
                 <button
                   type="button"
                   onClick={handleOpenAmazonCart}
-                  className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-black text-xs sm:text-[13px] flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer border border-amber-600/40"
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer border border-[#fcd200]"
                 >
-                  <ShoppingBag className="w-4 h-4 shrink-0 stroke-[2.5]" />
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
                   <span>
                     {isEs
                       ? `Añadir a la lista de ${amazonSiteName}`
                       : `Add to ${amazonSiteName} List`}
                   </span>
                 </button>
-                <p className="text-xs font-bold text-amber-900 text-center pt-0.5">
-                  💡 {ui.votingDrawerEmptyHint}
+                <p className="text-xs font-medium text-slate-600 text-center pt-0.5">
+                  {ui.votingDrawerEmptyHint}
                 </p>
               </>
             )}
