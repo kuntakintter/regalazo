@@ -10,13 +10,19 @@ interface TimeLeft {
   seconds: number;
 }
 
-function getTimeLeft(): TimeLeft {
+function getTimeLeft(targetMode: 'santa' | 'reyes' = 'santa'): TimeLeft {
   const now = new Date();
   const currentYear = now.getFullYear();
-  let target = new Date(currentYear, 11, 24, 23, 59, 59);
+  let target =
+    targetMode === 'reyes'
+      ? new Date(currentYear, 0, 5, 23, 59, 59)
+      : new Date(currentYear, 11, 24, 23, 59, 59);
 
   if (now.getTime() > target.getTime()) {
-    target = new Date(currentYear + 1, 11, 24, 23, 59, 59);
+    target =
+      targetMode === 'reyes'
+        ? new Date(currentYear + 1, 0, 5, 23, 59, 59)
+        : new Date(currentYear + 1, 11, 24, 23, 59, 59);
   }
 
   const diff = Math.max(0, target.getTime() - now.getTime());
@@ -28,21 +34,27 @@ function getTimeLeft(): TimeLeft {
   return { days, hours, minutes, seconds };
 }
 
-export default function ChristmasCountdown({ compact = false }: { compact?: boolean }) {
+export default function ChristmasCountdown({
+  compact = false,
+  target = 'santa',
+}: {
+  compact?: boolean;
+  target?: 'santa' | 'reyes';
+}) {
   const { ui } = useActiveLocale();
   const [mounted, setMounted] = useState(false);
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
     setMounted(true);
-    setTimeLeft(getTimeLeft());
+    setTimeLeft(getTimeLeft(target));
 
     const timer = setInterval(() => {
-      setTimeLeft(getTimeLeft());
+      setTimeLeft(getTimeLeft(target));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [target]);
 
   const formatUnit = (num: number) => String(num).padStart(2, '0');
   const unitLabels = [
@@ -52,7 +64,7 @@ export default function ChristmasCountdown({ compact = false }: { compact?: bool
     's',
   ];
 
-  const headerLabel = ui.navLetter;
+  const headerLabel = target === 'reyes' ? 'Noche de Reyes · 5 Ene' : ui.navLetter;
 
   if (!mounted) {
     return (

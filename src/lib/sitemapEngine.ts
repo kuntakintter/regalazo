@@ -83,6 +83,7 @@ export interface CanonicalRouteSpec {
   filterSlug?: string;
   hubSlug?: string;
   hubCategoryId?: string;
+  esOnly?: boolean;
 }
 
 export interface SitemapUrlEntry {
@@ -294,6 +295,30 @@ export function getAllCanonicalRouteSpecs(): CanonicalRouteSpec[] {
     }
   }
 
+  // Golden ES-only seasonal & recipient hubs (Carta Reyes Magos + Regalos para Amigos)
+  specs.push(
+    {
+      id: 'hub:carta-reyes-magos',
+      baseEsPath: '/carta-reyes-magos',
+      category: 'ocasiones',
+      priority: 0.95,
+      changefreq: 'daily',
+      kind: 'hub',
+      slug: 'carta-reyes-magos',
+      esOnly: true,
+    },
+    {
+      id: 'hub:regalos-para-amigos',
+      baseEsPath: '/regalos-para-amigos',
+      category: 'ocasiones',
+      priority: 0.9,
+      changefreq: 'daily',
+      kind: 'hub',
+      slug: 'regalos-para-amigos',
+      esOnly: true,
+    }
+  );
+
   const OCCASION_FAMILY_SLUGS = new Set([
     'regalos-amigo-invisible',
     'regalos-cumpleanos-originales',
@@ -443,6 +468,9 @@ export function generateAllSitemapShards(forceRefresh: boolean = false): Sitemap
     const byLocale = new Map<string, { href: string; hreflang: string; stock: number }>();
 
     for (const locDesc of ALL_SITEMAP_LOCALES) {
+      if (spec.esOnly && locDesc.localeKey !== 'es') {
+        continue;
+      }
       const stock = getActiveStockForRoute(spec, locDesc.localeKey);
       if (stock <= 0) {
         // Anti-Thin Content rule: exclude empty combinations completely

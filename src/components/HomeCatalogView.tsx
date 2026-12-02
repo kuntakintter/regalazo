@@ -1648,6 +1648,30 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                   o escribir la{' '}
                   <Link href={localePath('/carta-papa-noel')} className="text-indigo-700 font-bold hover:underline">
                     Carta a Papá Noel online
+                  </Link>{' '}
+                  y la{' '}
+                  <Link href="/carta-reyes-magos" className="text-indigo-700 font-bold hover:underline">
+                    Carta a los Reyes Magos gratis
+                  </Link>
+                  . También tenemos guías dedicadas de{' '}
+                  <Link href="/regalos-amigo-invisible" className="text-emerald-800 font-bold hover:underline">
+                    Regalos Amigo Invisible
+                  </Link>
+                  ,{' '}
+                  <Link href="/regalos-para-padres" className="text-indigo-700 font-bold hover:underline">
+                    Regalos para Padres
+                  </Link>
+                  ,{' '}
+                  <Link href="/regalos-para-madres" className="text-indigo-700 font-bold hover:underline">
+                    Regalos para Madres
+                  </Link>
+                  ,{' '}
+                  <Link href="/regalos-para-abuelos" className="text-indigo-700 font-bold hover:underline">
+                    Regalos para Abuelos
+                  </Link>{' '}
+                  y{' '}
+                  <Link href="/regalos-para-amigos" className="text-indigo-700 font-bold hover:underline">
+                    Regalos para Amigos
                   </Link>
                   . Explora también nuestros catálogos temáticos de{' '}
                   <Link href={localePath('/regalos-gta-6')} className="text-indigo-700 font-bold hover:underline">

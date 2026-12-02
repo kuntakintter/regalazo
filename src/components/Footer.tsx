@@ -95,6 +95,12 @@ export default function Footer({ currentTheme }: FooterProps) {
               <li><Link href={localePath('/regalos-para-los-que-tienen-de-todo')} className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-purple-300' : 'text-purple-700'}`}>✨ {hubLabel('regalos-para-los-que-tienen-de-todo')}</Link></li>
               <li><Link href={localePath('/regalos-menos-20-euros')} className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-emerald-300' : 'text-emerald-800'}`}>🏷️ {hubLabel('regalos-menos-20-euros')}</Link></li>
               <li><Link href={localePath('/carta-papa-noel')} className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-amber-300' : 'text-amber-800'}`}>🎅 {hubLabel('carta-papa-noel')}</Link></li>
+              <li><Link href="/carta-reyes-magos" className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-amber-300' : 'text-indigo-800'}`}>👑 Carta a los Reyes Magos</Link></li>
+              <li><Link href="/regalos-amigo-invisible" className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-emerald-300' : 'text-emerald-800'}`}>🎁 Regalos Amigo Invisible</Link></li>
+              <li><Link href="/regalos-para-padres" className="inline-block py-0.5 hover:underline font-semibold">👨 Regalos para Padres</Link></li>
+              <li><Link href="/regalos-para-madres" className="inline-block py-0.5 hover:underline font-semibold">👩 Regalos para Madres</Link></li>
+              <li><Link href="/regalos-para-abuelos" className="inline-block py-0.5 hover:underline font-semibold">👴 Regalos para Abuelos</Link></li>
+              <li><Link href="/regalos-para-amigos" className="inline-block py-0.5 hover:underline font-semibold">🎉 Regalos para Amigos</Link></li>
               <li><Link href={localePath('/navidad')} className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-emerald-300' : 'text-emerald-800'}`}>🎄 {hubLabel('navidad')}</Link></li>
               <li><Link href={localePath('/votar')} className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-purple-300' : 'text-purple-700'}`}>🗳️ {hubLabel('votar')}</Link></li>
               <li><Link href={localePath('/fiesta-revelacion-genero')} className="inline-block py-0.5 hover:underline">🎈 {tTerm('Fiesta Revelación de Género')}</Link></li>

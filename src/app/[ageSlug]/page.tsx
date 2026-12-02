@@ -31,9 +31,20 @@ export async function generateStaticParams() {
     'reacondicionado',
     'segunda-mano-con-garantia',
   ]);
-  const staticHubDirs = new Set(ALL_STATIC_HUB_SLUGS);
+  const staticHubDirs = new Set([
+    ...ALL_STATIC_HUB_SLUGS,
+    'carta-reyes-magos',
+    'regalos-amigo-invisible',
+    'regalos-para-padres',
+    'regalos-para-madres',
+    'regalos-para-abuelos',
+    'regalos-para-amigos',
+  ]);
   for (const segs of getAllSitemapPathSegments()) {
     if (segs.length === 1 && !staticHubDirs.has(segs[0])) all.add(segs[0]);
+  }
+  for (const d of staticHubDirs) {
+    all.delete(d);
   }
 
   return Array.from(all).map((ageSlug) => ({

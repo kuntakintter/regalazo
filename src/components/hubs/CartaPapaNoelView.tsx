@@ -35,9 +35,11 @@ import {
 
 interface HubViewProps {
   omitSchema?: boolean;
+  variant?: 'santa' | 'reyes';
 }
 
-function CartaContent() {
+function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
+  const isReyes = variant === 'reyes';
   const {
     localeKey,
     localePath,
@@ -50,8 +52,29 @@ function CartaContent() {
   } = useActiveLocale();
 
   const labels = getHubLabels(localeKey, activeCurrency);
-  const niche = labels.carta;
-  const hubMeta = getLocalizedStaticHubMeta(localeKey, 'carta-papa-noel', activeCurrency);
+  const baseNiche = labels.carta;
+  const niche = isReyes
+    ? {
+        ...baseNiche,
+        mailboxBadge: '👑 Correo Real de Oriente · Melchor, Gaspar y Baltasar · 100% Gratis',
+        letterHeading: 'CARTA OFICIAL A SUS MAJESTADES LOS REYES MAGOS',
+        letterSalutation: 'Queridos Reyes Magos:',
+        letterClosing: '¡Os dejaré agua para los camellos y un dulce la noche del 5 de enero!',
+        generateBtn: 'Enviar mi carta a los Reyes Magos de Oriente',
+        whatsappLetterTemplate:
+          '👑✉️ ¡Mira la Carta a los Reyes Magos de {name}!\n\n🎁 Deseos elegidos:\n{toys}\n\n📜 Ver carta ilustrada aquí:\n{url}',
+      }
+    : baseNiche;
+  const baseHubMeta = getLocalizedStaticHubMeta(localeKey, 'carta-papa-noel', activeCurrency);
+  const hubMeta = isReyes
+    ? {
+        ...baseHubMeta,
+        breadcrumbLabel: 'Carta a los Reyes Magos',
+        h1: 'Escribir Carta a los Reyes Magos Online Gratis (Imprimir 2027)',
+        subtitle:
+          'Redacta tu carta oficial a Melchor, Gaspar y Baltasar con firma del peque, añade hasta 6 juguetes ilustrados del catálogo mágico e imprímela gratis.',
+      }
+    : baseHubMeta;
 
   const [childName, setChildName] = useState('');
   const [childAge, setChildAge] = useState('7');
@@ -191,10 +214,17 @@ function CartaContent() {
     const name = childName.trim() || '...';
     const toysText = selectedToys.map((t, idx) => `${idx + 1}. ${t.shortTitle}`).join('\n');
     const url = getShareableUrl();
-    const message = niche.whatsappLetterTemplate
-      .replace('{name}', name)
-      .replace('{toys}', toysText)
-      .replace('{url}', url);
+    const basePageUrl = isReyes
+      ? 'https://www.unbuenregalo.es/carta-reyes-magos'
+      : 'https://www.unbuenregalo.es/carta-papa-noel';
+    const viralInvite = isReyes
+      ? `\n\n👑 ¿Tu peque aún no ha escrito la suya? Haz la Carta a los Reyes Magos gratis aquí:\n${basePageUrl}`
+      : `\n\n🎅 ¿Tu peque aún no ha escrito la suya? Haz su Carta Mágica a Papá Noel gratis aquí:\n${basePageUrl}`;
+    const message =
+      niche.whatsappLetterTemplate
+        .replace('{name}', name)
+        .replace('{toys}', toysText)
+        .replace('{url}', url) + viralInvite;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, '_blank');
   };
 
@@ -338,7 +368,19 @@ function CartaContent() {
           </h1>
           <p className="text-xs sm:text-sm text-slate-200 max-w-lg mx-auto">{hubMeta.subtitle}</p>
           <div className="pt-2 flex justify-center min-h-[64px]">
-            <ChristmasCountdown />
+            <ChristmasCountdown target={isReyes ? 'reyes' : 'santa'} />
+          </div>
+          <div className="pt-1 print:hidden">
+            <Link
+              href={localePath(isReyes ? '/carta-papa-noel' : '/carta-reyes-magos')}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-200 hover:text-white underline underline-offset-4 transition-colors"
+            >
+              <span>
+                {isReyes
+                  ? '🎅 ¿Buscas la Carta a Papá Noel? Escríbela gratis aquí →'
+                  : '👑 ¿También escribís la Carta a los Reyes Magos? Hazla gratis aquí →'}
+              </span>
+            </Link>
           </div>
         </header>
 
@@ -372,7 +414,7 @@ function CartaContent() {
                   className="w-20 h-20 mx-auto rounded-full bg-linear-to-tr from-red-600 to-amber-600 text-white flex items-center justify-center text-4xl shadow-xl ring-4 ring-amber-300 print:hidden"
                   aria-hidden="true"
                 >
-                  🎅
+                  {isReyes ? '👑' : '🎅'}
                 </div>
 
                 <div>
@@ -1091,7 +1133,8 @@ function CartaContent() {
   );
 }
 
-export default function CartaPapaNoelView({ omitSchema = false }: HubViewProps) {
+export default function CartaPapaNoelView({ omitSchema = false, variant = 'santa' }: HubViewProps) {
+  const isReyes = variant === 'reyes';
   const {
     localeKey,
     localePath,
@@ -1105,7 +1148,7 @@ export default function CartaPapaNoelView({ omitSchema = false }: HubViewProps) 
   const niche = labels.carta;
   const hubMeta = getLocalizedStaticHubMeta(localeKey, 'carta-papa-noel', activeCurrency);
 
-  const pageUrl = `https://www.unbuenregalo.es${localePath('/carta-papa-noel')}`;
+  const pageUrl = `https://www.unbuenregalo.es${localePath(isReyes ? '/carta-reyes-magos' : '/carta-papa-noel')}`;
   const homeUrl =
     localeKey === 'es'
       ? 'https://www.unbuenregalo.es'
@@ -1114,12 +1157,14 @@ export default function CartaPapaNoelView({ omitSchema = false }: HubViewProps) 
   const webAppSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: hubMeta.h1,
+    name: isReyes ? 'Carta Mágica a los Reyes Magos Online Gratis' : hubMeta.h1,
     url: pageUrl,
     applicationCategory: 'EntertainmentApplication',
     operatingSystem: 'All',
     inLanguage: langCode,
-    description: hubMeta.description,
+    description: isReyes
+      ? 'Escribe gratis tu carta online a los Reyes Magos (Melchor, Gaspar y Baltasar), elige juguetes ilustrados e imprímela para el 5 de enero.'
+      : hubMeta.description,
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -1140,7 +1185,7 @@ export default function CartaPapaNoelView({ omitSchema = false }: HubViewProps) 
       {
         '@type': 'ListItem',
         position: 2,
-        name: hubMeta.breadcrumbLabel,
+        name: isReyes ? 'Carta a los Reyes Magos' : hubMeta.breadcrumbLabel,
         item: pageUrl,
       },
     ],
@@ -1149,7 +1194,11 @@ export default function CartaPapaNoelView({ omitSchema = false }: HubViewProps) 
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen flex flex-col bg-linear-to-b from-[#2d0a0a] via-[#0f172a] to-[#062419]"
+      className={
+        isReyes
+          ? 'min-h-screen flex flex-col bg-linear-to-b from-[#0b1536] via-[#1b1448] to-[#0c1a2e]'
+          : 'min-h-screen flex flex-col bg-linear-to-b from-[#2d0a0a] via-[#0f172a] to-[#062419]'
+      }
     >
       {!omitSchema && (
         <>
@@ -1169,7 +1218,7 @@ export default function CartaPapaNoelView({ omitSchema = false }: HubViewProps) 
       </div>
 
       <main className="flex-1">
-        <CartaContent />
+        <CartaContent variant={variant} />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-8 print:hidden">
           <SeoFaq
