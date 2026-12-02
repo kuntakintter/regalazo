@@ -82,6 +82,29 @@ function getMadridDaySeed(): number {
   }
 }
 
+function getMadridMidnightCountdown(): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Madrid',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date());
+    const h = Number(parts.find((p) => p.type === 'hour')?.value ?? '0') % 24;
+    const m = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
+    const s = Number(parts.find((p) => p.type === 'second')?.value ?? '0');
+    const remaining = Math.max(0, 86400 - (h * 3600 + m * 60 + s));
+    const remH = Math.floor(remaining / 3600);
+    const remM = Math.floor((remaining % 3600) / 60);
+    const remS = remaining % 60;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${pad(remH)}:${pad(remM)}:${pad(remS)}`;
+  } catch {
+    return '00:00:00';
+  }
+}
+
 function getDailyHash(id: string, seed: number): number {
   let hash = seed * 2654435761;
   for (let i = 0; i < id.length; i++) {
@@ -160,14 +183,17 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
   const [dailySeed, setDailySeed] = useState<number>(0);
+  const [midnightCountdown, setMidnightCountdown] = useState<string | null>(null);
 
-  // Hydration-safe daily rotation at 00:00 Europe/Madrid
+  // Hydration-safe daily rotation & live countdown to 00:00 Europe/Madrid
   useEffect(() => {
-    setDailySeed(getMadridDaySeed());
-    const interval = setInterval(() => {
+    const syncClock = () => {
       const nextSeed = getMadridDaySeed();
       setDailySeed((prev) => (prev === nextSeed ? prev : nextSeed));
-    }, 60_000);
+      setMidnightCountdown(getMadridMidnightCountdown());
+    };
+    syncClock();
+    const interval = setInterval(syncClock, 1000);
     return () => clearInterval(interval);
   }, []);
 
@@ -925,10 +951,19 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                     </span>
                   )}
                 </h1>
-                <p className="text-xs text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
-                  <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                    {isEs ? 'Actualizado cada día a las 00:00' : 'Updated daily at 00:00'}
+                <div className="text-xs text-slate-500 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mt-1">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200/80 text-rose-800 font-semibold">
+                    <Clock className="w-3.5 h-3.5 text-rose-600 shrink-0" aria-hidden="true" />
+                    <span>{isEs ? 'Finaliza hoy en' : 'Ends today in'}</span>
+                    <span className="font-black text-rose-700 tabular-nums tracking-tight">
+                      {midnightCountdown ?? '00:00:00'}
+                    </span>
+                  </span>
+                  <span className="hidden sm:inline text-slate-300" aria-hidden="true">
+                    |
+                  </span>
+                  <span className="text-emerald-700 font-semibold">
+                    {isEs ? 'Renovación diaria 00:00' : 'Resets daily at 00:00'}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>
@@ -937,7 +972,7 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                     </strong>{' '}
                     {ui.productsUnit} · {amazonSiteName}
                   </span>
-                </p>
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
