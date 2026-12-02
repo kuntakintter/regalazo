@@ -156,12 +156,31 @@ export default function ProductCard({ product, rankBadge }: ProductCardProps) {
           </>
         )}
 
-        {/* Discrete Share button top-right on hover */}
+        {/* Prominent Heart (Group Voting) button top-right — always visible on mobile & desktop */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleItem(product);
+          }}
+          aria-label={`${isInVote ? ui.removeFromVote : ui.addToVote}: ${product.title}`}
+          title={isInVote ? ui.inVoteList : ui.addToVote}
+          className={`absolute top-2 right-2 z-20 w-9 h-9 rounded-full flex items-center justify-center transition-all shadow-sm cursor-pointer border ${
+            isInVote
+              ? 'bg-rose-600 border-rose-600 text-white scale-105'
+              : 'bg-white/95 hover:bg-rose-50 border-slate-200 text-slate-700 hover:text-rose-600 hover:border-rose-300'
+          }`}
+        >
+          <Heart className={`w-4 h-4 ${isInVote ? 'fill-white text-white' : ''}`} />
+        </button>
+
+        {/* Discrete Share button bottom-right */}
         <button
           type="button"
           onClick={handleShare}
           aria-label={`${ui.shareBtnCopy}: ${product.title}`}
-          className="absolute top-2.5 right-2.5 z-20 w-7 h-7 rounded-full bg-white/95 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-all shadow-2xs cursor-pointer"
+          className="absolute bottom-2 right-2 z-20 w-7 h-7 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-all shadow-2xs cursor-pointer"
         >
           <Share2 className="w-3.5 h-3.5" />
         </button>
@@ -221,36 +240,16 @@ export default function ProductCard({ product, rankBadge }: ProductCardProps) {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <a
-              href={directProductUrl}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-              className="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-extrabold text-slate-950 bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] border border-[#f0c14b] shadow-2xs text-center flex items-center justify-center gap-1.5 transition-all cursor-pointer"
-            >
-              <span className="truncate">{ui.viewOnAmazon}</span>
-              <span className="sr-only">: {product.title}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-900 shrink-0" aria-hidden="true" />
-            </a>
-
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                toggleItem(product);
-              }}
-              aria-label={`${isInVote ? ui.removeFromVote : ui.addToVote}: ${product.title}`}
-              title={isInVote ? ui.inVoteList : ui.addToVote}
-              className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center transition-all cursor-pointer border ${
-                isInVote
-                  ? 'bg-rose-50 border-rose-300 text-rose-600'
-                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600 hover:text-rose-600'
-              }`}
-            >
-              <Heart className={`w-4 h-4 ${isInVote ? 'fill-rose-500 text-rose-600' : ''}`} />
-            </button>
-          </div>
+          <a
+            href={directProductUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            className="w-full py-2.5 px-3 rounded-xl text-xs sm:text-[13px] font-extrabold text-slate-950 bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] border border-[#f0c14b] shadow-2xs text-center flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+          >
+            <span className="truncate">{ui.viewOnAmazon}</span>
+            <span className="sr-only">: {product.title}</span>
+            <ArrowRight className="w-3.5 h-3.5 text-slate-900 shrink-0" aria-hidden="true" />
+          </a>
 
           {copied && (
             <div className="text-center text-[10px] text-emerald-700 font-bold mt-1.5">
