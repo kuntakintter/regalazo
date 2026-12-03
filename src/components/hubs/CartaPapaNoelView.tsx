@@ -581,6 +581,31 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
                   </div>
                 </div>
 
+                {/* Official printable brand footer (visible on screen & printed paper) */}
+                <div className="pt-4 mt-2 border-t border-amber-200/90 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left print:flex-row print:text-left print:break-inside-avoid">
+                  <img
+                    src="/logo-header.webp"
+                    alt="UnBuenRegalo.es"
+                    width={132}
+                    height={45}
+                    className="h-9 sm:h-10 w-auto object-contain shrink-0"
+                  />
+                  <div className="font-sans text-[11px] leading-snug text-slate-600 sm:text-right print:text-right">
+                    <p className="font-bold text-slate-800">
+                      {isReyes
+                        ? 'Carta oficial a los Reyes Magos · 100% Gratis'
+                        : localeKey.startsWith('en')
+                        ? 'Official Letter to Santa · 100% Free'
+                        : 'Carta oficial a Papá Noel · 100% Gratis'}
+                    </p>
+                    <p className="font-semibold text-red-800">
+                      {isReyes
+                        ? 'unbuenregalo.es/carta-reyes-magos'
+                        : 'unbuenregalo.es/carta-papa-noel'}
+                    </p>
+                  </div>
+                </div>
+
                 <button
                   type="button"
                   onClick={() => setIsDelivered(false)}
