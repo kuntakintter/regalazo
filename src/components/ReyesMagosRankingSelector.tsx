@@ -252,6 +252,12 @@ interface SelectorProps {
 /**
  * Compact selector placed directly inside the cream letter paper (works on mobile & desktop).
  */
+/**
+ * Mobile/Tablet selector placed directly inside the cream letter paper (hidden on desktop xl+
+ * because desktop displays the full-body ReyesMagosSideVoteWidget right beside the letter).
+ * Shows the 3 full-body Wise Men aligned side-by-side with "¡Vota a tu Rey preferido!" above
+ * and Name + live % directly underneath each King.
+ */
 export default function ReyesMagosRankingSelector({
   selectedKing,
   counts,
@@ -260,19 +266,32 @@ export default function ReyesMagosRankingSelector({
 }: SelectorProps) {
   const totalVotes = counts.melchor + counts.gaspar + counts.baltasar;
   const maxVotes = Math.max(counts.melchor, counts.gaspar, counts.baltasar);
+  const selectedName = selectedKing ? KING_BY_ID[selectedKing].name : null;
 
   return (
-    <div className="font-sans space-y-2 print:hidden" aria-label="Elige a qué Rey Mago enviar tu carta">
-      <div className="flex flex-wrap items-baseline justify-between gap-1">
-        <span className="text-xs font-bold text-slate-800">
-          👑 ¿A qué Rey Mago le envías tu carta?
-        </span>
-        <span className="text-[11px] font-semibold text-slate-600">
-          Toca su cara para elegirlo y votar
-        </span>
+    <div
+      className="xl:hidden font-sans space-y-2.5 print:hidden select-none"
+      aria-label="Vota a tu Rey Mago preferido"
+    >
+      <div className="text-center space-y-0.5">
+        <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-400/70 shadow-2xs">
+          <span className="text-xs font-black text-red-900 tracking-tight">
+            👑 ¡Vota a tu Rey preferido!
+          </span>
+        </div>
+        <p className="text-[11px] font-semibold text-slate-600">
+          {selectedName ? (
+            <>
+              Carta para <strong className="text-red-800 font-black">{selectedName}</strong> · Toca otro para cambiar
+            </>
+          ) : (
+            'Toca a tu favorito para elegirlo en la carta'
+          )}
+        </p>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+      {/* 3 full-body Wise Men strictly aligned in 1 horizontal row */}
+      <div className="w-full grid grid-cols-3 gap-1.5 sm:gap-3 items-end">
         {WISE_KINGS.map((king) => {
           const votes = counts[king.id];
           const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
@@ -286,44 +305,43 @@ export default function ReyesMagosRankingSelector({
               disabled={isVoting}
               onClick={() => onSelectKing(king.id)}
               aria-pressed={isSelected}
-              className={`rounded-2xl p-2 sm:p-3 border-2 transition-colors flex flex-col items-center text-center cursor-pointer ${
-                isSelected ? king.selectedStyle : king.idleBorder
-              }`}
+              title={`Votar por ${king.name}`}
+              className="group flex flex-col items-center text-center cursor-pointer focus:outline-none min-w-0"
             >
-              {/* Clean circular face — zero text overlaid on top of the portrait */}
-              <div className="relative mb-1.5">
+              {/* Full-body King */}
+              <div className="relative w-full flex justify-center">
                 <img
-                  src={king.avatar}
+                  src={king.bodyAvatar}
                   alt={`Rey Mago ${king.name}`}
-                  width={68}
-                  height={68}
-                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover shadow-xs transition-transform ${
-                    isSelected ? 'scale-105' : ''
+                  width={320}
+                  height={478}
+                  className={`w-full max-w-[82px] sm:max-w-[104px] h-auto transition-transform duration-200 group-hover:-translate-y-1 ${
+                    isSelected
+                      ? '-translate-y-1 drop-shadow-[0_4px_10px_rgba(217,119,6,0.45)]'
+                      : 'drop-shadow-[0_6px_10px_rgba(15,23,42,0.22)]'
                   }`}
                 />
                 {isSelected && (
                   <span
                     aria-hidden="true"
-                    className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-emerald-600 text-white border-2 border-white flex items-center justify-center shadow-xs"
+                    className="absolute top-0 right-1 w-5 h-5 rounded-full bg-emerald-600 text-white border-2 border-white flex items-center justify-center shadow-xs"
                   >
                     <Check className="w-3 h-3 stroke-[3]" />
                   </span>
                 )}
               </div>
 
-              <span className="text-xs sm:text-sm font-black text-slate-900 leading-tight">
-                {king.name}
-              </span>
+              {/* Name + Percentage box directly below each King */}
+              <div
+                className={`w-full mt-1.5 rounded-xl px-1.5 py-1.5 sm:px-2 sm:py-2 border-2 transition-colors ${
+                  isSelected ? king.selectedStyle : king.idleBorder
+                }`}
+              >
+                <span className="block text-[11px] sm:text-xs font-black text-slate-900 leading-tight truncate">
+                  {king.name}
+                </span>
 
-              {/* Clean slim ranking bar + percentage + vote count below the face */}
-              <div className="w-full mt-1.5 space-y-1">
-                <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-500 ${king.barColor}`}
-                    style={{ width: `${pct}%` }}
-                  />
-                </div>
-                <div className="flex items-center justify-center gap-1">
+                <div className="flex items-center justify-center gap-0.5 mt-1">
                   {isLeader && (
                     <Trophy className="w-3 h-3 text-amber-600 shrink-0" aria-hidden="true" />
                   )}
@@ -331,9 +349,13 @@ export default function ReyesMagosRankingSelector({
                     {pct}%
                   </span>
                 </div>
-                <span className="block text-[10px] sm:text-[11px] font-semibold text-slate-600 tabular-nums leading-tight">
-                  {votes} {votes === 1 ? 'voto' : 'votos'}
-                </span>
+
+                <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden mt-1.5">
+                  <div
+                    className={`h-full rounded-full transition-all duration-500 ${king.barColor}`}
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
               </div>
             </button>
           );
@@ -370,7 +392,7 @@ export function ReyesMagosSideVoteWidget({
       className={
         isMobileCard
           ? 'xl:hidden flex flex-col items-center w-full max-w-md mx-auto mt-6 rounded-3xl p-4 bg-white/6 border border-amber-400/35 shadow-xl print:hidden select-none'
-          : 'hidden xl:flex flex-col items-center absolute right-2 2xl:right-7 top-[475px] 2xl:top-[465px] z-20 w-[235px] 2xl:w-[355px] print:hidden select-none'
+          : 'hidden xl:flex flex-col items-center absolute right-1.5 min-[1400px]:right-2 2xl:right-7 top-[475px] 2xl:top-[465px] z-20 w-[186px] min-[1400px]:w-[235px] 2xl:w-[355px] print:hidden select-none'
       }
     >
       {/* Header right above the 3 Wise Men */}
