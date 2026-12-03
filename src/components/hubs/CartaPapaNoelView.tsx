@@ -8,6 +8,8 @@ import Footer from '@/components/Footer';
 import ChristmasCountdown from '@/components/ChristmasCountdown';
 import SeoFaq from '@/components/SeoFaq';
 import ReyesMagosRankingSelector, {
+  ReyesMagosSideVoteWidget,
+  useReyesVotes,
   KingId,
   KING_BY_ID,
   isKingId,
@@ -94,6 +96,7 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
   } = useActiveLocale();
 
   const [selectedKing, setSelectedKing] = useState<KingId | null>(null);
+  const reyesVotes = useReyesVotes(isReyes, setSelectedKing);
   const [childName, setChildName] = useState('');
   const [childAge, setChildAge] = useState('7');
   const [childCity, setChildCity] = useState('');
@@ -379,19 +382,26 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
           loading="lazy"
         />
       </div>
-      <div
-        className={`hidden xl:block pointer-events-none select-none absolute right-2 2xl:right-8 top-[560px] z-10 print:hidden ${
-          isReyes ? 'w-[260px] 2xl:w-[350px]' : 'w-[205px] 2xl:w-[290px]'
-        }`}
-        aria-hidden="true"
-      >
-        <img
-          src={isReyes ? '/images/cast-reyes-magos.png' : '/images/cast-papa-noel-rodolfo.png'}
-          alt={isReyes ? 'Melchor, Gaspar y Baltasar — Los Reyes Magos' : 'Papá Noel y Rodolfo'}
-          className="w-full h-auto drop-shadow-[0_14px_28px_rgba(0,0,0,0.55)]"
-          loading="lazy"
+      {isReyes ? (
+        <ReyesMagosSideVoteWidget
+          selectedKing={selectedKing}
+          counts={reyesVotes.counts}
+          isVoting={reyesVotes.isVoting}
+          onSelectKing={reyesVotes.voteKing}
         />
-      </div>
+      ) : (
+        <div
+          className="hidden xl:block pointer-events-none select-none absolute right-2 2xl:right-8 top-[560px] z-10 print:hidden w-[205px] 2xl:w-[290px]"
+          aria-hidden="true"
+        >
+          <img
+            src="/images/cast-papa-noel-rodolfo.webp"
+            alt="Papá Noel y Rodolfo"
+            className="w-full h-auto drop-shadow-[0_14px_28px_rgba(0,0,0,0.55)]"
+            loading="lazy"
+          />
+        </div>
+      )}
 
       <style jsx global>{`
         @keyframes snowfall {
@@ -778,7 +788,9 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
                     {isReyes && (
                       <ReyesMagosRankingSelector
                         selectedKing={selectedKing}
-                        onSelectKing={setSelectedKing}
+                        counts={reyesVotes.counts}
+                        isVoting={reyesVotes.isVoting}
+                        onSelectKing={reyesVotes.voteKing}
                       />
                     )}
 
