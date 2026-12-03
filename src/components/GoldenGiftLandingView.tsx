@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
+import TopPodium from '@/components/TopPodium';
 import SeoFaq from '@/components/SeoFaq';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import { parsePrice } from '@/lib/amazon';
@@ -128,6 +129,18 @@ export default function GoldenGiftLandingView({ slug }: { slug: GoldenLandingSlu
             </p>
           </div>
         </section>
+
+        {/* Top 3 Podium + Quick Comparison Table for instant Amazon conversion */}
+        {baseProducts.length >= 3 && (
+          <div className="mb-6">
+            <TopPodium
+              products={baseProducts}
+              filterLabel={config.breadcrumbLabel}
+              showTable={true}
+              omitSchema={true}
+            />
+          </div>
+        )}
 
         {/* Compact 1-Row Filter Toolbar */}
         <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-xs mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

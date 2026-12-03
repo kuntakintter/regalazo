@@ -509,11 +509,12 @@ export default function PersonaHubView({
           </div>
         </section>
 
-        {/* TOP 3 PODIUM (localized natively, omitSchema=true since ItemList is emitted above) */}
+        {/* TOP 3 PODIUM + QUICK COMPARISON TABLE (localized natively, omitSchema=true since ItemList is emitted above) */}
         <div className="mb-4 sm:mb-8">
           <TopPodium
             products={poolProducts}
             filterLabel={personaLabels.podiumLabel}
+            showTable={true}
             omitSchema={true}
           />
         </div>

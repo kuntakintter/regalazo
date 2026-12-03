@@ -293,6 +293,7 @@ export default function FilterLandingView({
             <TopPodium
               products={matchedProducts}
               filterLabel={localizedLabel}
+              showTable={true}
               omitSchema={true}
             />
           )}

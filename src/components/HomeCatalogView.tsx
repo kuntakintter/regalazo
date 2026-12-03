@@ -277,7 +277,7 @@ export function HomeCatalogView({
   const [selectedPrice, setSelectedPrice] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>('featured');
-  const [visibleCount, setVisibleCount] = useState<number>(20);
+  const [visibleCount, setVisibleCount] = useState<number>(12);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
   const [dailySeed, setDailySeed] = useState<number>(initialDaySeed ?? 0);
@@ -941,29 +941,40 @@ export function HomeCatalogView({
               </div>
 
               <div className="relative z-10 flex items-end justify-between gap-4">
-                <div className="max-w-[65%] sm:max-w-[62%]">
-                  <h2 className="text-2xl sm:text-[28px] font-black tracking-tight leading-[1.12] text-white mb-2">
+                <div className="max-w-[68%] sm:max-w-[66%]">
+                  <h2 className="text-2xl sm:text-[27px] font-black tracking-tight leading-[1.12] text-white mb-2">
                     {isEs ? (
                       <>
-                        Carta Mágica a{' '}
-                        <span className="block text-[#ffd814]">Papá Noel Online</span>
+                        Cartas Mágicas a{' '}
+                        <span className="block text-[#ffd814]">Papá Noel y Reyes Magos</span>
                       </>
                     ) : (
                       santaHub.breadcrumbLabel
                     )}
                   </h2>
-                  <p className="text-xs sm:text-[13px] text-rose-100/90 leading-snug mb-4 max-w-sm">
+                  <p className="text-xs sm:text-[13px] text-rose-100/90 leading-snug mb-3.5 max-w-sm">
                     {isEs
-                      ? 'Elige juguetes del catálogo, imprime y envía tu carta al Polo Norte.'
+                      ? 'Elige juguetes del catálogo, imprime en A4 gratis y vota a tu Rey Mago favorito.'
                       : santaHub.subtitle}
                   </p>
-                  <Link
-                    href={localePath('/carta-papa-noel')}
-                    className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] text-slate-950 font-black text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
-                  >
-                    <span>{isEs ? 'Escribir Carta Gratis' : ui.navLetter}</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={localePath('/carta-papa-noel')}
+                      className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] text-slate-950 font-black text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
+                    >
+                      <span>{isEs ? '🎅 Carta Papá Noel' : ui.navLetter}</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                    {isEs && (
+                      <Link
+                        href="/carta-reyes-magos"
+                        className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#162149] hover:bg-[#1e2d63] text-amber-200 font-black text-xs sm:text-sm border border-amber-300/60 shadow-sm transition-colors cursor-pointer"
+                      >
+                        <span>👑 Carta Reyes Magos</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
 
                 <div className="relative w-28 h-28 sm:w-40 sm:h-40 shrink-0 -mb-2 -mr-1 select-none pointer-events-none">

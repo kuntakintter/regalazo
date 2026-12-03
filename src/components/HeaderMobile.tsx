@@ -477,10 +477,10 @@ export default function HeaderMobile({
       {/* 2. SUB-NAV MENÚ MÓVIL */}
       <nav aria-label={ui.navMenu} className="bg-[#1f2833] text-white border-t border-slate-700/60 shadow-inner px-3 py-2">
         {/* Botones Destacados Móvil: Reacondicionados y Competición */}
-        <div className="mb-2 grid grid-cols-2 gap-2">
+        <div className="mb-1.5 grid grid-cols-2 gap-2">
           <Link
             href={localePath('/reacondicionados')}
-            className="w-full h-9 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-200 text-[11px] font-black shadow-md border-2 border-emerald-400 active:scale-98 transition-all"
+            className="w-full h-8.5 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-200 text-[11px] font-black shadow-md border-2 border-emerald-400 active:scale-98 transition-colors"
           >
             <span className="text-xs leading-none" aria-hidden="true">♻️</span>
             <span className="tracking-tight truncate">
@@ -489,7 +489,7 @@ export default function HeaderMobile({
           </Link>
           <Link
             href={localePath('/competicion')}
-            className="w-full h-9 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-700 to-amber-600 text-white text-[11px] font-black shadow-md border border-red-400/60 active:scale-98 transition-all"
+            className="w-full h-8.5 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-700 to-amber-600 text-white text-[11px] font-black shadow-md border border-red-400/60 active:scale-98 transition-colors"
           >
             <span className="text-xs" aria-hidden="true">🏁</span>
             <span className="tracking-tight truncate">
@@ -497,6 +497,36 @@ export default function HeaderMobile({
             </span>
           </Link>
         </div>
+
+        {/* Accesos directos de Navidad en móvil: Carta Papá Noel y Carta Reyes Magos */}
+        {(localeKey === 'es' || localeKey === 'es-us') ? (
+          <div className="mb-2 grid grid-cols-2 gap-2">
+            <Link
+              href={localePath('/carta-papa-noel')}
+              className="w-full h-8.5 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-red-950/90 hover:bg-red-900 text-amber-200 text-[11px] font-black shadow-sm border border-amber-400/50 active:scale-98 transition-colors"
+            >
+              <span className="text-xs leading-none" aria-hidden="true">🎅</span>
+              <span className="tracking-tight truncate">Carta Papá Noel</span>
+            </Link>
+            <Link
+              href="/carta-reyes-magos"
+              className="w-full h-8.5 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-indigo-950/95 hover:bg-indigo-900 text-amber-200 text-[11px] font-black shadow-sm border border-amber-400/60 active:scale-98 transition-colors"
+            >
+              <span className="text-xs leading-none" aria-hidden="true">👑</span>
+              <span className="tracking-tight truncate">Carta Reyes Magos</span>
+            </Link>
+          </div>
+        ) : (
+          <div className="mb-2">
+            <Link
+              href={localePath('/carta-papa-noel')}
+              className="w-full h-8.5 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-red-950/90 hover:bg-red-900 text-amber-200 text-[11px] font-black shadow-sm border border-amber-400/50 active:scale-98 transition-colors"
+            >
+              <span className="text-xs leading-none" aria-hidden="true">🎅</span>
+              <span className="tracking-tight truncate">{ui.navLetter}</span>
+            </Link>
+          </div>
+        )}
 
         <div className="grid grid-cols-2 gap-2.5 w-full text-xs">
           {/* 1. Dropdown Edades */}
