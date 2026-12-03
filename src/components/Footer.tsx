@@ -181,6 +181,9 @@ export default function Footer({ currentTheme }: FooterProps) {
             <LanguageSelector dark={isDark} />
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 font-medium">
+            <Link href="/sobre-nosotros" className={`inline-flex items-center min-h-6 py-1 hover:underline transition-colors ${isDark ? 'hover:text-indigo-300' : 'hover:text-indigo-700'}`}>
+              Sobre nosotros
+            </Link>
             <Link href="/aviso-legal" className={`inline-flex items-center min-h-6 py-1 hover:underline transition-colors ${isDark ? 'hover:text-indigo-300' : 'hover:text-indigo-700'}`}>
               {ui.footerLegalNotice}
             </Link>

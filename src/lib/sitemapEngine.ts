@@ -47,17 +47,12 @@ export interface SitemapLocaleDescriptor {
   hreflang: string;
 }
 
-// Focus Googlebot crawl budget on high-converting Tier-1 markets so Google indexes
-// ES/EN/Core-EU fast instead of wasting crawl budget on 20+ low-traffic languages.
-// Secondary languages remain live for manual visitors via the language switcher.
+// Concentrate 100% of Googlebot crawl budget & domain authority on Spain (es) + English (en/en-gb).
+// Eliminates /es-us cannibalization against Spain EUR pages and stops 24 auto-translated languages
+// from diluting site-wide Helpful Content quality. All languages remain usable via the switcher.
 const CORE_SITEMAP_LOCALE_SLUGS = new Set([
-  'es-us',
   'en',
   'en-gb',
-  'fr',
-  'de',
-  'it',
-  'pt',
 ]);
 
 export const ALL_SITEMAP_LOCALES: SitemapLocaleDescriptor[] = [
@@ -316,6 +311,16 @@ export function getAllCanonicalRouteSpecs(): CanonicalRouteSpec[] {
       kind: 'hub',
       slug: 'regalos-para-amigos',
       esOnly: true,
+    },
+    {
+      id: 'hub:sobre-nosotros',
+      baseEsPath: '/sobre-nosotros',
+      category: 'ocasiones',
+      priority: 0.6,
+      changefreq: 'weekly',
+      kind: 'hub',
+      slug: 'sobre-nosotros',
+      esOnly: true,
     }
   );
 
@@ -498,8 +503,8 @@ export function generateAllSitemapShards(forceRefresh: boolean = false): Sitemap
       }
     }
 
-    // Add x-default pointing to active 'en' translation (or 'es' fallback)
-    const defaultTarget = byLocale.get('en') || byLocale.get('es') || Array.from(byLocale.values())[0];
+    // Add x-default pointing to primary Spain 'es' version (with 'en' fallback)
+    const defaultTarget = byLocale.get('es') || byLocale.get('en') || Array.from(byLocale.values())[0];
     if (defaultTarget) {
       xhtmlAlternates.push({
         hreflang: 'x-default',

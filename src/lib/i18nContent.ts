@@ -776,15 +776,15 @@ export function getLocalizedAgeFilterMeta(
     const tagline = `${combinedLabel} · ${ui.verifiedCatalogNote}`;
     const title =
       yr === 1
-        ? `Best Gifts for 1-Year-Old ${isBoy ? 'Baby Boys' : 'Baby Girls'} (${year}): Top 25 Toys`
-        : `Best Gifts for ${yr}-Year-Old ${isBoy ? 'Boys' : 'Girls'} (${year}): Top 25 Ideas`;
+        ? `Best Gifts for 1 Year Old ${isBoy ? 'Boys' : 'Girls'} (${year}): Top 1st Birthday Toys`
+        : `Best Gifts for ${yr} Year Old ${isBoy ? 'Boys' : 'Girls'} (${year}): Top 25 Ideas`;
     const h1 =
       yr === 1
-        ? `Best Gifts for 1-Year-Old ${isBoy ? 'Baby Boys' : 'Baby Girls'} & 1st Birthday (${year})`
+        ? `Best Gifts for 1 Year Old ${isBoy ? 'Boys' : 'Girls'} & 1st Birthday Toys (${year})`
         : `Best ${combinedLabel} (${year}): Top-Rated Ideas & Comparison`;
     const description =
       yr === 1
-        ? `What are the best gifts for a 1-year-old ${isBoy ? 'boy' : 'girl'}? Compare 25+ top-rated 1st birthday & Montessori toys from $11 with 4.6★+ Amazon reviews.`
+        ? `Looking for the best gifts for a 1 year old ${isBoy ? 'boy' : 'girl'}? Compare 25+ top-rated 1st birthday & Montessori baby toys from $11 (4.6★+ Amazon reviews).`
         : `Looking for the best gifts for a ${targetNoun.toLowerCase()}? Compare 25+ top-rated ${year} toys, tech, games & birthday ideas with 4.6★+ Amazon reviews.`;
     return {
       title,

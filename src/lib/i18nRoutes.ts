@@ -899,14 +899,21 @@ export const I18N_SEO_ROUTES: Record<string, I18nRouteConfig> = {
   },
 };
 
+export const INDEXABLE_LOCALE_SLUGS = new Set(['en', 'en-gb']);
+
+export function isIndexableLocale(localeKey: string): boolean {
+  return localeKey === 'es' || INDEXABLE_LOCALE_SLUGS.has(localeKey);
+}
+
 export function getHreflangAlternates(): Record<string, string> {
   const baseUrl = 'https://www.unbuenregalo.es';
   const languages: Record<string, string> = {
     es: baseUrl,
-    'x-default': `${baseUrl}/en`,
+    'x-default': baseUrl,
   };
 
   for (const route of Object.values(I18N_SEO_ROUTES)) {
+    if (!INDEXABLE_LOCALE_SLUGS.has(route.slug)) continue;
     languages[route.hreflang] = `${baseUrl}/${route.slug}`;
   }
 

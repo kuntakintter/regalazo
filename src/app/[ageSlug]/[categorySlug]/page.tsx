@@ -59,7 +59,7 @@ export async function generateStaticParams() {
     }
   }
 
-  const CORE_FILTER_LOCALES = new Set(['en', 'en-gb', 'es-us', 'de', 'fr', 'it', 'pt', 'nl', 'pl']);
+  const CORE_FILTER_LOCALES = new Set(['en', 'en-gb']);
 
   for (const lang of Object.keys(I18N_SEO_ROUTES)) {
     const seen = new Set<string>();

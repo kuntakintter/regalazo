@@ -39,6 +39,7 @@ export async function generateStaticParams() {
     'regalos-para-madres',
     'regalos-para-abuelos',
     'regalos-para-amigos',
+    'sobre-nosotros',
   ]);
   for (const segs of getAllSitemapPathSegments()) {
     if (segs.length === 1 && !staticHubDirs.has(segs[0])) all.add(segs[0]);
