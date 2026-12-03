@@ -207,7 +207,7 @@ export default function Footer({ currentTheme }: FooterProps) {
         </div>
 
         {/* Discrete 1-line legal sentence required by Amazon Associates Section 5 */}
-        <p className={`mt-3 text-center sm:text-left text-[11px] opacity-65 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+        <p className={`mt-3 text-center sm:text-left text-[11px] ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
           {ui.footerDisclosureText}
         </p>
       </div>

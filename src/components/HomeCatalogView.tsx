@@ -239,7 +239,13 @@ const AGE_BANNER_ICONS: Record<
   '+18': { icon: Wine, bg: 'bg-rose-50 border-rose-200', color: 'text-rose-700' },
 };
 
-export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }) {
+export function HomeCatalogView({
+  i18nConfig,
+  initialDaySeed,
+}: {
+  i18nConfig?: I18nRouteConfig;
+  initialDaySeed?: number;
+}) {
   const router = useRouter();
   const {
     localeKey: routeLocaleKey,
@@ -274,13 +280,16 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
   const [visibleCount, setVisibleCount] = useState<number>(20);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
-  const [dailySeed, setDailySeed] = useState<number>(0);
+  const [dailySeed, setDailySeed] = useState<number>(initialDaySeed ?? 0);
   const [midnightCountdown, setMidnightCountdown] = useState<string | null>(null);
   const [compSlideIdx, setCompSlideIdx] = useState<number>(0);
   const [reacSlideIdx, setReacSlideIdx] = useState<number>(0);
+  const [carouselsMounted, setCarouselsMounted] = useState<boolean>(false);
 
   // Subtle auto-rotating mini-carousels for Hero Competición & Reacondicionados photos
+  // Defer secondary hidden slides (idx > 0) until after initial paint to protect mobile LCP bandwidth
   useEffect(() => {
+    const mountTimer = setTimeout(() => setCarouselsMounted(true), 1200);
     const compTimer = setInterval(() => {
       setCompSlideIdx((prev) => (prev + 1) % HERO_COMPETICION_SLIDES.length);
     }, 3200);
@@ -288,6 +297,7 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
       setReacSlideIdx((prev) => (prev + 1) % HERO_REACONDICIONADOS_SLIDES.length);
     }, 3800);
     return () => {
+      clearTimeout(mountTimer);
       clearInterval(compTimer);
       clearInterval(reacTimer);
     };
@@ -958,11 +968,13 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
 
                 <div className="relative w-28 h-28 sm:w-40 sm:h-40 shrink-0 -mb-2 -mr-1 select-none pointer-events-none">
                   <Image
-                    src="/images/cast-papa-noel-rodolfo.png"
+                    src="/images/cast-papa-noel-rodolfo.webp"
                     alt="Papá Noel y Rodolfo"
                     fill
                     sizes="(max-width: 640px) 112px, 160px"
                     priority
+                    fetchPriority="high"
+                    loading="eager"
                     className="object-contain object-bottom drop-shadow-[0_8px_18px_rgba(0,0,0,0.45)] group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -1002,27 +1014,30 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                 </Link>
                 <div className="flex flex-col items-center gap-1.5 shrink-0">
                   <div className="relative w-28 h-22 sm:w-32 sm:h-24 rounded-xl bg-white p-2 shadow-md overflow-hidden ring-1 ring-white/20">
-                    {HERO_COMPETICION_SLIDES.map((slide, idx) => (
-                      <Image
-                        key={slide.src}
-                        src={slide.src}
-                        alt={slide.alt}
-                        fill
-                        sizes="128px"
-                        unoptimized
-                        className={`object-contain p-1.5 transition-all duration-700 ease-in-out ${
-                          idx === compSlideIdx
-                            ? 'opacity-100 scale-100'
-                            : 'opacity-0 scale-95 pointer-events-none'
-                        }`}
-                      />
-                    ))}
+                    {HERO_COMPETICION_SLIDES.map((slide, idx) =>
+                      idx === 0 || carouselsMounted ? (
+                        <Image
+                          key={slide.src}
+                          src={slide.src}
+                          alt={slide.alt}
+                          fill
+                          sizes="128px"
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          unoptimized
+                          className={`object-contain p-1.5 transition-opacity duration-500 ease-in-out ${
+                            idx === compSlideIdx
+                              ? 'opacity-100'
+                              : 'opacity-0 pointer-events-none'
+                          }`}
+                        />
+                      ) : null
+                    )}
                   </div>
                   <div className="flex items-center gap-1" aria-hidden="true">
                     {HERO_COMPETICION_SLIDES.map((slide, idx) => (
                       <span
                         key={slide.src}
-                        className={`h-1 rounded-full transition-all duration-300 ${
+                        className={`h-1 rounded-full ${
                           idx === compSlideIdx ? 'w-3.5 bg-[#fde047]' : 'w-1 bg-white/35'
                         }`}
                       />
@@ -1065,27 +1080,30 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
                 </Link>
                 <div className="flex flex-col items-center gap-1.5 shrink-0">
                   <div className="relative w-28 h-22 sm:w-32 sm:h-24 rounded-xl bg-white p-2 shadow-md overflow-hidden ring-1 ring-white/20">
-                    {HERO_REACONDICIONADOS_SLIDES.map((slide, idx) => (
-                      <Image
-                        key={slide.src}
-                        src={slide.src}
-                        alt={slide.alt}
-                        fill
-                        sizes="128px"
-                        unoptimized={slide.src.startsWith('http')}
-                        className={`object-contain p-1.5 transition-all duration-700 ease-in-out ${
-                          idx === reacSlideIdx
-                            ? 'opacity-100 scale-100'
-                            : 'opacity-0 scale-95 pointer-events-none'
-                        }`}
-                      />
-                    ))}
+                    {HERO_REACONDICIONADOS_SLIDES.map((slide, idx) =>
+                      idx === 0 || carouselsMounted ? (
+                        <Image
+                          key={slide.src}
+                          src={slide.src}
+                          alt={slide.alt}
+                          fill
+                          sizes="128px"
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          unoptimized={slide.src.startsWith('http')}
+                          className={`object-contain p-1.5 transition-opacity duration-500 ease-in-out ${
+                            idx === reacSlideIdx
+                              ? 'opacity-100'
+                              : 'opacity-0 pointer-events-none'
+                          }`}
+                        />
+                      ) : null
+                    )}
                   </div>
                   <div className="flex items-center gap-1" aria-hidden="true">
                     {HERO_REACONDICIONADOS_SLIDES.map((slide, idx) => (
                       <span
                         key={slide.src}
-                        className={`h-1 rounded-full transition-all duration-300 ${
+                        className={`h-1 rounded-full ${
                           idx === reacSlideIdx ? 'w-3.5 bg-emerald-300' : 'w-1 bg-white/35'
                         }`}
                       />
@@ -1378,12 +1396,16 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
         {/* PRODUCTS GRID */}
         {filteredProducts.length > 0 ? (
           <>
+            <h2 className="sr-only">
+              {isEs ? 'Catálogo de regalos recomendados hoy' : ui.showingAllCatalog}
+            </h2>
             <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 mb-10">
               {sortedFilteredProducts.slice(0, visibleCount).map((product, idx) => (
                 <ProductCard
                   key={product.id}
                   product={product}
                   currentTheme="classic"
+                  eager={idx < 4}
                   rankBadge={
                     sortBy === 'featured'
                       ? idx === 0
@@ -1458,7 +1480,7 @@ export function HomeCatalogView({ i18nConfig }: { i18nConfig?: I18nRouteConfig }
               <button
                 type="button"
                 onClick={() => setIsDrawerOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-black text-xs sm:text-sm shadow-sm transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs sm:text-sm shadow-sm transition-colors cursor-pointer shrink-0"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>{isEs ? 'Crear votación' : ui.navVoting}</span>

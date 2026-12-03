@@ -212,7 +212,7 @@ export default function GoldenGiftLandingView({ slug }: { slug: GoldenLandingSlu
           <button
             type="button"
             onClick={() => setIsDrawerOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-black text-xs sm:text-sm transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs sm:text-sm transition-colors cursor-pointer shrink-0"
           >
             <MessageCircle className="w-4 h-4" aria-hidden="true" />
             <span>Crear votación</span>

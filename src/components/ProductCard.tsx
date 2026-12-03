@@ -20,9 +20,10 @@ interface ProductCardProps {
   product: Product;
   currentTheme?: string;
   rankBadge?: 1 | 2 | 3;
+  eager?: boolean;
 }
 
-export default function ProductCard({ product, rankBadge }: ProductCardProps) {
+export default function ProductCard({ product, rankBadge, eager = false }: ProductCardProps) {
   const { ui, langCode, amazonRegion, formatPrice, tTerm } = useActiveLocale();
   const { toggleItem, isItemInList } = useVoting();
   const isInVote = isItemInList(product.id);
@@ -95,7 +96,7 @@ export default function ProductCard({ product, rankBadge }: ProductCardProps) {
       : null;
 
   return (
-    <article className="group flex flex-col justify-between p-3 sm:p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-slate-300 shadow-[0_2px_8px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.08)] transition-all duration-200 relative overflow-hidden">
+    <article className="group flex flex-col justify-between p-3 sm:p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-slate-300 shadow-[0_2px_8px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.08)] transition-shadow duration-200 relative overflow-hidden">
       {/* Product Image Studio Box */}
       <div className="relative aspect-square w-full mb-3 bg-[#f8fafc] rounded-xl overflow-hidden p-3 flex items-center justify-center">
         {badgeConfig && (
@@ -118,7 +119,8 @@ export default function ProductCard({ product, rankBadge }: ProductCardProps) {
               src={currentImgSrc}
               alt={`${product.title} (${activeImgIndex + 1})`}
               fill
-              loading={rankBadge === 1 || rankBadge === 2 ? 'eager' : 'lazy'}
+              loading={eager || rankBadge === 1 || rankBadge === 2 || rankBadge === 3 ? 'eager' : 'lazy'}
+              fetchPriority={rankBadge === 1 || rankBadge === 2 || rankBadge === 3 ? 'high' : undefined}
               unoptimized={currentImgSrc.startsWith('http')}
               onError={() => setHasImgError(true)}
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -235,7 +237,7 @@ export default function ProductCard({ product, rankBadge }: ProductCardProps) {
             <span className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
               {formatPrice(product.priceText)}
             </span>
-            <span className="text-[11px] sm:text-xs font-extrabold text-[#00a8e1] whitespace-nowrap">
+            <span className="text-[11px] sm:text-xs font-extrabold text-[#007185] whitespace-nowrap">
               ✓prime
             </span>
           </div>

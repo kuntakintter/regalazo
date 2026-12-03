@@ -32,10 +32,11 @@ export default function BrandLogo({ size = 'normal', showSubtitle = true, varian
         }`}
       >
         <Image
-          src="/logo-header.png"
+          src="/logo-header.webp"
           alt={ui.logoAlt || 'Un Buen Regalo'}
           fill
           priority
+          fetchPriority="high"
           sizes="(max-width: 640px) 136px, 168px"
           className="object-contain object-left"
         />

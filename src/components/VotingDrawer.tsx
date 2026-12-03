@@ -333,7 +333,7 @@ export default function VotingDrawer() {
                   <button
                     type="button"
                     onClick={handleShareWhatsApp}
-                    className="py-2.5 px-3 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                    className="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" />
                     <span className="truncate">
