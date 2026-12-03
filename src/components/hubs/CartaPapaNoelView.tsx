@@ -38,6 +38,42 @@ interface HubViewProps {
   variant?: 'santa' | 'reyes';
 }
 
+const REYES_GUIDE_CARDS = [
+  {
+    icon: '👑',
+    title: 'Carta a Melchor, Gaspar y Baltasar',
+    body: 'Personaliza la carta con el nombre del peque, su edad, su ciudad y cómo se ha portado este año en pocos segundos y sin registrarte.',
+  },
+  {
+    icon: '🎁',
+    title: 'Catálogo ilustrado por edades',
+    body: 'Los niños pueden elegir hasta 6 juguetes favoritos viendo fotos claras filtradas por edad (0-3, 4-6, 7-9, 10-12 y +13 años).',
+  },
+  {
+    icon: '📜',
+    title: 'Lista para imprimir o enviar por WhatsApp',
+    body: 'Envíala al Correo Real de Oriente, imprímela con borde de correo aéreo para el buzón real o compártela en el grupo familiar.',
+  },
+];
+
+const REYES_FAQS = [
+  {
+    question: '¿Cómo escribir y enviar la carta a los Reyes Magos online gratis?',
+    answer:
+      'Solo tienes que escribir el nombre del peque, su edad y su ciudad en la carta, elegir hasta 6 juguetes ilustrados de nuestro catálogo y pulsar en Enviar mi carta a los Reyes Magos. Puedes imprimirla en PDF o compartir el enlace secreto por WhatsApp con abuelos y tíos sin registrarte.',
+  },
+  {
+    question: '¿Se puede imprimir la carta para echarla al buzón real o dejarla bajo el árbol?',
+    answer:
+      'Sí. Al terminar la carta aparece el botón Imprimir / Guardar PDF que genera un diseño limpio con bordes de correo aéreo y los juguetes ilustrados listo para imprimir en casa.',
+  },
+  {
+    question: '¿Hasta qué día se puede escribir la carta a los Reyes Magos?',
+    answer:
+      'La herramienta está activa todos los días del año con cuenta atrás en directo hasta la Noche de Reyes (5 de enero), para que las familias puedan prepararla con antelación.',
+  },
+];
+
 function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
   const isReyes = variant === 'reyes';
   const {
@@ -61,6 +97,9 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
         letterSalutation: 'Queridos Reyes Magos:',
         letterClosing: '¡Os dejaré agua para los camellos y un dulce la noche del 5 de enero!',
         generateBtn: 'Enviar mi carta a los Reyes Magos de Oriente',
+        guideTitle: 'Cómo preparar la Carta a los Reyes Magos 2027 paso a paso',
+        guideCards: REYES_GUIDE_CARDS,
+        faqs: REYES_FAQS,
         whatsappLetterTemplate:
           '👑✉️ ¡Mira la Carta a los Reyes Magos de {name}!\n\n🎁 Deseos elegidos:\n{toys}\n\n📜 Ver carta ilustrada aquí:\n{url}',
       }
@@ -292,12 +331,14 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
         />
       </div>
       <div
-        className="hidden xl:block pointer-events-none select-none absolute right-2 2xl:right-10 top-[575px] z-10 w-[205px] 2xl:w-[290px] print:hidden"
+        className={`hidden xl:block pointer-events-none select-none absolute right-2 2xl:right-8 top-[560px] z-10 print:hidden ${
+          isReyes ? 'w-[260px] 2xl:w-[350px]' : 'w-[205px] 2xl:w-[290px]'
+        }`}
         aria-hidden="true"
       >
         <img
-          src="/images/cast-papa-noel-rodolfo.png"
-          alt="Papá Noel y Rodolfo"
+          src={isReyes ? '/images/cast-reyes-magos.png' : '/images/cast-papa-noel-rodolfo.png'}
+          alt={isReyes ? 'Melchor, Gaspar y Baltasar — Los Reyes Magos' : 'Papá Noel y Rodolfo'}
           className="w-full h-auto drop-shadow-[0_14px_28px_rgba(0,0,0,0.55)]"
           loading="lazy"
         />
@@ -550,31 +591,44 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
         {/* EDIT MODE: LETTER + TOY CATALOG */}
         {!isDelivered && (
           <>
-            {/* Mobile Sleigh */}
-            <div className="xl:hidden flex justify-center -mb-6 relative z-20 pointer-events-none select-none">
-              <img
-                src="/images/trineo-navidad-animado.gif"
-                alt={hubMeta.breadcrumbLabel}
-                width={160}
-                height={200}
-                style={{ width: '160px', height: 'auto', display: 'block' }}
-                className="drop-shadow-2xl"
-              />
-            </div>
-
-            <div className="relative">
-              {/* Desktop Sleigh */}
-              <div className="hidden xl:block absolute left-[calc(100%+1rem)] 2xl:left-[calc(100%+2rem)] top-2 w-52 2xl:w-60 z-30 pointer-events-none select-none">
+            {/* Mobile Cast / Sleigh */}
+            <div className="xl:hidden flex justify-center -mb-4 relative z-20 pointer-events-none select-none">
+              {isReyes ? (
+                <img
+                  src="/images/cast-reyes-magos.png"
+                  alt="Melchor, Gaspar y Baltasar — Los Reyes Magos"
+                  width={260}
+                  height={130}
+                  style={{ width: '250px', height: 'auto', display: 'block' }}
+                  className="drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
+                />
+              ) : (
                 <img
                   src="/images/trineo-navidad-animado.gif"
                   alt={hubMeta.breadcrumbLabel}
-                  width={200}
-                  height={250}
-                  fetchPriority="high"
-                  style={{ width: '100%', height: 'auto', display: 'block' }}
-                  className="drop-shadow-[0_20px_35px_rgba(0,0,0,0.85)] filter brightness-105"
+                  width={160}
+                  height={200}
+                  style={{ width: '160px', height: 'auto', display: 'block' }}
+                  className="drop-shadow-2xl -mb-2"
                 />
-              </div>
+              )}
+            </div>
+
+            <div className="relative">
+              {/* Desktop Sleigh (Santa page only) */}
+              {!isReyes && (
+                <div className="hidden xl:block absolute left-[calc(100%+1rem)] 2xl:left-[calc(100%+2rem)] top-2 w-52 2xl:w-60 z-30 pointer-events-none select-none">
+                  <img
+                    src="/images/trineo-navidad-animado.gif"
+                    alt={hubMeta.breadcrumbLabel}
+                    width={200}
+                    height={250}
+                    fetchPriority="high"
+                    style={{ width: '100%', height: 'auto', display: 'block' }}
+                    className="drop-shadow-[0_20px_35px_rgba(0,0,0,0.85)] filter brightness-105"
+                  />
+                </div>
+              )}
 
               {/* LETTER FORM PAPER */}
               <div className="air-mail-envelope p-2.5 sm:p-3.5 rounded-3xl sm:rounded-4xl shadow-2xl">
@@ -1114,7 +1168,7 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
           <div className="max-w-md w-full bg-gradient-to-b from-red-900 via-rose-950 to-slate-950 text-white rounded-3xl p-8 border-4 border-amber-400 text-center shadow-2xl space-y-6">
             <div className="relative w-32 h-32 mx-auto flex items-center justify-center">
               <div className="text-7xl animate-bounce select-none" aria-hidden="true">
-                {sendStep === 1 ? '📜' : sendStep === 2 ? '✉️' : '🎅'}
+                {sendStep === 1 ? '📜' : sendStep === 2 ? '✉️' : isReyes ? '👑' : '🎅'}
               </div>
             </div>
             <h3 className="text-xl font-black text-amber-300 font-serif">{niche.letterHeading}</h3>
@@ -1224,7 +1278,7 @@ export default function CartaPapaNoelView({ omitSchema = false, variant = 'santa
           <SeoFaq
             localeKey={localeKey}
             hubSlug="carta-papa-noel"
-            customFaqs={niche.faqs}
+            customFaqs={isReyes ? REYES_FAQS : niche.faqs}
             omitSchema={omitSchema}
           />
         </div>
