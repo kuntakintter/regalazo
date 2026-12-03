@@ -93,9 +93,19 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
     ? {
         ...baseNiche,
         mailboxBadge: '👑 Correo Real de Oriente · Melchor, Gaspar y Baltasar · 100% Gratis',
+        step2Title: '2. Personaliza y firma la carta a los Reyes Magos',
+        wishesLabel: 'Nota especial o buenos deseos para Melchor, Gaspar y Baltasar (opcional)',
+        wishesPlaceholder:
+          'Queridos Reyes Magos, prometo dejar agua para los camellos y unos dulces junto a los zapatos...',
         letterHeading: 'CARTA OFICIAL A SUS MAJESTADES LOS REYES MAGOS',
         letterSalutation: 'Queridos Reyes Magos:',
+        letterIntroTemplate:
+          'Me llamo {name}, tengo {age} años y os escribo desde {city}. Este año siento que {behavior}',
+        letterWishesHeading: 'Lista ilustrada de mis deseos para la Noche de Reyes:',
+        letterExtraNoteHeading: 'Mensaje especial para los pajes reales y camellos:',
         letterClosing: '¡Os dejaré agua para los camellos y un dulce la noche del 5 de enero!',
+        maxToysAlert:
+          'Has alcanzado el máximo de 6 juguetes para que quepan en las alforjas de los camellos. Quita uno antes si quieres cambiarlo.',
         generateBtn: 'Enviar mi carta a los Reyes Magos de Oriente',
         guideTitle: 'Cómo preparar la Carta a los Reyes Magos 2027 paso a paso',
         guideCards: REYES_GUIDE_CARDS,
