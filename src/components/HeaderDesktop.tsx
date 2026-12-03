@@ -514,15 +514,7 @@ export default function HeaderDesktop({
               {tTerm('Mundo de la Competición')}
             </Link>
 
-            {/* 6. CARTA PAPÁ NOEL */}
-            <Link
-              href={localePath('/carta-papa-noel')}
-              className="px-3 py-1.5 rounded-md text-[13px] font-semibold text-amber-300 hover:bg-white/10 hover:text-amber-200 transition-colors whitespace-nowrap shrink-0"
-            >
-              {ui.navLetter}
-            </Link>
-
-            {/* 7. GTA 6 */}
+            {/* 6. GTA 6 */}
             <Link
               href={localePath('/regalos-gta-6')}
               className="px-3 py-1.5 rounded-md text-[13px] font-semibold text-pink-300 hover:bg-white/10 hover:text-pink-200 transition-colors whitespace-nowrap shrink-0"
@@ -530,20 +522,25 @@ export default function HeaderDesktop({
               GTA 6
             </Link>
 
-            {/* 8. VOTAR EN GRUPO */}
-            <button
-              type="button"
-              onClick={() => setIsDrawerOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13px] font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              title={ui.navVoting}
+            {/* 7. CARTA PAPÁ NOEL */}
+            <Link
+              href={localePath('/carta-papa-noel')}
+              className="px-3 py-1.5 rounded-md text-[13px] font-semibold text-amber-300 hover:bg-white/10 hover:text-amber-200 transition-colors whitespace-nowrap shrink-0"
             >
-              <span>{ui.navVoting}</span>
-              {voteItems.length > 0 && (
-                <span className="text-[10px] font-black bg-[#febd69] text-slate-950 px-1.5 py-0.5 rounded-full leading-none">
-                  {voteItems.length}
-                </span>
-              )}
-            </button>
+              {ui.navLetter}
+            </Link>
+
+            {/* 8. CARTA REYES MAGOS */}
+            {(localeKey === 'es' || localeKey === 'es-us') && (
+              <Link
+                href="/carta-reyes-magos"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-md text-[13px] font-bold bg-amber-400/15 border border-amber-400/40 text-amber-200 hover:bg-amber-400/25 hover:text-white transition-colors whitespace-nowrap shrink-0"
+                title="Escribir Carta a los Reyes Magos Online Gratis para Imprimir"
+              >
+                <span aria-hidden="true">👑</span>
+                <span>Carta Reyes Magos</span>
+              </Link>
+            )}
           </div>
         </div>
       </nav>
