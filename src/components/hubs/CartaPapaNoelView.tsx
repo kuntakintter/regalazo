@@ -682,6 +682,17 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
           </div>
         )}
 
+        {/* Mobile/Tablet full-body Wise Men voting card below the delivered letter */}
+        {isDelivered && isReyes && (
+          <ReyesMagosSideVoteWidget
+            layout="mobile-card"
+            selectedKing={selectedKing}
+            counts={reyesVotes.counts}
+            isVoting={reyesVotes.isVoting}
+            onSelectKing={reyesVotes.voteKing}
+          />
+        )}
+
         {/* EDIT MODE: LETTER + TOY CATALOG */}
         {!isDelivered && (
           <>

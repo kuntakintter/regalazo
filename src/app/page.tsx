@@ -1,7 +1,5 @@
 import HomeCatalogView from '@/components/HomeCatalogView';
 
-export const revalidate = 3600;
-
 function getServerMadridDaySeed(): number {
   try {
     const parts = new Intl.DateTimeFormat('en-CA', {

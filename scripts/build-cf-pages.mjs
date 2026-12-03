@@ -39,7 +39,7 @@ export async function GET() {
   );
 }
 
-for (const dir of ['src/app/api/cron', 'src/app/api/sync-prices']) {
+for (const dir of ['src/app/api/cron', 'src/app/api/sync-prices', 'src/app/api/reyes-votos']) {
   if (fs.existsSync(dir)) {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -208,6 +208,8 @@ try {
       'https://www.unbuenregalo.es/regalos-para-los-que-tienen-de-todo',
       'https://www.unbuenregalo.es/navidad',
       'https://www.unbuenregalo.es/carta-papa-noel',
+      'https://www.unbuenregalo.es/carta-reyes-magos',
+      'https://www.unbuenregalo.es/sobre-nosotros',
       'https://www.unbuenregalo.es/votar',
       'https://www.unbuenregalo.es/motoristas',
       'https://www.unbuenregalo.es/gaming',
@@ -229,7 +231,6 @@ try {
       'https://www.unbuenregalo.es/adultos-mas-de-18-anos',
       'https://www.unbuenregalo.es/en',
       'https://www.unbuenregalo.es/en-gb/letter-to-santa',
-      'https://www.unbuenregalo.es/es-us/carta-papa-noel',
       'https://www.unbuenregalo.es/llms.txt',
       'https://www.unbuenregalo.es/sitemap.xml',
     ],

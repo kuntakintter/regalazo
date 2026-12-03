@@ -343,24 +343,35 @@ export default function ReyesMagosRankingSelector({
   );
 }
 
+interface SideVoteProps extends SelectorProps {
+  layout?: 'sidebar' | 'mobile-card';
+}
+
 /**
- * Interactive full-body Wise Men voting widget anchored on the right side on desktop (xl+).
- * Displays "¡Vota a tu Rey preferido!" above the 3 Kings and Name + live % directly below each King.
+ * Interactive full-body Wise Men voting widget:
+ * - 'sidebar': anchored on the right side on desktop (xl+).
+ * - 'mobile-card': centered festive card for mobile/tablet (< xl) below the delivered letter.
  */
 export function ReyesMagosSideVoteWidget({
   selectedKing,
   counts,
   isVoting,
   onSelectKing,
-}: SelectorProps) {
+  layout = 'sidebar',
+}: SideVoteProps) {
   const totalVotes = counts.melchor + counts.gaspar + counts.baltasar;
   const maxVotes = Math.max(counts.melchor, counts.gaspar, counts.baltasar);
   const selectedName = selectedKing ? KING_BY_ID[selectedKing].name : null;
+  const isMobileCard = layout === 'mobile-card';
 
   return (
     <aside
       aria-label="Vota a tu Rey Mago preferido"
-      className="hidden xl:flex flex-col items-center absolute right-2 2xl:right-7 top-[475px] 2xl:top-[465px] z-20 w-[235px] 2xl:w-[355px] print:hidden select-none"
+      className={
+        isMobileCard
+          ? 'xl:hidden flex flex-col items-center w-full max-w-md mx-auto mt-6 rounded-3xl p-4 bg-white/6 border border-amber-400/35 shadow-xl print:hidden select-none'
+          : 'hidden xl:flex flex-col items-center absolute right-2 2xl:right-7 top-[475px] 2xl:top-[465px] z-20 w-[235px] 2xl:w-[355px] print:hidden select-none'
+      }
     >
       {/* Header right above the 3 Wise Men */}
       <div className="w-full text-center mb-2.5 px-2">
