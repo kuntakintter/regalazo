@@ -94,7 +94,37 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
   } = useActiveLocale();
 
   const [selectedKing, setSelectedKing] = useState<KingId | null>(null);
+  const [childName, setChildName] = useState('');
+  const [childAge, setChildAge] = useState('7');
+  const [childCity, setChildCity] = useState('');
+  const [behavior, setBehavior] = useState<string>('excelente');
+  const [extraNote, setExtraNote] = useState('');
+  const [selectedToys, setSelectedToys] = useState<ChristmasToy[]>([]);
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeWheelSub, setActiveWheelSub] = useState('all');
+  const [activeAge, setActiveAge] = useState('all');
+  const [searchToyQuery, setSearchToyQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(24);
+  const [isSending, setIsSending] = useState(false);
+  const [sendStep, setSendStep] = useState(0);
+  const [isDelivered, setIsDelivered] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [alertMessage, setAlertMessage] = useState<string | null>(null);
+  const [failedImgIds, setFailedImgIds] = useState<Record<string, boolean>>({});
+
   const chosenKingInfo = isReyes && selectedKing ? KING_BY_ID[selectedKing] : null;
+  const trimmedName = childName.trim();
+  const formattedChildName = trimmedName
+    ? trimmedName.charAt(0).toUpperCase() + trimmedName.slice(1)
+    : '';
+
+  const reyesSalutation = chosenKingInfo
+    ? formattedChildName
+      ? `Querido ${chosenKingInfo.name}, soy ${formattedChildName}:`
+      : `Querido ${chosenKingInfo.name}:`
+    : formattedChildName
+    ? `Queridos Reyes Magos, soy ${formattedChildName}:`
+    : 'Queridos Reyes Magos:';
 
   const labels = getHubLabels(localeKey, activeCurrency);
   const baseNiche = labels.carta;
@@ -103,23 +133,21 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
         ...baseNiche,
         mailboxBadge: '👑 Correo Real de Oriente · Melchor, Gaspar y Baltasar · 100% Gratis',
         step2Title: chosenKingInfo
-          ? `2. Personaliza y firma tu carta al Rey ${chosenKingInfo.name}`
+          ? `2. Personaliza y firma tu carta para ${chosenKingInfo.name}`
           : '2. Personaliza y firma la carta a los Reyes Magos',
         wishesLabel: chosenKingInfo
-          ? `Nota especial o buenos deseos para el Rey ${chosenKingInfo.name} (opcional)`
+          ? `Nota especial o buenos deseos para ${chosenKingInfo.name} (opcional)`
           : 'Nota especial o buenos deseos para Melchor, Gaspar y Baltasar (opcional)',
         wishesPlaceholder: chosenKingInfo
-          ? `Querido Rey ${chosenKingInfo.name}, prometo dejar agua para los camellos y unos dulces junto a los zapatos...`
+          ? `Querido ${chosenKingInfo.name}, prometo dejar agua para los camellos y unos dulces junto a los zapatos...`
           : 'Queridos Reyes Magos, prometo dejar agua para los camellos y unos dulces junto a los zapatos...',
         letterHeading: chosenKingInfo
           ? `CARTA OFICIAL AL REY MAGO ${chosenKingInfo.name.toUpperCase()}`
           : 'CARTA OFICIAL A SUS MAJESTADES LOS REYES MAGOS',
-        letterSalutation: chosenKingInfo
-          ? `Querido Rey ${chosenKingInfo.name}:`
-          : 'Queridos Reyes Magos:',
+        letterSalutation: reyesSalutation,
         letterIntroTemplate: chosenKingInfo
-          ? 'Me llamo {name}, tengo {age} años y te escribo desde {city}. Este año siento que {behavior}'
-          : 'Me llamo {name}, tengo {age} años y os escribo desde {city}. Este año siento que {behavior}',
+          ? 'Tengo {age} años y te escribo desde {city}. Este año siento que {behavior}'
+          : 'Tengo {age} años y os escribo desde {city}. Este año siento que {behavior}',
         letterWishesHeading: 'Lista ilustrada de mis deseos para la Noche de Reyes:',
         letterExtraNoteHeading: 'Mensaje especial para los pajes reales y camellos:',
         letterClosing: chosenKingInfo
@@ -147,24 +175,6 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
           'Redacta tu carta oficial a Melchor, Gaspar y Baltasar con firma del peque, añade todos los juguetes ilustrados que quiera del catálogo mágico e imprímela gratis.',
       }
     : baseHubMeta;
-
-  const [childName, setChildName] = useState('');
-  const [childAge, setChildAge] = useState('7');
-  const [childCity, setChildCity] = useState('');
-  const [behavior, setBehavior] = useState<string>('excelente');
-  const [extraNote, setExtraNote] = useState('');
-  const [selectedToys, setSelectedToys] = useState<ChristmasToy[]>([]);
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [activeWheelSub, setActiveWheelSub] = useState('all');
-  const [activeAge, setActiveAge] = useState('all');
-  const [searchToyQuery, setSearchToyQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(24);
-  const [isSending, setIsSending] = useState(false);
-  const [sendStep, setSendStep] = useState(0);
-  const [isDelivered, setIsDelivered] = useState(false);
-  const [copiedLink, setCopiedLink] = useState(false);
-  const [alertMessage, setAlertMessage] = useState<string | null>(null);
-  const [failedImgIds, setFailedImgIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setVisibleCount(24);
@@ -512,7 +522,7 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
                     {niche.letterHeading}
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-serif">
-                    {niche.letterSalutation} {childName}
+                    {isReyes ? niche.letterSalutation : `${niche.letterSalutation} ${childName}`}
                   </h2>
                 </div>
 
@@ -528,7 +538,7 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
                   )}
                   <p className="font-semibold text-red-900 pt-2">{niche.letterClosing}</p>
                   <p className="text-right font-black text-slate-900 pt-2">
-                    {niche.letterSignedBy} {childName}
+                    {niche.letterSignedBy} {formattedChildName || childName}
                   </p>
                 </div>
 
@@ -640,14 +650,6 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
         {/* EDIT MODE: LETTER + TOY CATALOG */}
         {!isDelivered && (
           <>
-            {/* Interactive Wise Men Face Selector & Live Ranking (Reyes page only) */}
-            {isReyes && (
-              <ReyesMagosRankingSelector
-                selectedKing={selectedKing}
-                onSelectKing={setSelectedKing}
-              />
-            )}
-
             {/* Mobile Sleigh (Santa page only) */}
             {!isReyes && (
               <div className="xl:hidden flex justify-center -mb-6 relative z-20 pointer-events-none select-none">
@@ -746,6 +748,14 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
                         />
                       </div>
                     </div>
+
+                    {/* Interactive Wise Men Face Selector & Live Ranking directly inside the letter */}
+                    {isReyes && (
+                      <ReyesMagosRankingSelector
+                        selectedKing={selectedKing}
+                        onSelectKing={setSelectedKing}
+                      />
+                    )}
 
                     <div className="font-sans">
                       <label

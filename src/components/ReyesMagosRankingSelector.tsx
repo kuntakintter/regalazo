@@ -10,8 +10,8 @@ export interface WiseKingInfo {
   name: string;
   avatar: string;
   barColor: string;
-  ringColor: string;
-  selectedBg: string;
+  idleBorder: string;
+  selectedStyle: string;
 }
 
 export const WISE_KINGS: readonly WiseKingInfo[] = [
@@ -19,25 +19,25 @@ export const WISE_KINGS: readonly WiseKingInfo[] = [
     id: 'melchor',
     name: 'Melchor',
     avatar: '/images/rey-melchor.png',
-    barColor: 'bg-sky-400',
-    ringColor: 'border-sky-400/50 hover:border-sky-300',
-    selectedBg: 'bg-sky-500/20 border-amber-400 ring-2 ring-amber-400/60',
+    barColor: 'bg-sky-600',
+    idleBorder: 'border-red-200 hover:border-sky-400 bg-white/85',
+    selectedStyle: 'border-sky-600 bg-sky-50/90 ring-2 ring-sky-400/50 shadow-sm',
   },
   {
     id: 'gaspar',
     name: 'Gaspar',
     avatar: '/images/rey-gaspar.png',
-    barColor: 'bg-emerald-400',
-    ringColor: 'border-emerald-400/50 hover:border-emerald-300',
-    selectedBg: 'bg-emerald-500/20 border-amber-400 ring-2 ring-amber-400/60',
+    barColor: 'bg-emerald-600',
+    idleBorder: 'border-red-200 hover:border-emerald-400 bg-white/85',
+    selectedStyle: 'border-emerald-600 bg-emerald-50/90 ring-2 ring-emerald-400/50 shadow-sm',
   },
   {
     id: 'baltasar',
     name: 'Baltasar',
     avatar: '/images/rey-baltasar.png',
-    barColor: 'bg-purple-400',
-    ringColor: 'border-purple-400/50 hover:border-purple-300',
-    selectedBg: 'bg-purple-500/20 border-amber-400 ring-2 ring-amber-400/60',
+    barColor: 'bg-purple-600',
+    idleBorder: 'border-red-200 hover:border-purple-400 bg-white/85',
+    selectedStyle: 'border-purple-600 bg-purple-50/90 ring-2 ring-purple-400/50 shadow-sm',
   },
 ] as const;
 
@@ -131,7 +131,6 @@ export default function ReyesMagosRankingSelector({ selectedKing, onSelectKing }
 
     if (stored) {
       setVotedKing(stored);
-      // Ensure user's own stored choice is at least reflected locally
       if (cached[stored] === 0) {
         cached[stored] = 1;
       }
@@ -206,31 +205,19 @@ export default function ReyesMagosRankingSelector({ selectedKing, onSelectKing }
 
   const totalVotes = counts.melchor + counts.gaspar + counts.baltasar;
   const maxVotes = Math.max(counts.melchor, counts.gaspar, counts.baltasar);
-  const selectedName = selectedKing ? KING_BY_ID[selectedKing].name : null;
 
   return (
-    <section
-      aria-label="Elige tu Rey Mago favorito"
-      className="bg-white/6 backdrop-blur-xs rounded-3xl p-4 sm:p-5 border border-amber-400/35 shadow-xl space-y-3.5 print:hidden"
-    >
-      <div className="text-center space-y-1">
-        <h2 className="text-base sm:text-xl font-black text-white tracking-tight">
+    <div className="font-sans space-y-2 print:hidden" aria-label="Elige a qué Rey Mago enviar tu carta">
+      <div className="flex flex-wrap items-baseline justify-between gap-1">
+        <span className="text-xs font-bold text-slate-800">
           👑 ¿A qué Rey Mago le envías tu carta?
-        </h2>
-        <p className="text-[11px] sm:text-xs text-amber-100/90">
-          {selectedName ? (
-            <>
-              Tu carta va dirigida al{' '}
-              <strong className="text-amber-300 font-black">Rey {selectedName}</strong> · Toca otra
-              cara si quieres cambiar
-            </>
-          ) : (
-            'Toca la cara de tu favorito para enviarle tu carta y votar en el ranking'
-          )}
-        </p>
+        </span>
+        <span className="text-[11px] font-semibold text-slate-600">
+          Toca su cara para elegirlo y votar
+        </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 sm:gap-4">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {WISE_KINGS.map((king) => {
           const votes = counts[king.id];
           const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
@@ -244,41 +231,38 @@ export default function ReyesMagosRankingSelector({ selectedKing, onSelectKing }
               disabled={isVoting}
               onClick={() => handleKingClick(king.id)}
               aria-pressed={isSelected}
-              className={`rounded-2xl p-2.5 sm:p-4 border-2 transition-all flex flex-col items-center text-center cursor-pointer ${
-                isSelected
-                  ? `${king.selectedBg} shadow-lg scale-[1.02]`
-                  : `bg-slate-950/45 ${king.ringColor} hover:bg-white/10`
+              className={`rounded-2xl p-2 sm:p-3 border-2 transition-colors flex flex-col items-center text-center cursor-pointer ${
+                isSelected ? king.selectedStyle : king.idleBorder
               }`}
             >
-              {/* Clean circular face — ZERO text overlaid on top of the face */}
-              <div className="relative mb-2">
+              {/* Clean circular face — zero text overlaid on top of the portrait */}
+              <div className="relative mb-1.5">
                 <img
                   src={king.avatar}
                   alt={`Rey Mago ${king.name}`}
-                  width={84}
-                  height={84}
-                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shadow-md transition-transform ${
+                  width={68}
+                  height={68}
+                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover shadow-xs transition-transform ${
                     isSelected ? 'scale-105' : ''
                   }`}
                 />
                 {isSelected && (
                   <span
                     aria-hidden="true"
-                    className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-emerald-500 text-white border-2 border-slate-950 flex items-center justify-center shadow-md"
+                    className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-emerald-600 text-white border-2 border-white flex items-center justify-center shadow-xs"
                   >
-                    <Check className="w-3.5 h-3.5 stroke-[3]" />
+                    <Check className="w-3 h-3 stroke-[3]" />
                   </span>
                 )}
               </div>
 
-              {/* Name */}
-              <span className="text-xs sm:text-base font-black text-white leading-tight">
+              <span className="text-xs sm:text-sm font-black text-slate-900 leading-tight">
                 {king.name}
               </span>
 
-              {/* Clean slim ranking bar + percentage + votes neatly BELOW */}
-              <div className="w-full mt-2 space-y-1">
-                <div className="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+              {/* Clean slim ranking bar + percentage + vote count below the face */}
+              <div className="w-full mt-1.5 space-y-1">
+                <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${king.barColor}`}
                     style={{ width: `${pct}%` }}
@@ -286,13 +270,13 @@ export default function ReyesMagosRankingSelector({ selectedKing, onSelectKing }
                 </div>
                 <div className="flex items-center justify-center gap-1">
                   {isLeader && (
-                    <Trophy className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-300 shrink-0" aria-hidden="true" />
+                    <Trophy className="w-3 h-3 text-amber-600 shrink-0" aria-hidden="true" />
                   )}
-                  <span className="text-sm sm:text-base font-black text-amber-300 tabular-nums leading-none">
+                  <span className="text-xs sm:text-sm font-black text-red-800 tabular-nums leading-none">
                     {pct}%
                   </span>
                 </div>
-                <span className="block text-[10px] sm:text-xs font-semibold text-slate-300 tabular-nums leading-tight">
+                <span className="block text-[10px] sm:text-[11px] font-semibold text-slate-600 tabular-nums leading-tight">
                   {votes} {votes === 1 ? 'voto' : 'votos'}
                 </span>
               </div>
@@ -300,6 +284,6 @@ export default function ReyesMagosRankingSelector({ selectedKing, onSelectKing }
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }
