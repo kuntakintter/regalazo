@@ -662,10 +662,10 @@ export const EN_HUBS: Record<string, HubCopy> = {
   'carta-papa-noel': {
     title: 'Free Online Letter to Santa Claus (2026): Write & Print',
     socialTitle: '🎅 Free Online Letter to Santa Claus 2026 | A Good Gift',
-    description: 'Write a magical online letter to Santa Claus with our North Pole mailbox. Pick up to 6 toys from 370+ ideas, print, or share on WhatsApp.',
+    description: 'Write a magical online letter to Santa Claus with our North Pole mailbox. Pick all the toys you want from 370+ ideas, print, or share on WhatsApp.',
     eyebrow: 'Official North Pole Mailbox • Free Online',
     h1: 'Write & Print Your Online Letter to Santa Claus for Free (2026)',
-    subtitle: 'Pick up to 6 dream toys from our illustrated catalog, sign your festive letter, and share the link via WhatsApp.',
+    subtitle: 'Pick all the dream toys you want from our illustrated catalog, sign your festive letter, and share the link via WhatsApp.',
     breadcrumbLabel: 'Letter to Santa',
     keywords: ['write letter to santa online free', 'printable santa letter 2026', 'kids christmas wishlist maker'],
   },

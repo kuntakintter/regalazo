@@ -321,7 +321,7 @@ export const ES_HUB_LOCALE: HubLocalePack = {
     liveSearchQueryPrefix: 'regalos navidad reyes amigo invisible',
     extraBannerBadge: 'Herramienta Gratuita para Peques',
     extraBannerTitle: '¿Tu peque quiere escribir su Carta a Papá Noel Online?',
-    extraBannerDesc: 'Elige hasta 6 juguetes de más de 370 opciones, imprímela gratis o envíala por WhatsApp.',
+    extraBannerDesc: 'Elige todos los juguetes que quieras de más de 370 opciones, imprímela gratis o envíala por WhatsApp.',
     extraBannerCta: 'Escribir Carta Gratis',
     guideTitle: 'Guía Oficial de Navidad y Reyes: Ideas para Cada Presupuesto',
     guideCards: [
@@ -355,7 +355,7 @@ export const ES_HUB_LOCALE: HubLocalePack = {
       {
         question: '¿Cómo funciona la Carta a Papá Noel online gratis?',
         answer:
-          'Entras en nuestra herramienta gratuita, seleccionas hasta 6 juguetes ilustrados por edad y obtienes una carta lista para imprimir en PDF o compartir con los abuelos y familiares por WhatsApp.',
+          'Entras en nuestra herramienta gratuita, seleccionas todos los juguetes ilustrados por edad que quiera el peque y obtienes una carta lista para imprimir en PDF o compartir con los abuelos y familiares por WhatsApp.',
       },
     ],
   },
@@ -776,15 +776,15 @@ export const ES_HUB_LOCALE: HubLocalePack = {
   },
   carta: {
     mailboxBadge: 'Correo Mágico del Polo Norte • 100% Gratis',
-    step1Title: '1. Elige hasta 6 juguetes o regalos del catálogo mágico',
-    step1Subtitle: 'Filtra por categoría, vehículo sobre ruedas o edad y añádelos a tu carta oficial.',
+    step1Title: '1. Elige todos los juguetes o regalos que quieras del catálogo mágico',
+    step1Subtitle: 'Filtra por categoría, vehículo sobre ruedas o edad y añádelos sin límite a tu carta oficial.',
     searchPlaceholder: 'Buscar juguete: LEGO, quad, Nintendo, muñeca, coche...',
     wheelSubfilterTitle: 'Elige tipo sobre ruedas:',
     ageSelectLabel: 'Filtrar por edad',
     addToyBtn: 'Añadir a la carta',
     addedToyBtn: 'En tu carta',
-    maxReachedLabel: 'Máximo 6 juguetes alcanzado',
-    selectedCounterTemplate: '{count} de 6 deseos elegidos',
+    maxReachedLabel: '',
+    selectedCounterTemplate: '{count} deseos elegidos',
     emptyToysTitle: 'No hay juguetes que coincidan con ese filtro exacto',
     resetToysBtn: 'Ver todos los juguetes',
     step2Title: '2. Personaliza y firma la carta de Papá Noel',
@@ -843,7 +843,7 @@ export const ES_HUB_LOCALE: HubLocalePack = {
       {
         question: '¿Cómo escribir e imprimir la Carta a Papá Noel online gratis?',
         answer:
-          'Solo elige hasta 6 juguetes del catálogo interactivo, escribe el nombre y ciudad del peque y pulsa en "Crear y Sellar Carta Mágica". Desde ahí podrás imprimirla o enviarla por WhatsApp al instante.',
+          'Solo elige todos los juguetes que quiera el peque del catálogo interactivo, escribe su nombre y ciudad y pulsa en "Crear y Sellar Carta Mágica". Desde ahí podrás imprimirla o enviarla por WhatsApp al instante.',
       },
       {
         question: '¿Los padres o abuelos pueden ver qué juguetes se han pedido desde otro móvil?',
@@ -1221,7 +1221,7 @@ export const EN_HUB_LOCALE: HubLocalePack = {
     liveSearchQueryPrefix: 'christmas holiday gifts tree train',
     extraBannerBadge: 'Free Family Tradition Tool',
     extraBannerTitle: 'Want to Write a Free Letter to Santa Claus Online?',
-    extraBannerDesc: 'Pick up to 6 toys from 370+ illustrated gifts, print at home, or share via WhatsApp.',
+    extraBannerDesc: 'Pick all the toys you want from 370+ illustrated gifts, print at home, or share via WhatsApp.',
     extraBannerCta: 'Write Free Santa Letter',
     guideTitle: 'Holiday Gift Guide: Crowd-Pleasers for Every Budget & Tradition',
     guideCards: [
@@ -1255,7 +1255,7 @@ export const EN_HUB_LOCALE: HubLocalePack = {
       {
         question: 'How does the free online Letter to Santa tool work?',
         answer:
-          'Choose up to 6 toys from our kid-friendly catalog, personalize the child’s name and note, and either print an illustrated North Pole keepsake or share the wishlist link via WhatsApp.',
+          'Choose as many toys as you want from our kid-friendly catalog, personalize the child’s name and note, and either print an illustrated North Pole keepsake or share the wishlist link via WhatsApp.',
       },
     ],
   },
@@ -1676,15 +1676,15 @@ export const EN_HUB_LOCALE: HubLocalePack = {
   },
   carta: {
     mailboxBadge: 'Official North Pole Mailbox • 100% Free',
-    step1Title: '1. Pick up to 6 toys or gifts from our holiday catalog',
-    step1Subtitle: 'Filter by category, ride-on wheels, or age group and add your top wishes.',
+    step1Title: '1. Pick all the toys or gifts you want from our holiday catalog',
+    step1Subtitle: 'Filter by category, ride-on wheels, or age group and add as many wishes as you like.',
     searchPlaceholder: 'Search toys: LEGO, quad, Nintendo, plush, scooter...',
     wheelSubfilterTitle: 'Filter ride-on vehicle type:',
     ageSelectLabel: 'Filter by age',
     addToyBtn: 'Add to letter',
     addedToyBtn: 'In your letter',
-    maxReachedLabel: 'Max 6 wishes reached',
-    selectedCounterTemplate: '{count} of 6 wishes selected',
+    maxReachedLabel: '',
+    selectedCounterTemplate: '{count} wishes selected',
     emptyToysTitle: 'No toys match that exact filter',
     resetToysBtn: 'Show all holiday toys',
     step2Title: '2. Personalize & sign your Letter to Santa Claus',
@@ -1743,7 +1743,7 @@ export const EN_HUB_LOCALE: HubLocalePack = {
       {
         question: 'How do I write and print a Letter to Santa Claus online for free?',
         answer:
-          'Pick up to 6 toys from our illustrated catalog, fill in the child’s name and city, and tap "Create & Stamp Magic Letter". You can print directly or share the link via WhatsApp.',
+          'Pick as many toys as your child wants from our illustrated catalog, fill in their name and city, and tap "Create & Stamp Magic Letter". You can print directly or share the link via WhatsApp.',
       },
       {
         question: 'Can relatives view the exact toys requested from their phone?',

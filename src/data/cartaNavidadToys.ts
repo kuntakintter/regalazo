@@ -113,7 +113,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-clemmy-bloques-blanditos",
     "title": "Clementoni - Baby Clammy, 12 Bloques Blandos y Seguros (14706)",
-    "shortTitle": "Clemmy Bloques Blanditos 24pz",
+    "shortTitle": "Clemmy Bloques Blanditos 12pz",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
     "ages": [
@@ -154,38 +154,9 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "badge": "Top Deseo Navidad"
   },
   {
-    "id": "toy-lego-city-parque-bomberos",
-    "title": "LEGO City - Parque de Bomberos con Camión, Helicóptero y 5 Minifiguras",
-    "shortTitle": "LEGO City Parque de Bomberos",
-    "category": "lego",
-    "categoryLabel": "LEGO & Bloques",
-    "ages": [
-      "4-6",
-      "7-9"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61oCbN8IQwL._AC_SL1000_.jpg",
-    "asin": "B09BNWGJ3B",
-    "badge": "Éxito Clásico"
-  },
-  {
-    "id": "toy-lego-friends-casa-arbol",
-    "title": "LEGO Friends - Casa del Árbol de la Amistad con Tirolina y Accesorios",
-    "shortTitle": "LEGO Friends Casa del Árbol",
-    "category": "lego",
-    "categoryLabel": "LEGO & Bloques",
-    "ages": [
-      "4-6",
-      "7-9",
-      "10-12"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/41NfmLXN+tL._AC_SL1000_.jpg",
-    "asin": "B0DHSCPGTZ",
-    "badge": "Favorito Infantil"
-  },
-  {
     "id": "toy-lego-disney-castillo-frozen",
     "title": "LEGO Disney Stitch 43249",
-    "shortTitle": "LEGO Castillo Hielo Frozen",
+    "shortTitle": "LEGO Disney Stitch Articulado",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
     "ages": [
@@ -194,12 +165,12 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     ],
     "imageUrl": "https://m.media-amazon.com/images/I/71W+EgJPsuL._AC_UL320_.jpg",
     "asin": "B0CFVZG5TR",
-    "badge": "Princesas Disney"
+    "badge": "Favorito Disney"
   },
   {
     "id": "toy-lego-creator-dino-trex",
-    "title": "LEGO Creator 3 en 1 - Gran Dinosaurio T-Rex Reconstruible en Triceratops",
-    "shortTitle": "LEGO Creator 3en1 T-Rex",
+    "title": "LEGO Creator 3 en 1 - Gran Noria de Feria con Carrito y Minifiguras",
+    "shortTitle": "LEGO Creator 3en1 Noria de Feria",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
     "ages": [
@@ -213,8 +184,8 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   },
   {
     "id": "toy-lego-creator-castillo-medieval",
-    "title": "LEGO Creator 3 en 1 - Castillo Medieval con Dragón, Catapulta y 3 Figuras",
-    "shortTitle": "LEGO Creator Castillo Medieval",
+    "title": "LEGO Creator 3 en 1 - Mansión Encantada con Fantasmas y Minifiguras",
+    "shortTitle": "LEGO Creator Mansión Encantada",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
     "ages": [
@@ -229,7 +200,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-lego-safari-wildlife",
     "title": "LEGO Creator 31058 Mighty Dinosaurs - Juguete para armar",
-    "shortTitle": "LEGO Creator Safari 3en1",
+    "shortTitle": "LEGO Creator 3en1 T-Rex",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
     "ages": [
@@ -238,7 +209,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     ],
     "imageUrl": "https://m.media-amazon.com/images/I/8153mG+qVgL._AC_UL320_.jpg",
     "asin": "B01KJEOCDW",
-    "badge": "Novedad"
+    "badge": "3 Juguetes en 1"
   },
   {
     "id": "toy-gravitrax-circuito-canicas",
@@ -258,7 +229,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-lego-marvel-adviento",
     "title": "PLAYMOBIL Calendario de Adviento 9486 Operación de Rescate, A Partir de 4 años",
-    "shortTitle": "LEGO Marvel Calendario Adviento",
+    "shortTitle": "Playmobil Calendario Adviento",
     "category": "lego",
     "categoryLabel": "LEGO & Bloques",
     "ages": [
@@ -389,48 +360,6 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "badge": "Mecánica Real"
   },
   {
-    "id": "toy-lego-technic-buggy-carreras",
-    "title": "LEGO Technic - Buggy Todoterreno con Dirección Móvil y Suspensión",
-    "shortTitle": "LEGO Technic Buggy Todoterreno",
-    "category": "lego",
-    "categoryLabel": "LEGO & Bloques",
-    "ages": [
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61oCbN8IQwL._AC_SL1000_.jpg",
-    "asin": "B09MS48ZHV",
-    "badge": "Todoterreno"
-  },
-  {
-    "id": "toy-lego-technic-ford-gt",
-    "title": "LEGO Technic - Ford GT 2022 Escala 1:12 con Motor V6 con Pistones Móviles",
-    "shortTitle": "LEGO Technic Ford GT 2022",
-    "category": "lego",
-    "categoryLabel": "LEGO & Bloques",
-    "ages": [
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61oCbN8IQwL._AC_SL1000_.jpg",
-    "asin": "B0DWDRX69Q",
-    "badge": "Ingeniería Maqueta"
-  },
-  {
-    "id": "toy-lego-technic-porsche-rsr",
-    "title": "LEGO Technic - Porsche 911 RSR Modelo Deportivo con Motor Bóxer 6 Cilindros",
-    "shortTitle": "LEGO Technic Porsche 911 RSR",
-    "category": "lego",
-    "categoryLabel": "LEGO & Bloques",
-    "ages": [
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/41NfmLXN+tL._AC_SL1000_.jpg",
-    "asin": "B07FP6QNQ7",
-    "badge": "Maqueta Réplica"
-  },
-  {
     "id": "toy-lego-icons-bonsai",
     "title": "LEGO Icons - Bonsái Japonés con Flores de Cerezo Intercambiables",
     "shortTitle": "LEGO Icons Bonsái Japonés",
@@ -471,48 +400,6 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "imageUrl": "/images/products/18plus-lego-star-wars-casco-vader-1.jpg",
     "asin": "B08G4GPS3Q",
     "badge": "Colección Élite"
-  },
-  {
-    "id": "toy-lego-architecture-londres",
-    "title": "LEGO Architecture - Skyline de Londres con Big Ben, London Eye y Tower Bridge",
-    "shortTitle": "LEGO Architecture Londres",
-    "category": "lego",
-    "categoryLabel": "LEGO & Bloques",
-    "ages": [
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61oCbN8IQwL._AC_SL1000_.jpg",
-    "asin": "B09V2XQZB6",
-    "badge": "Ciudades del Mundo"
-  },
-  {
-    "id": "toy-lego-architecture-nueva-york",
-    "title": "LEGO Architecture - Skyline de Nueva York con Empire State y Estatua Libertad",
-    "shortTitle": "LEGO Architecture Nueva York",
-    "category": "lego",
-    "categoryLabel": "LEGO & Bloques",
-    "ages": [
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61oCbN8IQwL._AC_SL1000_.jpg",
-    "asin": "B0FPXFP95Y",
-    "badge": "Skyline Icónico"
-  },
-  {
-    "id": "toy-lego-marvel-guantelete-infinito",
-    "title": "LEGO Marvel - Guantelete del Infinito de Thanos con Gemas y Dedos Articulados",
-    "shortTitle": "LEGO Guantelete Thanos",
-    "category": "lego",
-    "categoryLabel": "LEGO & Bloques",
-    "ages": [
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61oCbN8IQwL._AC_SL1000_.jpg",
-    "asin": "B08WX4YRK7",
-    "badge": "Marvel Legends"
   },
   {
     "id": "toy-lego-minecraft-aldea-llama",
@@ -678,7 +565,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-monster-truck-radiocontrol-hinchable",
     "title": "Hot Wheels Monster Trucks Mega-Wrex Alive RC, camión teledirigido",
-    "shortTitle": "Monster Truck Ruedas Gigantes",
+    "shortTitle": "Hot Wheels Mega-Wrex RC",
     "category": "coches",
     "categoryLabel": "Coches & Pistas",
     "ages": [
@@ -718,21 +605,6 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "imageUrl": "/images/products/79-coche-acrobatico-360-led-1.jpg",
     "asin": "B0GZSSCC1D",
     "badge": "Acrobacias & Giro 360"
-  },
-  {
-    "id": "toy-scalextric-compact-rally",
-    "title": "Carrera Slot Accessories - Digital 124 Extension Set 3 (26956)",
-    "shortTitle": "Scalextric Compact Rally",
-    "category": "coches",
-    "categoryLabel": "Coches & Pistas",
-    "ages": [
-      "7-9",
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/61DBHOV1dNL._AC_UL320_.jpg",
-    "asin": "B000KSJTXQ",
-    "badge": "Pista Mítica"
   },
   {
     "id": "toy-carrera-go-dtm-speed",
@@ -880,20 +752,6 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "badge": "Motor Sin Escobillas"
   },
   {
-    "id": "toy-lego-technic-bugatti-bolide",
-    "title": "LEGO Technic - Coche de Carreras Bugatti Bolide con Dirección y Motor W16",
-    "shortTitle": "LEGO Bugatti Bolide Technic",
-    "category": "coches",
-    "categoryLabel": "Coches & Pistas",
-    "ages": [
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/41NfmLXN+tL._AC_SL1000_.jpg",
-    "asin": "B0BBRZ6JB2",
-    "badge": "Supercoche W16"
-  },
-  {
     "id": "toy-lego-technic-mclaren-senna",
     "title": "LEGO Technic - McLaren Senna GTR Superdeportivo con Puertas de Tijera",
     "shortTitle": "LEGO McLaren Senna GTR",
@@ -910,7 +768,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-lego-technic-monster-truck-ford",
     "title": "Juguete de Bloques de Construcción Magnéticos – Bloques Magnéticos Educativos Stem para Niños, Aprendizaje Creativo S...",
-    "shortTitle": "LEGO Ford F-150 Raptor",
+    "shortTitle": "Bloques Magnéticos Educativos",
     "category": "coches",
     "categoryLabel": "Coches & Pistas",
     "ages": [
@@ -1154,23 +1012,9 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "badge": "Super Cariñoso"
   },
   {
-    "id": "toy-barbie-sirena-luces",
-    "title": "Barbie Dreamtopia - Muñeca Sirena Luces Brillantes con Cola Multicolor",
-    "shortTitle": "Barbie Sirena Luces Brillantes",
-    "category": "peluches",
-    "categoryLabel": "Muñecas & Peluches",
-    "ages": [
-      "4-6",
-      "7-9"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/51drGwvxCaL._AC_SL1000_.jpg",
-    "asin": "B08J2PP3GF",
-    "badge": "Brilla Bajo el Agua"
-  },
-  {
     "id": "toy-baby-born-magico",
     "title": "JC Toys- Muñeco Berenguer Boutique de Cuerpo Blando de 38 cm, Abre y Cierra los Ojos, Incluye Ropa y 8 Accesorios, Az...",
-    "shortTitle": "Baby Born Bebé Mágico",
+    "shortTitle": "Muñeco Bebé Berenguer 38 cm",
     "category": "peluches",
     "categoryLabel": "Muñecas & Peluches",
     "ages": [
@@ -1214,38 +1058,9 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "badge": "Super Suave"
   },
   {
-    "id": "toy-rainbow-high-doll",
-    "title": "Rainbow High - Muñeca Fashion Bella Parker con Ropa de Diseño y Peine",
-    "shortTitle": "Rainbow High Fashion Doll",
-    "category": "peluches",
-    "categoryLabel": "Muñecas & Peluches",
-    "ages": [
-      "7-9",
-      "10-12"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/51drGwvxCaL._AC_SL1000_.jpg",
-    "asin": "B0GCCGY9KK",
-    "badge": "Moda & Estilo"
-  },
-  {
-    "id": "toy-monster-high-draculaura",
-    "title": "Monster High - Muñeca Draculaura con Ropa Gótica de Moda y Mascota Murciélago",
-    "shortTitle": "Monster High Draculaura",
-    "category": "peluches",
-    "categoryLabel": "Muñecas & Peluches",
-    "ages": [
-      "7-9",
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/51drGwvxCaL._AC_SL1000_.jpg",
-    "asin": "B0FDH4G8TV",
-    "badge": "Gótico Chic"
-  },
-  {
     "id": "toy-squishmallow-axolote",
     "title": "Squishmallows Peluche Stitch Original Disney de 35 cm",
-    "shortTitle": "Squishmallows Axolote Gigante",
+    "shortTitle": "Squishmallows Stitch 35 cm",
     "category": "peluches",
     "categoryLabel": "Muñecas & Peluches",
     "ages": [
@@ -1380,7 +1195,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-figura-kakashi-naruto",
     "title": "Banpresto Figura de Accion Jujutsu Kaisen - Nobara Kugisaki Multicolor BP18183",
-    "shortTitle": "Figura Kakashi Chidori Naruto",
+    "shortTitle": "Figura Nobara (Jujutsu Kaisen)",
     "category": "peluches",
     "categoryLabel": "Muñecas & Peluches",
     "ages": [
@@ -1408,7 +1223,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-figura-luffy-one-piece",
     "title": "Banpresto Figura de Accion The Tanjiro Kamado II - Demon Slayer: Kimetsu No Yaiba Maximatic 19cm Multicolor BP18454",
-    "shortTitle": "Figura Luffy One Piece 18cm",
+    "shortTitle": "Figura Tanjiro (Demon Slayer)",
     "category": "peluches",
     "categoryLabel": "Muñecas & Peluches",
     "ages": [
@@ -1460,20 +1275,6 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "imageUrl": "https://m.media-amazon.com/images/I/81mSle+bf9L._AC_SL1000_.jpg",
     "asin": "B0CH1MT69N",
     "badge": "Vengadores Endgame"
-  },
-  {
-    "id": "toy-figura-batman-caballero-oscuro",
-    "title": "McFarlane Toys - Figura Batman The Dark Knight Trilogy con Capa de Tela",
-    "shortTitle": "Figura Batman Caballero Oscuro",
-    "category": "peluches",
-    "categoryLabel": "Muñecas & Peluches",
-    "ages": [
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/41NfmLXN+tL._AC_SL1000_.jpg",
-    "asin": "B0H1D3RL4S",
-    "badge": "McFarlane Toys"
   },
   {
     "id": "toy-pokemon-caja-sobres-tcg",
@@ -2094,21 +1895,6 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "badge": "Clásico Imbatible"
   },
   {
-    "id": "toy-quien-es-quien-hasbro",
-    "title": "Hasbro Gaming - ¿Quién es Quién? El Juego Clásico de Adivinar Personajes",
-    "shortTitle": "¿Quién es Quién? Clásico",
-    "category": "juegos",
-    "categoryLabel": "Juegos de Mesa",
-    "ages": [
-      "4-6",
-      "7-9",
-      "10-12"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/91x7LPQrLfL._AC_SL1000_.jpg",
-    "asin": "B0C74THKGF",
-    "badge": "Adivina el Rostro"
-  },
-  {
     "id": "toy-tragabolas-hasbro",
     "title": "Hasbro Gaming - Tragabolas Juego Infantil de Hipopótamos Hambrientos",
     "shortTitle": "Tragabolas Clásico Hasbro",
@@ -2156,7 +1942,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-virus-2-evolution",
     "title": "Tranjis games - Virus - Juego de cartas (TRG-01vir) (1138753.62)",
-    "shortTitle": "Virus! 2 Evolution Expansión",
+    "shortTitle": "Virus! Juego de Cartas",
     "category": "juegos",
     "categoryLabel": "Juegos de Mesa",
     "ages": [
@@ -2335,7 +2121,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-puzle-1000-harry-potter",
     "title": "Ravensburger - Puzzle 1000 Piezas La Tienda de Juguetes, Adultos 70x50 cm",
-    "shortTitle": "Puzle 1000pz Harry Potter",
+    "shortTitle": "Ravensburger Puzzle 1000pz",
     "category": "juegos",
     "categoryLabel": "Juegos de Mesa",
     "ages": [
@@ -2484,21 +2270,6 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "imageUrl": "https://m.media-amazon.com/images/I/51hGndN7-zL._AC_SL1000_.jpg",
     "asin": "B07S94F4ZH",
     "badge": "Noche de Casino"
-  },
-  {
-    "id": "toy-cluedo-clasico-hasbro",
-    "title": "Hasbro Gaming - Cluedo Juego de Misterio, Mansión Tudor y Asesinatos",
-    "shortTitle": "Cluedo Clásico Hasbro",
-    "category": "juegos",
-    "categoryLabel": "Juegos de Mesa",
-    "ages": [
-      "7-9",
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/91x7LPQrLfL._AC_SL1000_.jpg",
-    "asin": "B0BS49GTX2",
-    "badge": "Descubre al Culpable"
   },
   {
     "id": "toy-scrabble-clasico-mattel",
@@ -3347,7 +3118,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-demon-slayer-manga-tomo-1",
     "title": "GUARDIANES DE LA NOCHE 11 (NUEVO PVP)",
-    "shortTitle": "Demon Slayer Tomo 1 Manga",
+    "shortTitle": "Guardianes de la Noche Vol. 11",
     "category": "cuentos",
     "categoryLabel": "Cuentos & Cómics",
     "ages": [
@@ -3690,21 +3461,6 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "imageUrl": "/images/products/1012-telescopio-astronomico-movil-1.jpg",
     "asin": "B0F6T5QCGN",
     "badge": "Observa la Luna y Planetas"
-  },
-  {
-    "id": "toy-balon-futbol-adidas-champions",
-    "title": "adidas Ballon MLS Club - Mochila Unisex",
-    "shortTitle": "Balón Fútbol Champions League",
-    "category": "deportes",
-    "categoryLabel": "Deportes & Aire Libre",
-    "ages": [
-      "7-9",
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/71FmYcIpUdL._AC_UL320_.jpg",
-    "asin": "B0DKJXXYNH",
-    "badge": "Balón Oficial de la Champions"
   },
   {
     "id": "toy-balon-baloncesto-wilson",
@@ -4529,7 +4285,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-coche-electrico-audi-ttrs-homcom",
     "title": "HOMCOM Coche Eléctrico para Niños Bentley GT +3 Años 2,5-5 km/h Blanco",
-    "shortTitle": "HOMCOM Audi TT RS 12V Negro",
+    "shortTitle": "HOMCOM Bentley GT 12V Blanco",
     "category": "sobre-ruedas",
     "wheelSubcategory": "coches-electricos",
     "categoryLabel": "Coches Eléctricos 12V/24V",
@@ -4945,7 +4701,7 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
   {
     "id": "toy-skateboard-electrico-mando-cruiser",
     "title": "Sawyer Bikes - Monopatin/Skateboard con Ruedas LED - Niños y Adolescentes",
-    "shortTitle": "Skateboard Eléctrico con Mando",
+    "shortTitle": "Skateboard Ruedas LED Sawyer",
     "category": "sobre-ruedas",
     "wheelSubcategory": "patinetes-electricos",
     "categoryLabel": "Patinetes Eléctricos",
@@ -5036,22 +4792,6 @@ export const CHRISTMAS_TOYS: ChristmasToy[] = [
     "imageUrl": "https://m.media-amazon.com/images/I/61TwlztLisS._AC_UL320_.jpg",
     "asin": "B0G5PL9G2P",
     "badge": "Pack Casco + Gafas + Guantes"
-  },
-  {
-    "id": "toy-casco-cross-infantil-verde-samger",
-    "title": "O&#x27;NEAL Casco Unisex para Adultos 2srs Glitch V.23",
-    "shortTitle": "Casco Cross Infantil Samger + Guantes",
-    "category": "seguridad",
-    "categoryLabel": "Cascos & Seguridad",
-    "ages": [
-      "4-6",
-      "7-9",
-      "10-12",
-      "13+"
-    ],
-    "imageUrl": "https://m.media-amazon.com/images/I/81GUycXpPWL._AC_UL320_.jpg",
-    "asin": "B09V3C439Q",
-    "badge": "Homologado Cross & ATV"
   },
   {
     "id": "toy-casco-cross-enduro-pack",

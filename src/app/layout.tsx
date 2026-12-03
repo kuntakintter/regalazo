@@ -192,8 +192,8 @@ export default function RootLayout({
           'https://www.unbuenregalo.es/icon.png',
         ],
         sameAs: [
-          'https://www.instagram.com/un_buen_regalo/',
-          'https://www.youtube.com/@CosascuriosasXIII',
+          'https://www.instagram.com/un_buenregalo/',
+          'https://www.youtube.com/@UnBuenRegalo',
           'https://es.pinterest.com/unbuenregalo/',
           'https://www.tiktok.com/@unbuenregalo',
         ],

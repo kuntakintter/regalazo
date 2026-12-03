@@ -347,7 +347,7 @@ export const ES_HUBS: Record<string, HubCopy> = {
     description: 'Escribe tu carta mágica a Papá Noel online gratis y envíala al buzón del Polo Norte. Catálogo con +370 juguetes: LEGO, coches eléctricos, minimotos y más.',
     eyebrow: 'Correo Mágico del Polo Norte • Gratis Online',
     h1: 'Escribir Carta a Papá Noel Online Gratis (Imprimir y Compartir 2026)',
-    subtitle: 'Redacta tu carta oficial a Papá Noel y los Reyes Magos con firma del peque, añade hasta 6 juguetes del catálogo mágico y compártela por WhatsApp.',
+    subtitle: 'Redacta tu carta oficial a Papá Noel y los Reyes Magos con firma del peque, añade todos los juguetes que quiera del catálogo mágico y compártela por WhatsApp.',
     breadcrumbLabel: 'Carta Papá Noel',
     keywords: ['escribir carta a papa noel online gratis', 'carta a papa noel online', 'carta papa noel para imprimir', 'buzon polo norte'],
   },

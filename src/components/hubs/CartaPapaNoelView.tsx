@@ -46,8 +46,8 @@ const REYES_GUIDE_CARDS = [
   },
   {
     icon: '🎁',
-    title: 'Catálogo ilustrado por edades',
-    body: 'Los niños pueden elegir hasta 6 juguetes favoritos viendo fotos claras filtradas por edad (0-3, 4-6, 7-9, 10-12 y +13 años).',
+    title: 'Catálogo ilustrado por edades (sin límite)',
+    body: 'Los niños pueden elegir todos los juguetes favoritos que quieran viendo fotos claras filtradas por edad (0-3, 4-6, 7-9, 10-12 y +13 años).',
   },
   {
     icon: '📜',
@@ -60,7 +60,7 @@ const REYES_FAQS = [
   {
     question: '¿Cómo escribir y enviar la carta a los Reyes Magos online gratis?',
     answer:
-      'Solo tienes que escribir el nombre del peque, su edad y su ciudad en la carta, elegir hasta 6 juguetes ilustrados de nuestro catálogo y pulsar en Enviar mi carta a los Reyes Magos. Puedes imprimirla en PDF o compartir el enlace secreto por WhatsApp con abuelos y tíos sin registrarte.',
+      'Solo tienes que escribir el nombre del peque, su edad y su ciudad en la carta, elegir todos los juguetes ilustrados que quiera de nuestro catálogo y pulsar en Enviar mi carta a los Reyes Magos. Puedes imprimirla en PDF o compartir el enlace secreto por WhatsApp con abuelos y tíos sin registrarte.',
   },
   {
     question: '¿Se puede imprimir la carta para echarla al buzón real o dejarla bajo el árbol?',
@@ -121,7 +121,7 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
         breadcrumbLabel: 'Carta a los Reyes Magos',
         h1: 'Escribir Carta a los Reyes Magos Online Gratis (Imprimir 2027)',
         subtitle:
-          'Redacta tu carta oficial a Melchor, Gaspar y Baltasar con firma del peque, añade hasta 6 juguetes ilustrados del catálogo mágico e imprímela gratis.',
+          'Redacta tu carta oficial a Melchor, Gaspar y Baltasar con firma del peque, añade todos los juguetes ilustrados que quiera del catálogo mágico e imprímela gratis.',
       }
     : baseHubMeta;
 
@@ -210,10 +210,6 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
     if (selectedToys.some((t) => t.id === toy.id)) {
       setSelectedToys((prev) => prev.filter((t) => t.id !== toy.id));
     } else {
-      if (selectedToys.length >= 6) {
-        showAlert(niche.maxToysAlert);
-        return;
-      }
       setSelectedToys((prev) => [...prev, toy]);
     }
   };
@@ -734,10 +730,9 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
                     <div className="bg-amber-100/50 rounded-2xl p-4 sm:p-5 border-2 border-dashed border-amber-500/70 space-y-3 font-sans">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-black uppercase tracking-wider text-red-900">
-                          {niche.selectedCounterTemplate.replace(
-                            '{count}',
-                            String(selectedToys.length)
-                          )}
+                          {niche.selectedCounterTemplate
+                            .replace(/\s*(?:de|of|von|sur|di|av|z|из|із|من|\/)\s*6/gi, '')
+                            .replace('{count}', String(selectedToys.length))}
                         </span>
                         {selectedToys.length > 0 && (
                           <button
@@ -1053,14 +1048,12 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                 {filteredToys.slice(0, visibleCount).map((toy) => {
                   const isSelected = selectedToys.some((t) => t.id === toy.id);
-                  const limitReached = !isSelected && selectedToys.length >= 6;
                   return (
                     <button
                       key={toy.id}
                       type="button"
                       onClick={() => toggleToy(toy)}
                       aria-pressed={isSelected}
-                      title={limitReached ? niche.maxReachedLabel : undefined}
                       className={`bg-white rounded-2xl p-3 sm:p-4 border-2 transition-all flex flex-col justify-between text-left cursor-pointer group text-slate-900 relative ${
                         isSelected
                           ? 'border-emerald-600 ring-4 ring-emerald-400/30 shadow-xl scale-[1.02]'
@@ -1119,9 +1112,6 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
                           <>
                             <Star className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                             <span>{niche.addToyBtn}</span>
-                            {limitReached && (
-                              <span className="sr-only"> — {niche.maxReachedLabel}</span>
-                            )}
                           </>
                         )}
                       </span>

@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Carta a los Reyes Magos Online Gratis (Imprimir 2027)',
   description:
-    'Escribe gratis tu carta oficial a los Reyes Magos (Melchor, Gaspar y Baltasar) online sin registro. Elige hasta 6 juguetes ilustrados, descárgala para imprimir o envíala por WhatsApp.',
+    'Escribe gratis tu carta oficial a los Reyes Magos (Melchor, Gaspar y Baltasar) online sin registro. Elige todos los juguetes ilustrados que quieras, descárgala para imprimir o envíala por WhatsApp.',
   keywords: [
     'carta a los reyes magos',
     'carta a los reyes magos online gratis',
@@ -77,7 +77,7 @@ export default function CartaReyesMagosLayout({
         name: '¿Cómo escribir y enviar la carta a los Reyes Magos online gratis?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Solo tienes que escribir el nombre del peque, su edad y su ciudad en la carta, elegir hasta 6 juguetes ilustrados de nuestro catálogo y pulsar en Enviar mi carta a los Reyes Magos. Puedes imprimirla en PDF o compartir el enlace secreto por WhatsApp con abuelos y tíos sin registrarte.',
+          text: 'Solo tienes que escribir el nombre del peque, su edad y su ciudad en la carta, elegir todos los juguetes ilustrados que quiera de nuestro catálogo y pulsar en Enviar mi carta a los Reyes Magos. Puedes imprimirla en PDF o compartir el enlace secreto por WhatsApp con abuelos y tíos sin registrarte.',
         },
       },
       {
