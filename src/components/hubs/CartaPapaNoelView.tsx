@@ -7,6 +7,12 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ChristmasCountdown from '@/components/ChristmasCountdown';
 import SeoFaq from '@/components/SeoFaq';
+import ReyesMagosRankingSelector, {
+  KingId,
+  KING_BY_ID,
+  isKingId,
+  readStoredKing,
+} from '@/components/ReyesMagosRankingSelector';
 import {
   CHRISTMAS_TOYS,
   CHRISTMAS_CATEGORIES,
@@ -87,31 +93,48 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
     tTerm,
   } = useActiveLocale();
 
+  const [selectedKing, setSelectedKing] = useState<KingId | null>(null);
+  const chosenKingInfo = isReyes && selectedKing ? KING_BY_ID[selectedKing] : null;
+
   const labels = getHubLabels(localeKey, activeCurrency);
   const baseNiche = labels.carta;
   const niche = isReyes
     ? {
         ...baseNiche,
         mailboxBadge: '👑 Correo Real de Oriente · Melchor, Gaspar y Baltasar · 100% Gratis',
-        step2Title: '2. Personaliza y firma la carta a los Reyes Magos',
-        wishesLabel: 'Nota especial o buenos deseos para Melchor, Gaspar y Baltasar (opcional)',
-        wishesPlaceholder:
-          'Queridos Reyes Magos, prometo dejar agua para los camellos y unos dulces junto a los zapatos...',
-        letterHeading: 'CARTA OFICIAL A SUS MAJESTADES LOS REYES MAGOS',
-        letterSalutation: 'Queridos Reyes Magos:',
-        letterIntroTemplate:
-          'Me llamo {name}, tengo {age} años y os escribo desde {city}. Este año siento que {behavior}',
+        step2Title: chosenKingInfo
+          ? `2. Personaliza y firma tu carta al Rey ${chosenKingInfo.name}`
+          : '2. Personaliza y firma la carta a los Reyes Magos',
+        wishesLabel: chosenKingInfo
+          ? `Nota especial o buenos deseos para el Rey ${chosenKingInfo.name} (opcional)`
+          : 'Nota especial o buenos deseos para Melchor, Gaspar y Baltasar (opcional)',
+        wishesPlaceholder: chosenKingInfo
+          ? `Querido Rey ${chosenKingInfo.name}, prometo dejar agua para los camellos y unos dulces junto a los zapatos...`
+          : 'Queridos Reyes Magos, prometo dejar agua para los camellos y unos dulces junto a los zapatos...',
+        letterHeading: chosenKingInfo
+          ? `CARTA OFICIAL AL REY MAGO ${chosenKingInfo.name.toUpperCase()}`
+          : 'CARTA OFICIAL A SUS MAJESTADES LOS REYES MAGOS',
+        letterSalutation: chosenKingInfo
+          ? `Querido Rey ${chosenKingInfo.name}:`
+          : 'Queridos Reyes Magos:',
+        letterIntroTemplate: chosenKingInfo
+          ? 'Me llamo {name}, tengo {age} años y te escribo desde {city}. Este año siento que {behavior}'
+          : 'Me llamo {name}, tengo {age} años y os escribo desde {city}. Este año siento que {behavior}',
         letterWishesHeading: 'Lista ilustrada de mis deseos para la Noche de Reyes:',
         letterExtraNoteHeading: 'Mensaje especial para los pajes reales y camellos:',
-        letterClosing: '¡Os dejaré agua para los camellos y un dulce la noche del 5 de enero!',
-        maxToysAlert:
-          'Has alcanzado el máximo de 6 juguetes para que quepan en las alforjas de los camellos. Quita uno antes si quieres cambiarlo.',
-        generateBtn: 'Enviar mi carta a los Reyes Magos de Oriente',
+        letterClosing: chosenKingInfo
+          ? '¡Te dejaré agua para los camellos y un dulce la noche del 5 de enero!'
+          : '¡Os dejaré agua para los camellos y un dulce la noche del 5 de enero!',
+        maxToysAlert: '',
+        generateBtn: chosenKingInfo
+          ? `Enviar mi carta al Rey ${chosenKingInfo.name}`
+          : 'Enviar mi carta a los Reyes Magos de Oriente',
         guideTitle: 'Cómo preparar la Carta a los Reyes Magos 2027 paso a paso',
         guideCards: REYES_GUIDE_CARDS,
         faqs: REYES_FAQS,
-        whatsappLetterTemplate:
-          '👑✉️ ¡Mira la Carta a los Reyes Magos de {name}!\n\n🎁 Deseos elegidos:\n{toys}\n\n📜 Ver carta ilustrada aquí:\n{url}',
+        whatsappLetterTemplate: chosenKingInfo
+          ? `👑✉️ ¡Mira la Carta al Rey ${chosenKingInfo.name} de {name}!\n\n🎁 Deseos elegidos:\n{toys}\n\n📜 Ver carta ilustrada aquí:\n{url}`
+          : '👑✉️ ¡Mira la Carta a los Reyes Magos de {name}!\n\n🎁 Deseos elegidos:\n{toys}\n\n📜 Ver carta ilustrada aquí:\n{url}',
       }
     : baseNiche;
   const baseHubMeta = getLocalizedStaticHubMeta(localeKey, 'carta-papa-noel', activeCurrency);
@@ -153,8 +176,17 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
     const urlAge = sp.get('edad');
     const urlCity = sp.get('c') || sp.get('ciudad');
     const urlWishes = sp.get('w') || sp.get('deseos');
+    const urlKing = sp.get('rey');
 
     try {
+      if (isReyes) {
+        if (isKingId(urlKing)) {
+          setSelectedKing(urlKing);
+        } else {
+          const savedKing = readStoredKing();
+          if (savedKing) setSelectedKing(savedKing);
+        }
+      }
       if (urlName) {
         setChildName(decodeURIComponent(urlName));
       } else {
@@ -245,7 +277,8 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
     const base = window.location.origin + window.location.pathname;
     const ids = selectedToys.map((t) => t.id).join(',');
     const cityParam = childCity.trim() ? `&c=${encodeURIComponent(childCity.trim())}` : '';
-    return `${base}?n=${encodeURIComponent(childName.trim())}&edad=${encodeURIComponent(childAge)}${cityParam}&w=${ids}`;
+    const kingParam = isReyes && selectedKing ? `&rey=${encodeURIComponent(selectedKing)}` : '';
+    return `${base}?n=${encodeURIComponent(childName.trim())}&edad=${encodeURIComponent(childAge)}${cityParam}${kingParam}&w=${ids}`;
   };
 
   const handleCopyLink = () => {
@@ -457,12 +490,22 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
           <div className="air-mail-envelope p-2.5 sm:p-3.5 rounded-3xl sm:rounded-4xl shadow-2xl">
             <section className="bg-linear-to-b from-amber-50 to-orange-50 text-slate-900 rounded-2xl sm:rounded-3xl p-6 sm:p-10 relative overflow-hidden">
               <div className="max-w-2xl mx-auto text-center space-y-5">
-                <div
-                  className="w-20 h-20 mx-auto rounded-full bg-linear-to-tr from-red-600 to-amber-600 text-white flex items-center justify-center text-4xl shadow-xl ring-4 ring-amber-300 print:hidden"
-                  aria-hidden="true"
-                >
-                  {isReyes ? '👑' : '🎅'}
-                </div>
+                {chosenKingInfo ? (
+                  <img
+                    src={chosenKingInfo.avatar}
+                    alt={`Rey Mago ${chosenKingInfo.name}`}
+                    width={92}
+                    height={92}
+                    className="w-24 h-24 mx-auto rounded-full object-cover shadow-xl ring-4 ring-amber-300"
+                  />
+                ) : (
+                  <div
+                    className="w-20 h-20 mx-auto rounded-full bg-linear-to-tr from-red-600 to-amber-600 text-white flex items-center justify-center text-4xl shadow-xl ring-4 ring-amber-300 print:hidden"
+                    aria-hidden="true"
+                  >
+                    {isReyes ? '👑' : '🎅'}
+                  </div>
+                )}
 
                 <div>
                   <span className="inline-block px-3 py-1 bg-red-700 text-white text-xs font-black rounded-full uppercase tracking-wider mb-2">
@@ -597,28 +640,27 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
         {/* EDIT MODE: LETTER + TOY CATALOG */}
         {!isDelivered && (
           <>
-            {/* Mobile Cast / Sleigh */}
-            <div className="xl:hidden flex justify-center -mb-4 relative z-20 pointer-events-none select-none">
-              {isReyes ? (
-                <img
-                  src="/images/cast-reyes-magos.png"
-                  alt="Melchor, Gaspar y Baltasar — Los Reyes Magos"
-                  width={260}
-                  height={130}
-                  style={{ width: '250px', height: 'auto', display: 'block' }}
-                  className="drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
-                />
-              ) : (
+            {/* Interactive Wise Men Face Selector & Live Ranking (Reyes page only) */}
+            {isReyes && (
+              <ReyesMagosRankingSelector
+                selectedKing={selectedKing}
+                onSelectKing={setSelectedKing}
+              />
+            )}
+
+            {/* Mobile Sleigh (Santa page only) */}
+            {!isReyes && (
+              <div className="xl:hidden flex justify-center -mb-6 relative z-20 pointer-events-none select-none">
                 <img
                   src="/images/trineo-navidad-animado.gif"
                   alt={hubMeta.breadcrumbLabel}
                   width={160}
                   height={200}
                   style={{ width: '160px', height: 'auto', display: 'block' }}
-                  className="drop-shadow-2xl -mb-2"
+                  className="drop-shadow-2xl"
                 />
-              )}
-            </div>
+              </div>
+            )}
 
             <div className="relative">
               {/* Desktop Sleigh (Santa page only) */}
@@ -1167,9 +1209,19 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
         >
           <div className="max-w-md w-full bg-gradient-to-b from-red-900 via-rose-950 to-slate-950 text-white rounded-3xl p-8 border-4 border-amber-400 text-center shadow-2xl space-y-6">
             <div className="relative w-32 h-32 mx-auto flex items-center justify-center">
-              <div className="text-7xl animate-bounce select-none" aria-hidden="true">
-                {sendStep === 1 ? '📜' : sendStep === 2 ? '✉️' : isReyes ? '👑' : '🎅'}
-              </div>
+              {sendStep >= 3 && chosenKingInfo ? (
+                <img
+                  src={chosenKingInfo.avatar}
+                  alt={`Rey Mago ${chosenKingInfo.name}`}
+                  width={112}
+                  height={112}
+                  className="w-28 h-28 rounded-full object-cover shadow-xl ring-4 ring-amber-300 animate-bounce"
+                />
+              ) : (
+                <div className="text-7xl animate-bounce select-none" aria-hidden="true">
+                  {sendStep === 1 ? '📜' : sendStep === 2 ? '✉️' : isReyes ? '👑' : '🎅'}
+                </div>
+              )}
             </div>
             <h3 className="text-xl font-black text-amber-300 font-serif">{niche.letterHeading}</h3>
             <div className="w-full h-3 bg-white/20 rounded-full overflow-hidden p-0.5">
