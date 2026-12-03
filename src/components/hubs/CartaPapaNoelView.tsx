@@ -15,6 +15,7 @@ import ReyesMagosRankingSelector, {
   isKingId,
   readStoredKing,
 } from '@/components/ReyesMagosRankingSelector';
+import PrintableRoyalLetter from '@/components/PrintableRoyalLetter';
 import {
   CHRISTMAS_TOYS,
   CHRISTMAS_CATEGORIES,
@@ -351,14 +352,29 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
     niche.behaviorOptions[0]?.label ||
     '';
 
-  const renderedIntro = niche.letterIntroTemplate
-    .replace('{name}', childName.trim() || '...')
-    .replace('{age}', childAge)
-    .replace('{city}', childCity.trim() || '...')
-    .replace('{behavior}', selectedBehaviorLabel);
+  const cleanBehaviorText = selectedBehaviorLabel
+    .replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\s]+/u, '')
+    .trim();
+  const formattedBehaviorSentence = /[.!?¡¿]$/.test(cleanBehaviorText)
+    ? cleanBehaviorText
+    : `${cleanBehaviorText}.`;
+  const trimmedCity = childCity.trim();
+
+  const renderedIntro = isReyes
+    ? trimmedCity
+      ? `Tengo ${childAge} años y ${chosenKingInfo ? 'te' : 'os'} escribo desde ${trimmedCity} con muchísima ilusión. ${formattedBehaviorSentence}`
+      : `Tengo ${childAge} años y ${chosenKingInfo ? 'te' : 'os'} escribo esta carta con muchísima ilusión. ${formattedBehaviorSentence}`
+    : niche.letterIntroTemplate
+        .replace('{name}', formattedChildName || '...')
+        .replace('{age}', childAge)
+        .replace(
+          trimmedCity ? '{city}' : /\s*(?:desde|from)\s*\{city\}/i,
+          trimmedCity || ''
+        )
+        .replace('{behavior}', formattedBehaviorSentence);
 
   return (
-    <div className="text-slate-100 pb-20 relative overflow-x-clip">
+    <div className="text-slate-100 pb-20 print:pb-0 print:bg-white relative overflow-x-clip">
       {/* Falling Snow decorative effect */}
       <div
         className="pointer-events-none fixed inset-0 z-0 opacity-45 overflow-hidden print:hidden"
@@ -429,18 +445,43 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
             rgba(180, 83, 9, 0.14) 38px
           );
         }
+        .royal-ruled-body {
+          background-image: repeating-linear-gradient(
+            transparent,
+            transparent 29px,
+            rgba(217, 119, 6, 0.16) 29px,
+            rgba(217, 119, 6, 0.16) 30px
+          );
+        }
         .air-mail-envelope {
           background: repeating-linear-gradient(
             135deg,
-            #ed0001 0px,
-            #ed0001 16px,
-            #fcf9f2 16px,
-            #fcf9f2 26px,
-            #018bb2 26px,
-            #018bb2 42px,
-            #fcf9f2 42px,
-            #fcf9f2 52px
+            #b91c1c 0px,
+            #b91c1c 16px,
+            #fdf8ec 16px,
+            #fdf8ec 26px,
+            #0369a1 26px,
+            #0369a1 42px,
+            #fdf8ec 42px,
+            #fdf8ec 52px
           );
+        }
+        @page {
+          size: A4 portrait;
+          margin: 8mm;
+        }
+        @media print {
+          html,
+          body {
+            background: #ffffff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+          .printable-royal-letter,
+          .printable-royal-letter * {
+            print-color-adjust: exact !important;
+            -webkit-print-color-adjust: exact !important;
+          }
         }
       `}</style>
 
@@ -457,7 +498,7 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
       </nav>
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-2 space-y-8">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-2 space-y-8 print:max-w-none print:px-0 print:pt-0 print:space-y-0">
         {/* HERO */}
         <header className="text-center space-y-2 print:hidden">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/35 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold shadow-lg">
@@ -507,178 +548,91 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
 
         {/* DELIVERED LETTER STATE */}
         {isDelivered && (
-          <div className="air-mail-envelope p-2.5 sm:p-3.5 rounded-3xl sm:rounded-4xl shadow-2xl">
-            <section className="bg-linear-to-b from-amber-50 to-orange-50 text-slate-900 rounded-2xl sm:rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-              <div className="max-w-2xl mx-auto text-center space-y-5">
-                {chosenKingInfo ? (
-                  <img
-                    src={chosenKingInfo.avatar}
-                    alt={`Rey Mago ${chosenKingInfo.name}`}
-                    width={92}
-                    height={92}
-                    className="w-24 h-24 mx-auto rounded-full object-cover shadow-xl ring-4 ring-amber-300"
-                  />
-                ) : (
-                  <div
-                    className="w-20 h-20 mx-auto rounded-full bg-linear-to-tr from-red-600 to-amber-600 text-white flex items-center justify-center text-4xl shadow-xl ring-4 ring-amber-300 print:hidden"
-                    aria-hidden="true"
-                  >
-                    {isReyes ? '👑' : '🎅'}
-                  </div>
-                )}
+          <div className="space-y-5 print:space-y-0">
+            <PrintableRoyalLetter
+              isReyes={isReyes}
+              localeKey={localeKey}
+              chosenKingInfo={chosenKingInfo}
+              letterHeading={niche.letterHeading}
+              salutation={
+                isReyes
+                  ? niche.letterSalutation
+                  : `${niche.letterSalutation} ${formattedChildName || childName}`
+              }
+              renderedIntro={renderedIntro}
+              extraNote={extraNote}
+              letterExtraNoteHeading={niche.letterExtraNoteHeading}
+              letterClosing={niche.letterClosing}
+              letterSignedBy={niche.letterSignedBy}
+              signedName={formattedChildName || childName}
+              letterWishesHeading={niche.letterWishesHeading}
+              selectedToys={selectedToys}
+              failedImgIds={failedImgIds}
+              onImageError={(id) => setFailedImgIds((prev) => ({ ...prev, [id]: true }))}
+            />
 
-                <div>
-                  <span className="inline-block px-3 py-1 bg-red-700 text-white text-xs font-black rounded-full uppercase tracking-wider mb-2">
-                    {niche.letterHeading}
+            {/* Parent Actions (screen only — never printed on paper) */}
+            <div className="rounded-3xl p-4 sm:p-6 bg-white/8 border border-amber-400/35 shadow-xl space-y-4 print:hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                  <span className="text-xs font-black uppercase tracking-wider text-amber-100">
+                    {niche.viewToyOnAmazon} · {amazonSiteName}
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-serif">
-                    {isReyes ? niche.letterSalutation : `${niche.letterSalutation} ${childName}`}
-                  </h2>
                 </div>
-
-                <div className="bg-white/95 rounded-2xl p-6 border border-amber-300 shadow-inner text-left text-sm sm:text-base text-slate-800 leading-relaxed space-y-3 font-serif">
-                  <p>{renderedIntro}</p>
-                  {extraNote.trim() && (
-                    <div className="pt-2">
-                      <p className="text-xs font-sans font-bold uppercase text-red-800">
-                        {niche.letterExtraNoteHeading}
-                      </p>
-                      <p className="italic text-slate-800">{extraNote}</p>
-                    </div>
-                  )}
-                  <p className="font-semibold text-red-900 pt-2">{niche.letterClosing}</p>
-                  <p className="text-right font-black text-slate-900 pt-2">
-                    {niche.letterSignedBy} {formattedChildName || childName}
-                  </p>
-                </div>
-
-                {/* Wishes list */}
-                <div className="pt-2 text-left">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-slate-700 mb-2">
-                    {niche.letterWishesHeading}
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {selectedToys.map((t, idx) => (
-                      <div
-                        key={t.id}
-                        className="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-amber-200 shadow-xs"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-slate-50 flex items-center justify-center">
-                            {!failedImgIds[t.id] ? (
-                              <Image
-                                src={t.imageUrl}
-                                alt={t.shortTitle}
-                                fill
-                                unoptimized
-                                onError={() => setFailedImgIds((prev) => ({ ...prev, [t.id]: true }))}
-                                className="object-contain p-1"
-                                sizes="48px"
-                              />
-                            ) : (
-                              <span className="text-xl" aria-hidden="true">🎁</span>
-                            )}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <span className="text-[10px] font-bold text-red-700 block">
-                              #{idx + 1}
-                            </span>
-                            <p className="text-xs font-bold text-slate-900 truncate">{t.shortTitle}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Official printable brand footer (visible on screen & printed paper) */}
-                <div className="pt-4 mt-2 border-t border-amber-200/90 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left print:flex-row print:text-left print:break-inside-avoid">
-                  <img
-                    src="/logo-header.webp"
-                    alt="UnBuenRegalo.es"
-                    width={132}
-                    height={45}
-                    className="h-9 sm:h-10 w-auto object-contain shrink-0"
-                  />
-                  <div className="font-sans text-[11px] leading-snug text-slate-600 sm:text-right print:text-right">
-                    <p className="font-bold text-slate-800">
-                      {isReyes
-                        ? 'Carta oficial a los Reyes Magos · 100% Gratis'
-                        : localeKey.startsWith('en')
-                        ? 'Official Letter to Santa · 100% Free'
-                        : 'Carta oficial a Papá Noel · 100% Gratis'}
-                    </p>
-                    <p className="font-semibold text-red-800">
-                      {isReyes
-                        ? 'unbuenregalo.es/carta-reyes-magos'
-                        : 'unbuenregalo.es/carta-papa-noel'}
-                    </p>
-                  </div>
-                </div>
-
                 <button
                   type="button"
                   onClick={() => setIsDelivered(false)}
-                  className="text-xs font-bold text-slate-700 hover:text-slate-950 underline transition-colors pt-2 cursor-pointer print:hidden"
+                  className="text-xs font-bold text-amber-200 hover:text-white underline transition-colors cursor-pointer"
                 >
                   {niche.newLetterBtn}
                 </button>
-
-                {/* Parent Actions */}
-                <div className="mt-8 pt-6 border-t-2 border-dashed border-amber-300 text-left bg-linear-to-r from-amber-100/70 to-orange-100/70 p-4 sm:p-6 rounded-2xl print:hidden">
-                  <div className="flex items-center gap-2 mb-3">
-                    <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
-                    <span className="text-xs font-black uppercase tracking-wider text-slate-800">
-                      {niche.viewToyOnAmazon} · {amazonSiteName}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={handleCopyLink}
-                      className="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-xs border border-slate-300 shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
-                    >
-                      {copiedLink ? (
-                        <Check className="w-4 h-4 text-emerald-700" aria-hidden="true" />
-                      ) : (
-                        <Copy className="w-4 h-4 text-slate-700" aria-hidden="true" />
-                      )}
-                      <span>{copiedLink ? niche.copiedLinkBtn : niche.copyLinkBtn}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleShareWhatsApp}
-                      className="py-2.5 px-3 rounded-xl bg-[#075E54] hover:bg-[#128C7E] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
-                    >
-                      <Share2 className="w-4 h-4" aria-hidden="true" />
-                      <span>{niche.shareWhatsAppBtn}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleOpenAmazonCart}
-                      className="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
-                    >
-                      <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-                      <span>
-                        {niche.viewToyOnAmazon} · {amazonSiteName}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => window.print()}
-                      className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
-                    >
-                      <Printer className="w-4 h-4" aria-hidden="true" />
-                      <span>{niche.printBtn}</span>
-                    </button>
-                  </div>
-                </div>
               </div>
-            </section>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="py-3 px-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-black text-xs sm:text-sm shadow-md border border-amber-300/40 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Printer className="w-4 h-4" aria-hidden="true" />
+                  <span>{niche.printBtn}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleShareWhatsApp}
+                  className="py-3 px-4 rounded-xl bg-[#075E54] hover:bg-[#128C7E] text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Share2 className="w-4 h-4" aria-hidden="true" />
+                  <span>{niche.shareWhatsAppBtn}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleOpenAmazonCart}
+                  className="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs shadow-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {niche.viewToyOnAmazon} · {amazonSiteName}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs border border-slate-300 shadow-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  {copiedLink ? (
+                    <Check className="w-4 h-4 text-emerald-700" aria-hidden="true" />
+                  ) : (
+                    <Copy className="w-4 h-4 text-slate-700" aria-hidden="true" />
+                  )}
+                  <span>{copiedLink ? niche.copiedLinkBtn : niche.copyLinkBtn}</span>
+                </button>
+              </div>
+            </div>
           </div>
         )}
 
@@ -1360,8 +1314,8 @@ export default function CartaPapaNoelView({ omitSchema = false, variant = 'santa
       dir={isRtl ? 'rtl' : 'ltr'}
       className={
         isReyes
-          ? 'min-h-screen flex flex-col bg-linear-to-b from-[#0b1536] via-[#1b1448] to-[#0c1a2e]'
-          : 'min-h-screen flex flex-col bg-linear-to-b from-[#2d0a0a] via-[#0f172a] to-[#062419]'
+          ? 'min-h-screen flex flex-col bg-linear-to-b from-[#0b1536] via-[#1b1448] to-[#0c1a2e] print:min-h-0 print:bg-white print:bg-none'
+          : 'min-h-screen flex flex-col bg-linear-to-b from-[#2d0a0a] via-[#0f172a] to-[#062419] print:min-h-0 print:bg-white print:bg-none'
       }
     >
       {!omitSchema && (
