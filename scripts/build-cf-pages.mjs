@@ -85,7 +85,10 @@ const redirects = [
   '/hi/toddlers-1-to-3-years/gifts-for-teachers /hi 301',
   '/ro/cadouri-pentru-copii-de-5-ani/costume-and-petreceri /ro 301',
   '/fr/cadeaux-pour-enfants-de-7-ans/sur-roues-voitures-quads-and-trottinettes /fr/enfants-7-a-9-ans 301',
-  '/es-us/regalos-para-ninos-de-15-anos/perfumeria-colonias-y-fragancias /es-us/regalos-para-ninos-de-15-anos 301',
+  '/es-us/regalos-para-ninos-de-15-anos/perfumeria-colonias-y-fragancias /regalos-para-ninos-de-15-anos 301',
+  '/es-us / 301',
+  '/es-us/ / 301',
+  '/es-us/* /:splat 301',
   '/en-gb/gifts-for-10-year-old-kids/hoodies-tracksuits-and-sportswear /en-gb/gifts-for-10-year-old-kids 301',
   '/de/geschenke-fuer-12-jaehrige-kinder/trainingsanzuege-and-sport /de/geschenke-fuer-12-jaehrige-kinder 301',
   '/de/geschenke-fuer-12-jaehrige-kinder/auf-raedern-elektroautos-quads-and-roller /de/geschenke-fuer-12-jaehrige-kinder 301',
@@ -138,8 +141,8 @@ function pruneTxtAndRscDirs(dir) {
   }
 }
 pruneTxtAndRscDirs('out');
-// Remove shadowed legacy alternate HTML so Cloudflare Pages executes our 301 redirect instead of serving 200 OK
-for (const shadowed of ['out/en/votar', 'out/en/votar.html']) {
+// Remove shadowed legacy alternate HTML so Cloudflare Pages executes our 301 redirects instead of serving 200 OK
+for (const shadowed of ['out/en/votar', 'out/en/votar.html', 'out/es-us', 'out/es-us.html']) {
   if (fs.existsSync(shadowed)) {
     fs.rmSync(shadowed, { recursive: true, force: true });
   }

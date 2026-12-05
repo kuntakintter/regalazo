@@ -155,7 +155,17 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/:lang(en|en-gb|es-us|de|fr|it|pt|ru|nl|pl|zh|ja|ar|uk|sv|no|da|fi|el|tr|ro|bg|cs|hu|ko|hi)/regalos-15-a-30-euros',
+        source: '/es-us',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/es-us/:path*',
+        destination: '/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:lang(en|en-gb|de|fr|it|pt|ru|nl|pl|zh|ja|ar|uk|sv|no|da|fi|el|tr|ro|bg|cs|hu|ko|hi)/regalos-15-a-30-euros',
         destination: '/:lang/regalos-de-15-a-30-euros',
         permanent: true,
       },

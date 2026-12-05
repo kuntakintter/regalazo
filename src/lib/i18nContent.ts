@@ -687,8 +687,8 @@ export function getLocalizedAgeFilterMeta(
       const altWord = isBoy ? 'niño y chico' : 'niña y chica';
       const title = applyCurrencyDisplay(
         yr === 1
-          ? `Regalos Bebé ${isBoy ? 'Niño' : 'Niña'} 1 Año (${year}): Top 25 Montessori`
-          : `Regalos ${isBoy ? 'Niño' : 'Niña'} ${yr} Años (${year}): Top 25 Ideas desde 12€`,
+          ? `Regalos para Bebé ${isBoy ? 'Niño' : 'Niña'} de 1 Año (${year}): Top 25 Montessori`
+          : `Regalos para ${isBoy ? 'Niños' : 'Niñas'} de ${yr} Años (${year}): Top 25 Ideas Originales`,
         targetCurrency
       );
       const h1 = applyCurrencyDisplay(
@@ -696,7 +696,7 @@ export function getLocalizedAgeFilterMeta(
         targetCurrency
       );
       const description = applyCurrencyDisplay(
-        `¿Qué regalar a un${isBoy ? '' : 'a'} ${personWord.toLowerCase()}? Ranking verificado en Amazon con los mejores regalos, juguetes y detalles originales para ${altWord} de ${yr} ${yr === 1 ? 'año' : 'años'}.`,
+        `¿Qué regalar a un${isBoy ? '' : 'a'} ${personWord.toLowerCase()}? Descubre el Top 25 de regalos originales y virales desde 12€ (Navidad, Reyes y cumpleaños) para ${altWord} de ${yr} ${yr === 1 ? 'año' : 'años'} con 4.6★+ en Amazon.`,
         targetCurrency
       );
       const tagline = applyCurrencyDisplay(
