@@ -196,18 +196,18 @@ export const SEO_AGE_ROUTES: Record<string, SeoRouteMeta> = {
     ageId: '13-15',
     ageSlug: 'regalos-para-ninos-de-13-anos',
     specificYear: 13,
-    title: 'Regalos Adolescentes 13 Años (2026): Top 20 Chicos y Chicas',
+    title: 'Regalos para Niños y Niñas de 13 Años (2026): Top 20 Ideas',
     h1: 'Regalos para Chicos y Chicas de 13 Años: Tendencias y Gadgets 2026',
-    description: '¿Qué regalar a un chico o chica de 13 años? Cámaras Instax Mini, auriculares JBL, Catan, papelería creativa y lámparas 3D anime (4.6★+).',
+    description: '¿Qué regalar a un niño o niña de 13 años en Navidad o cumpleaños? Top 20 desde 13€: Instax Mini, auriculares JBL, Catan y lámparas 3D con envío Prime 24h.',
     keywords: ['regalos para niños de 13 años', 'regalos para niñas de 13 años', 'que regalar a un niño de 13 años', 'regalos adolescentes 13 años', 'gifts for 13 year old kids']
   },
   'regalos-para-ninos-de-14-anos': {
     ageId: '13-15',
     ageSlug: 'regalos-para-ninos-de-14-anos',
     specificYear: 14,
-    title: 'Regalos para Adolescentes de 14 Años (2026): Top 20 Ideas',
+    title: 'Regalos para Adolescentes de 14 Años (2026): Top 20 Desde 14€',
     h1: 'Regalos para Adolescentes de 14 Años (Chicos y Chicas): Gaming, Tech y Estilo',
-    description: '¿Qué regalar a un adolescente de 14 años? Top 20 ideas originales desde 14€ para chicos y chicas: gaming RGB, auriculares JBL, anime, skincare y gadgets (4.6★+).',
+    description: '¿Qué regalar a un adolescente de 14 años en Navidad o cumpleaños? Top 20 ideas originales desde 14€ (chicos y chicas): gaming RGB, JBL, anime y gadgets Prime.',
     keywords: ['que regalar a un adolescente de 14 años', 'regalos para niños de 14 años', 'regalos para niñas de 14 años', 'regalos adolescentes 14 años', 'que regalar a los 14 años', 'regalo 14 años']
   },
   'regalos-para-ninos-de-15-anos': {

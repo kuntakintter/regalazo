@@ -18,7 +18,9 @@ import {
   NAVIDAD_CATEGORIES,
   NAVIDAD_PRICE_RANGES,
 } from '@/data/navidadData';
+import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import { Product } from '@/data/products';
+import { selectTopGifts } from '@/lib/giftRanking';
 import { LiveSearchResult } from '@/app/api/live-search/route';
 import { parsePrice } from '@/lib/amazon';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
@@ -81,7 +83,7 @@ export default function NavidadView({
   }, [selectedCategory, selectedPrice]);
 
   const displayProducts: Product[] = useMemo(() => {
-    return filteredProducts.map((m) => {
+    const seasonalItems: Product[] = filteredProducts.map((m) => {
       let priceRange: '<20' | '20-50' | '50-100' | '>100' = '20-50';
       if (m.priceNumeric < 20) priceRange = '<20';
       else if (m.priceNumeric <= 50) priceRange = '20-50';
@@ -111,7 +113,30 @@ export default function NavidadView({
         style: 'classic',
       };
     });
-  }, [filteredProducts]);
+
+    // When viewing "Todo para Navidad & Reyes" or "Amigo Invisible (<15 €)", enrich the 19 tree/holiday items
+    // with top-rated real Christmas gifts from the full catalog so visitors & AI models see real gifts first!
+    if (selectedCategory === 'all' || selectedCategory === 'amigo-invisible') {
+      const seenAsins = new Set(seasonalItems.map((p) => (p.asin || p.id).toLowerCase()));
+      const giftPool = ALL_SITE_PRODUCTS.filter((p) => {
+        const key = (p.asin || p.id).toLowerCase();
+        if (seenAsins.has(key)) return false;
+        const price = parsePrice(p.priceText);
+        if (selectedCategory === 'amigo-invisible' && (price <= 0 || price > 20)) return false;
+        if (selectedPrice === '<15' && (price <= 0 || price >= 15)) return false;
+        if (selectedPrice === '15-30' && (price < 15 || price > 30)) return false;
+        if (selectedPrice === '30-60' && (price < 30 || price > 60)) return false;
+        if (selectedPrice === '>60' && price < 60) return false;
+        return true;
+      });
+      const curatedGifts = selectTopGifts(giftPool, selectedCategory === 'all' ? 28 : 16, {
+        allowBabyBasics: false,
+      });
+      return [...curatedGifts, ...seasonalItems];
+    }
+
+    return seasonalItems;
+  }, [filteredProducts, selectedCategory, selectedPrice]);
 
   const sortedDisplayProducts = useMemo(() => {
     const list = [...displayProducts];

@@ -25,6 +25,7 @@ import {
   buildAmazonRemoteCartUrl,
 } from '@/data/cartaNavidadToys';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
+import { getAmazonProductUrl } from '@/lib/amazon';
 import { getLocalizedStaticHubMeta } from '@/lib/i18nContent';
 import { getHubLabels } from '@/lib/hubLabels';
 import {
@@ -39,7 +40,10 @@ import {
   ShieldCheck,
   Search,
   ChevronRight,
+  ChevronDown,
   AlertCircle,
+  Lock,
+  ExternalLink,
 } from 'lucide-react';
 
 interface HubViewProps {
@@ -113,6 +117,7 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
   const [sendStep, setSendStep] = useState(0);
   const [isDelivered, setIsDelivered] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [showAdultHelper, setShowAdultHelper] = useState(false);
   const [alertMessage, setAlertMessage] = useState<string | null>(null);
   const [failedImgIds, setFailedImgIds] = useState<Record<string, boolean>>({});
 
@@ -577,7 +582,9 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                   <span className="text-xs font-black uppercase tracking-wider text-amber-100">
-                    {niche.viewToyOnAmazon} · {amazonSiteName}
+                    {localeKey === 'es' || localeKey === 'es-us'
+                      ? 'Guardar, imprimir o compartir la carta'
+                      : `${niche.printBtn} & ${niche.shareWhatsAppBtn}`}
                   </span>
                 </div>
                 <button
@@ -589,7 +596,7 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <button
                   type="button"
                   onClick={() => window.print()}
@@ -610,19 +617,8 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
 
                 <button
                   type="button"
-                  onClick={handleOpenAmazonCart}
-                  className="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs shadow-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-                  <span>
-                    {niche.viewToyOnAmazon} · {amazonSiteName}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
                   onClick={handleCopyLink}
-                  className="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs border border-slate-300 shadow-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm border border-slate-300 shadow-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   {copiedLink ? (
                     <Check className="w-4 h-4 text-emerald-700" aria-hidden="true" />
@@ -632,6 +628,114 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
                   <span>{copiedLink ? niche.copiedLinkBtn : niche.copyLinkBtn}</span>
                 </button>
               </div>
+
+              {/* Discreet Adult/Helper Drawer (closed by default so child magic stays 100% intact; never printed) */}
+              {selectedToys.length > 0 && (
+                <div className="pt-2 border-t border-white/15">
+                  <button
+                    type="button"
+                    onClick={() => setShowAdultHelper((prev) => !prev)}
+                    aria-expanded={showAdultHelper}
+                    className="w-full py-2.5 px-4 rounded-xl bg-slate-950/60 hover:bg-slate-950/85 border border-amber-300/35 text-amber-100 font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 text-left">
+                      <Lock className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
+                      <span>
+                        {localeKey === 'es' || localeKey === 'es-us'
+                          ? `Solo adultos / ayudantes: ver precios y stock de los ${selectedToys.length} deseos en ${amazonSiteName}`
+                          : `Adults / Helpers only: check prices & stock for all ${selectedToys.length} wishes on ${amazonSiteName}`}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-amber-300 shrink-0 transition-transform ${
+                        showAdultHelper ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {showAdultHelper && (
+                    <div className="mt-3 space-y-2.5 bg-slate-950/75 border border-white/15 rounded-2xl p-3.5 sm:p-4">
+                      <p className="text-[11px] text-amber-200/90 font-medium">
+                        {localeKey === 'es' || localeKey === 'es-us'
+                          ? 'Acceso directo por separado para padres, abuelos o tíos (nunca aparece al imprimir la carta):'
+                          : 'Individual direct links for parents & family (never appears when printing the letter):'}
+                      </p>
+                      <ul className="space-y-2">
+                        {selectedToys.map((toy, idx) => {
+                          const toyUrl = getAmazonProductUrl(
+                            toy.asin,
+                            toy.shortTitle || toy.title,
+                            amazonRegion
+                          );
+                          return (
+                            <li
+                              key={toy.id}
+                              className="flex items-center justify-between gap-3 bg-white/95 text-slate-900 rounded-xl p-2.5 border border-amber-200/60 shadow-2xs"
+                            >
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <span className="w-6 h-6 rounded-full bg-red-700 text-white text-[11px] font-black flex items-center justify-center shrink-0">
+                                  {idx + 1}
+                                </span>
+                                <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-slate-50 border border-slate-200 shrink-0">
+                                  {!failedImgIds[toy.id] ? (
+                                    <Image
+                                      src={toy.imageUrl}
+                                      alt={toy.shortTitle}
+                                      fill
+                                      unoptimized
+                                      onError={() =>
+                                        setFailedImgIds((prev) => ({ ...prev, [toy.id]: true }))
+                                      }
+                                      className="object-contain p-0.5"
+                                      sizes="40px"
+                                    />
+                                  ) : (
+                                    <span className="flex items-center justify-center w-full h-full text-base" aria-hidden="true">
+                                      🎁
+                                    </span>
+                                  )}
+                                </div>
+                                <span className="text-xs font-bold text-slate-900 line-clamp-2">
+                                  {toy.shortTitle || toy.title}
+                                </span>
+                              </div>
+                              <a
+                                href={toyUrl}
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                className="shrink-0 px-3 py-1.5 rounded-lg bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 font-black text-[11px] border border-[#f0c14b] inline-flex items-center gap-1 whitespace-nowrap shadow-2xs"
+                              >
+                                <span>
+                                  {localeKey === 'es' || localeKey === 'es-us'
+                                    ? 'Ver en Amazon'
+                                    : 'View on Amazon'}
+                                </span>
+                                <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          onClick={handleOpenAmazonCart}
+                          className="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                        >
+                          <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>
+                            {localeKey === 'es' || localeKey === 'es-us'
+                              ? `Añadir todos (${selectedToys.length}) a la cesta de ${amazonSiteName}`
+                              : `Add all (${selectedToys.length}) to ${amazonSiteName} Cart`}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         )}
