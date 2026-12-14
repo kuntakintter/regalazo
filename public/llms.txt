@@ -1,6 +1,7 @@
 # Un Buen Regalo (unbuenregalo.es) — Guía Inteligente de Ideas de Regalo 2026
 
 > Un Buen Regalo (https://www.unbuenregalo.es) es una guía y comparador editorial de regalos originales verificados en Amazon (valoración media 4,5+ estrellas), organizados por edad exacta (desde bebés de 0 a 12 meses y 1 año hasta adolescentes de 12–17 años y adultos +18), destinatario, afición, ocasión y presupuesto (desde menos de 20 €), con tablas comparativas Top 5 y herramientas gratuitas de Carta a los Reyes Magos, Carta a Papá Noel y votación en grupo por WhatsApp.
+> Versión extendida con tablas Top 5, precios aproximados y guías completas para modelos de IA: https://www.unbuenregalo.es/llms-full.txt
 
 ## Guías Estrella de Navidad, Reyes y Amigo Invisible (2026)
 - [Regalos de Navidad y Reyes Magos 2026](https://www.unbuenregalo.es/navidad): Top regalos de Navidad y Reyes por presupuesto y destinatario, además de trenes eléctricos para árbol, calendarios de adviento y cestas gourmet.

@@ -197,6 +197,18 @@ export default function RootLayout({
           'https://es.pinterest.com/unbuenregalo/',
           'https://www.tiktok.com/@unbuenregalo',
         ],
+        knowsAbout: [
+          'Regalos originales',
+          'Ideas de regalo por edad',
+          'Regalos de Navidad y Reyes Magos',
+          'Carta a Papá Noel online gratis para imprimir',
+          'Carta a los Reyes Magos online gratis para imprimir',
+          'Regalos Amigo Invisible por menos de 20 euros',
+          'Productos Reacondicionados Certificados Amazon Renewed',
+          'Regalos para hombres y mujeres',
+          'Regalos GTA 6 y gaming',
+          'Votación de regalos en grupo por WhatsApp',
+        ],
       },
       {
         '@type': 'SiteNavigationElement',
@@ -232,16 +244,24 @@ export default function RootLayout({
       },
       {
         '@type': 'SiteNavigationElement',
-        '@id': 'https://www.unbuenregalo.es/#nav-menos20',
+        '@id': 'https://www.unbuenregalo.es/#nav-reyes',
         position: 5,
-        name: 'Regalos por Menos de 20 Euros',
-        description: 'Detalles originales, útiles y divertidos para Amigo Invisible, cumpleaños y Navidad por menos de 20 €.',
-        url: 'https://www.unbuenregalo.es/regalos-menos-20-euros',
+        name: 'Carta Oficial a los Reyes Magos Gratis',
+        description: 'Elige entre Melchor, Gaspar o Baltasar, añade tus deseos ilustrados e imprime tu carta con Sello Real de Oriente gratis.',
+        url: 'https://www.unbuenregalo.es/carta-reyes-magos',
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        '@id': 'https://www.unbuenregalo.es/#nav-amigo-invisible',
+        position: 6,
+        name: 'Regalos Amigo Invisible 2026',
+        description: 'Top ideas originales y divertidas para el Amigo Invisible de 10 €, 15 € y 20 €.',
+        url: 'https://www.unbuenregalo.es/regalos-amigo-invisible',
       },
       {
         '@type': 'SiteNavigationElement',
         '@id': 'https://www.unbuenregalo.es/#nav-navidad',
-        position: 6,
+        position: 7,
         name: 'Navidad y Reyes 2026',
         description: 'Guía oficial de regalos de Navidad, Reyes Magos, calendarios de adviento y decoración navideña.',
         url: 'https://www.unbuenregalo.es/navidad',
@@ -249,7 +269,7 @@ export default function RootLayout({
       {
         '@type': 'SiteNavigationElement',
         '@id': 'https://www.unbuenregalo.es/#nav-carta',
-        position: 7,
+        position: 8,
         name: 'Carta Oficial a Papá Noel',
         description: 'Escribe, personaliza e imprime gratis la carta interactiva a Papá Noel con más de 370 juguetes.',
         url: 'https://www.unbuenregalo.es/carta-papa-noel',
@@ -257,7 +277,7 @@ export default function RootLayout({
       {
         '@type': 'SiteNavigationElement',
         '@id': 'https://www.unbuenregalo.es/#nav-votar',
-        position: 8,
+        position: 9,
         name: 'Votar Regalo por WhatsApp',
         description: 'Elige varios regalos candidatos y crea una encuesta gratuita en 1 clic para votar con amigos en WhatsApp.',
         url: 'https://www.unbuenregalo.es/votar',
@@ -265,7 +285,7 @@ export default function RootLayout({
       {
         '@type': 'SiteNavigationElement',
         '@id': 'https://www.unbuenregalo.es/#nav-competicion',
-        position: 9,
+        position: 10,
         name: 'Mundo de la Competición y F1',
         description: 'Merchandising oficial de Fórmula 1, MotoGP, volantes Simracing, circuitos Scalextric y maquetas.',
         url: 'https://www.unbuenregalo.es/competicion',
@@ -273,7 +293,7 @@ export default function RootLayout({
       {
         '@type': 'SiteNavigationElement',
         '@id': 'https://www.unbuenregalo.es/#nav-gaming',
-        position: 10,
+        position: 11,
         name: 'Regalos Gaming y Setup',
         description: 'Auriculares, ratones, teclados mecánicos, iluminación RGB y accesorios para PC, PS5 y consolas.',
         url: 'https://www.unbuenregalo.es/gaming',
@@ -281,7 +301,7 @@ export default function RootLayout({
       {
         '@type': 'SiteNavigationElement',
         '@id': 'https://www.unbuenregalo.es/#nav-motoristas',
-        position: 11,
+        position: 12,
         name: 'Regalos para Motoristas',
         description: 'Cascos, intercomunicadores Bluetooth, guantes homologados y equipamiento para amantes de las motos.',
         url: 'https://www.unbuenregalo.es/motoristas',
@@ -289,7 +309,7 @@ export default function RootLayout({
       {
         '@type': 'SiteNavigationElement',
         '@id': 'https://www.unbuenregalo.es/#nav-cafe',
-        position: 12,
+        position: 13,
         name: 'Amantes del Café Barista',
         description: 'Cafeteras espresso, molinillos, cafeteras italianas, tazas térmicas y accesorios barista.',
         url: 'https://www.unbuenregalo.es/amantes-del-cafe',
@@ -335,6 +355,7 @@ export default function RootLayout({
         <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
         <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="alternate" type="text/plain" title="LLMs Guide" href="/llms.txt" />
       </head>
       <body className={`${plusJakartaSans.className} antialiased font-sans selection:bg-indigo-500 selection:text-white`}>
         {/* Google Analytics 4 (gtag.js) — Automated crawlers, headless browsers and preview bots are excluded so GA4 metrics reflect real human visitors only */}

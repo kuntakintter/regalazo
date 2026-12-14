@@ -99,6 +99,40 @@ export default function CartaReyesMagosLayout({
     ],
   };
 
+  const jsonLdHowTo = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'Cómo hacer e imprimir la Carta a los Reyes Magos online gratis en 3 pasos',
+    description:
+      'Crea, personaliza con Melchor, Gaspar o Baltasar e imprime en A4 la carta oficial a los Reyes Magos con Sello Real de Oriente en menos de 1 minuto y sin registro.',
+    totalTime: 'PT1M',
+    estimatedCost: {
+      '@type': 'MonetaryAmount',
+      currency: 'EUR',
+      value: '0',
+    },
+    step: [
+      {
+        '@type': 'HowToStep',
+        position: 1,
+        name: 'Elige a tu Rey Mago favorito y personaliza la carta',
+        text: 'Escribe el nombre, edad y ciudad del niño o niña, selecciona si va dirigida a Melchor, Gaspar o Baltasar y vota en el ranking en directo.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 2,
+        name: 'Añade todos los deseos del catálogo ilustrado',
+        text: 'Explora más de 370 juguetes y regalos filtrados por edad (0-3, 4-6, 7-9, 10-12 y +13 años) y pulsa para añadirlos con foto a la carta sin precios visibles.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 3,
+        name: 'Envía a Oriente e imprime gratis con Sello Real',
+        text: 'Pulsa Enviar carta para recibir la carta oficial con Sello Real de Oriente y bordes de correo aéreo lista para imprimir en casa o compartir por WhatsApp.',
+      },
+    ],
+  };
+
   return (
     <>
       <script
@@ -108,6 +142,10 @@ export default function CartaReyesMagosLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHowTo) }}
       />
       {children}
     </>

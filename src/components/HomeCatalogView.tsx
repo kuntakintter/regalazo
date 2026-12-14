@@ -24,6 +24,7 @@ import FilterBar from '@/components/FilterBar';
 import ProductCard from '@/components/ProductCard';
 import LiveAmazonProductCard from '@/components/LiveAmazonProductCard';
 import GiftWizard from '@/components/GiftWizard';
+import GeoTop5Summary from '@/components/GeoTop5Summary';
 import SeoFaq from '@/components/SeoFaq';
 import SocialShareWidget from '@/components/SocialShareWidget';
 import ThemeAtmosphere from '@/components/ThemeAtmosphere';
@@ -1627,6 +1628,18 @@ export function HomeCatalogView({
             )}
           </div>
         )}
+
+        {/* GEO TOP 5 ORIGINAL GIFTS SUMMARY FOR AI ENGINES (ChatGPT, Gemini, AI Overviews) */}
+        <GeoTop5Summary
+          products={ALL_SITE_PRODUCTS}
+          profileLabel={isEs ? 'regalar en 2026' : 'Original Gift Ideas'}
+          customHeading={
+            isEs
+              ? 'Top 5 mejores regalos originales recomendados en 2026'
+              : undefined
+          }
+          esPreposition="para"
+        />
 
         {/* SEO CONTENT & INTERNAL DISCOVERY HUB SECTION */}
         <section className="rounded-3xl p-6 sm:p-10 mb-12 border border-slate-200 bg-white text-slate-800 shadow-xs space-y-8">

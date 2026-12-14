@@ -149,6 +149,40 @@ export default function CartaPapaNoelLayout({
     ],
   };
 
+  const jsonLdHowTo = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'Cómo escribir e imprimir la Carta a Papá Noel online gratis en 3 pasos',
+    description:
+      'Crea, personaliza para cualquier edad e imprime en A4 la carta oficial a Papá Noel con Sello del Polo Norte en menos de 1 minuto y sin registro.',
+    totalTime: 'PT1M',
+    estimatedCost: {
+      '@type': 'MonetaryAmount',
+      currency: 'EUR',
+      value: '0',
+    },
+    step: [
+      {
+        '@type': 'HowToStep',
+        position: 1,
+        name: 'Escribe tu nombre, edad y ciudad en el papel navideño',
+        text: 'Personaliza el encabezamiento de la carta a Papá Noel y selecciona cómo te has portado este año directamente sin registrarte.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 2,
+        name: 'Elige tus deseos ilustrados del catálogo por edades',
+        text: 'Añade todos los juguetes y regalos que quieras con foto real (0-3, 4-6, 7-9, 10-12 y +13 años) sin mostrar precios para mantener la magia infantil.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 3,
+        name: 'Envía al Polo Norte e imprime gratis con sello oficial',
+        text: 'Pulsa Enviar para recibir tu carta oficial con Papá Noel, Rodolfo y el Sello del Polo Norte lista para imprimir o compartir por WhatsApp.',
+      },
+    ],
+  };
+
   return (
     <>
       <script
@@ -162,6 +196,10 @@ export default function CartaPapaNoelLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumbs) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHowTo) }}
       />
       {children}
     </>

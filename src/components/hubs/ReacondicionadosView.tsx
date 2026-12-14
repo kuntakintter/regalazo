@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import GeoTop5Summary from '@/components/GeoTop5Summary';
 import SeoFaq from '@/components/SeoFaq';
 import {
   REACONDICIONADOS_PRODUCTS,
@@ -1177,6 +1178,46 @@ export default function ReacondicionadosView({
 
       {/* 2. MAIN WORKSPACE */}
       <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-8">
+        {/* GEO TOP 5 SUMMARY TABLE FOR AI ENGINES (ChatGPT / Gemini / Perplexity) */}
+        <GeoTop5Summary
+          products={REACONDICIONADOS_PRODUCTS.map((r): Product => ({
+            id: r.id,
+            asin: r.asin,
+            title: isEs ? r.title : translateConditionText(r.title, false),
+            slug: r.id,
+            priceText: r.priceText,
+            priceRange:
+              r.priceNumeric < 20
+                ? '<20'
+                : r.priceNumeric <= 50
+                ? '20-50'
+                : r.priceNumeric <= 100
+                ? '50-100'
+                : '>100',
+            rating: r.rating,
+            reviewsCount: r.reviewsCount,
+            badge: r.savingsText || (r.discountPercent ? `-${r.discountPercent}%` : ''),
+            category: 'Reacondicionados',
+            subcategory: r.categoryLabel,
+            imageUrl: r.imageUrl,
+            images: [r.imageUrl],
+            description: r.description,
+            pros: r.pros,
+            idealFor: `${r.savingsText ? `${r.savingsText} · ` : r.discountPercent ? `-${r.discountPercent}% · ` : ''}${r.conditionGrade} · 1 año de Garantía Oficial Amazon Renewed`,
+            searchQuery: r.title,
+            gender: 'unisex',
+            ageRange: '+18',
+            style: 'tech',
+          }))}
+          profileLabel={isEs ? 'productos reacondicionados de Amazon' : 'Certified Amazon Renewed Tech'}
+          customHeading={
+            isEs
+              ? 'Top 5 mejores productos reacondicionados de Amazon en 2026'
+              : 'Top 5 Best Certified Amazon Renewed Deals in 2026'
+          }
+          esPreposition="en"
+        />
+
         {/* COMPRAR POR CATEGORÍA — GLAMOROUS AMAZON SEGUNDA MANO PASTEL CIRCLES */}
         <section
           aria-label={isEs ? 'Comprar por categoría' : 'Shop by category'}
