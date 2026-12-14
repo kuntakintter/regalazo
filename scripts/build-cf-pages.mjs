@@ -205,6 +205,7 @@ try {
       'https://www.unbuenregalo.es/reacondicionados',
       'https://www.unbuenregalo.es/en/refurbished',
       'https://www.unbuenregalo.es/regalos-amigo-invisible',
+      'https://www.unbuenregalo.es/regalos-ultimo-minuto',
       'https://www.unbuenregalo.es/regalos-menos-20-euros',
       'https://www.unbuenregalo.es/regalos-para-los-que-tienen-de-todo',
       'https://www.unbuenregalo.es/navidad',

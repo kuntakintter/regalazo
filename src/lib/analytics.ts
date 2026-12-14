@@ -50,3 +50,29 @@ export function trackAffiliateClick(data: {
     });
   }
 }
+
+export function trackBountyClick(data: {
+  bountyId: string;
+  bountyTitle: string;
+  region: 'es' | 'intl';
+  placement: string;
+  destinationUrl: string;
+}) {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', 'amazon_bounty_click', {
+      bounty_id: data.bountyId,
+      bounty_title: data.bountyTitle,
+      region: data.region,
+      placement: data.placement,
+      destination_url: data.destinationUrl,
+    });
+    window.gtag('event', 'affiliate_click', {
+      product_id: `bounty-${data.bountyId}`,
+      product_title: data.bountyTitle,
+      category: 'amazon_bounty',
+      price_text: '0 € (Prueba gratis)',
+      destination_url: data.destinationUrl,
+      placement: data.placement,
+    });
+  }
+}

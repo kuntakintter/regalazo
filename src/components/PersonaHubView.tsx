@@ -7,6 +7,8 @@ import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
 import TopPodium from '@/components/TopPodium';
 import GeoTop5Summary from '@/components/GeoTop5Summary';
+import AmazonPrimeStrip from '@/components/AmazonPrimeStrip';
+import ContextualBountyBanner, { ContextualBountyVariant } from '@/components/ContextualBountyBanner';
 import SeoFaq from '@/components/SeoFaq';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import { Product } from '@/data/products';
@@ -454,6 +456,7 @@ export default function PersonaHubView({
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
       />
+      <AmazonPrimeStrip placement={`persona_top_strip_${personaKey}`} />
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-6 w-full">
         {/* Breadcrumb */}
@@ -674,6 +677,18 @@ export default function PersonaHubView({
             </button>
           </div>
         )}
+
+        {/* CONTEXTUAL AMAZON BOUNTY */}
+        <ContextualBountyBanner
+          variant={
+            (personaKey === 'novio' || personaKey === 'novia'
+              ? 'wedding'
+              : personaKey === 'under20'
+              ? 'office'
+              : 'adults') as ContextualBountyVariant
+          }
+          placement={`persona_hub_${hubSlug}`}
+        />
 
         {/* EDITORIAL BUYING GUIDE */}
         <section className="bg-white rounded-3xl p-6 sm:p-10 mb-10 border border-slate-200 shadow-xs space-y-6">

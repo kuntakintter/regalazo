@@ -11,6 +11,8 @@ import AmazonGridDiscoveryCard from '@/components/AmazonGridDiscoveryCard';
 import ThemeAtmosphere from '@/components/ThemeAtmosphere';
 import TopPodium from '@/components/TopPodium';
 import GeoTop5Summary from '@/components/GeoTop5Summary';
+import AmazonPrimeStrip from '@/components/AmazonPrimeStrip';
+import AmazonBountiesSection from '@/components/AmazonBountiesSection';
 import ChristmasCountdown from '@/components/ChristmasCountdown';
 import SeoFaq from '@/components/SeoFaq';
 import {
@@ -337,6 +339,7 @@ export default function NavidadView({
 
       <ThemeAtmosphere />
       <Header currentTheme="classic" />
+      <AmazonPrimeStrip placement="navidad_top_strip" />
 
       {/* Breadcrumb */}
       <nav
@@ -618,6 +621,9 @@ export default function NavidadView({
             selectedPrice={selectedPrice}
           />
         </div>
+
+        {/* AMAZON LAST-MINUTE FREE TRIALS FOR CHRISTMAS */}
+        <AmazonBountiesSection compact placement="navidad_bounties_section" />
 
         {/* EDITORIAL BUYING GUIDE */}
         <section className="rounded-3xl p-6 sm:p-10 mb-12 border border-slate-200 bg-white text-slate-800 shadow-xs">

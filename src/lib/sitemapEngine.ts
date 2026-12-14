@@ -313,6 +313,16 @@ export function getAllCanonicalRouteSpecs(): CanonicalRouteSpec[] {
       esOnly: true,
     },
     {
+      id: 'hub:regalos-ultimo-minuto',
+      baseEsPath: '/regalos-ultimo-minuto',
+      category: 'ocasiones',
+      priority: 0.94,
+      changefreq: 'daily',
+      kind: 'hub',
+      slug: 'regalos-ultimo-minuto',
+      esOnly: true,
+    },
+    {
       id: 'hub:sobre-nosotros',
       baseEsPath: '/sobre-nosotros',
       category: 'ocasiones',

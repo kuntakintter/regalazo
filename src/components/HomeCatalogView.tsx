@@ -25,6 +25,8 @@ import ProductCard from '@/components/ProductCard';
 import LiveAmazonProductCard from '@/components/LiveAmazonProductCard';
 import GiftWizard from '@/components/GiftWizard';
 import GeoTop5Summary from '@/components/GeoTop5Summary';
+import AmazonPrimeStrip from '@/components/AmazonPrimeStrip';
+import AmazonBountiesSection from '@/components/AmazonBountiesSection';
 import SeoFaq from '@/components/SeoFaq';
 import SocialShareWidget from '@/components/SocialShareWidget';
 import ThemeAtmosphere from '@/components/ThemeAtmosphere';
@@ -924,6 +926,7 @@ export function HomeCatalogView({
         searchQuery={searchQuery}
         onSearchChange={handleSearchChange}
       />
+      <AmazonPrimeStrip placement="home_top_strip" />
 
       <main className="flex-1 max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 w-full z-10">
         {/* V3 VIBRANT 3-CARD EDITORIAL HERO SHOWCASE (Native smooth rounded-2xl overflow-hidden) */}
@@ -1628,6 +1631,9 @@ export function HomeCatalogView({
             )}
           </div>
         )}
+
+        {/* AMAZON SUBSCRIPTIONS & INSTANT FREE TRIALS (Audible, Prime, Kindle, Music) */}
+        <AmazonBountiesSection placement="home_bounties_section" />
 
         {/* GEO TOP 5 ORIGINAL GIFTS SUMMARY FOR AI ENGINES (ChatGPT, Gemini, AI Overviews) */}
         <GeoTop5Summary

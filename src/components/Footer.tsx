@@ -97,6 +97,7 @@ export default function Footer({ currentTheme }: FooterProps) {
               <li><Link href={localePath('/carta-papa-noel')} className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-amber-300' : 'text-amber-800'}`}>🎅 {hubLabel('carta-papa-noel')}</Link></li>
               <li><Link href="/carta-reyes-magos" className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-amber-300' : 'text-indigo-800'}`}>👑 Carta a los Reyes Magos</Link></li>
               <li><Link href="/regalos-amigo-invisible" className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-emerald-300' : 'text-emerald-800'}`}>🎁 Regalos Amigo Invisible</Link></li>
+              <li><Link href="/regalos-ultimo-minuto" className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-amber-300' : 'text-amber-800'}`}>⚡ Regalos de Último Minuto</Link></li>
               <li><Link href="/regalos-para-padres" className="inline-block py-0.5 hover:underline font-semibold">👨 Regalos para Padres</Link></li>
               <li><Link href="/regalos-para-madres" className="inline-block py-0.5 hover:underline font-semibold">👩 Regalos para Madres</Link></li>
               <li><Link href="/regalos-para-abuelos" className="inline-block py-0.5 hover:underline font-semibold">👴 Regalos para Abuelos</Link></li>

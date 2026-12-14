@@ -201,6 +201,7 @@ export default function RootLayout({
           'Regalos originales',
           'Ideas de regalo por edad',
           'Regalos de Navidad y Reyes Magos',
+          'Regalos de último minuto y suscripciones digitales al instante',
           'Carta a Papá Noel online gratis para imprimir',
           'Carta a los Reyes Magos online gratis para imprimir',
           'Regalos Amigo Invisible por menos de 20 euros',
@@ -257,6 +258,14 @@ export default function RootLayout({
         name: 'Regalos Amigo Invisible 2026',
         description: 'Top ideas originales y divertidas para el Amigo Invisible de 10 €, 15 € y 20 €.',
         url: 'https://www.unbuenregalo.es/regalos-amigo-invisible',
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        '@id': 'https://www.unbuenregalo.es/#nav-ultimo-minuto',
+        position: 7,
+        name: 'Regalos de Último Minuto 2026',
+        description: 'Ideas de entrega instantánea con pruebas gratis de Amazon (Audible, Prime, Kindle Unlimited, Music) y envío en 24 h.',
+        url: 'https://www.unbuenregalo.es/regalos-ultimo-minuto',
       },
       {
         '@type': 'SiteNavigationElement',

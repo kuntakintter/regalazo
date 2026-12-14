@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
 import TopPodium from '@/components/TopPodium';
 import GeoTop5Summary from '@/components/GeoTop5Summary';
+import ContextualBountyBanner from '@/components/ContextualBountyBanner';
 import SeoFaq from '@/components/SeoFaq';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import { parsePrice } from '@/lib/amazon';
@@ -232,6 +233,16 @@ export default function GoldenGiftLandingView({ slug }: { slug: GoldenLandingSlu
             </span>
           </div>
         )}
+
+        {/* Contextual Amazon Bounty Banner */}
+        <ContextualBountyBanner
+          variant={
+            slug === 'regalos-amigo-invisible' || slug === 'regalos-para-amigos'
+              ? 'office'
+              : 'adults'
+          }
+          placement={`golden_landing_${slug}`}
+        />
 
         {/* Group Voting Banner */}
         <section className="mb-10 rounded-2xl bg-[#131921] text-white px-5 py-5 sm:px-7 sm:py-6 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

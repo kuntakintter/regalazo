@@ -11,6 +11,7 @@ import AmazonGridDiscoveryCard from '@/components/AmazonGridDiscoveryCard';
 import ThemeAtmosphere from '@/components/ThemeAtmosphere';
 import TopPodium from '@/components/TopPodium';
 import GeoTop5Summary from '@/components/GeoTop5Summary';
+import ContextualBountyBanner, { ContextualBountyVariant } from '@/components/ContextualBountyBanner';
 import AgeStageInterlinking from '@/components/AgeStageInterlinking';
 import ExpertBuyerTips from '@/components/ExpertBuyerTips';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
@@ -317,6 +318,27 @@ export default function AgeLandingView({
             initialQuery={liveSearchInitial}
           />
         </section>
+
+        {/* CONTEXTUAL AMAZON BOUNTY BY AGE STAGE */}
+        {(() => {
+          const ageId = routeMeta.ageId;
+          let bountyVariant: ContextualBountyVariant | null = null;
+          if (ageId === '0-12m' || ageId === '1-3' || ageId === 'reveal') {
+            bountyVariant = 'baby';
+          } else if (ageId === '10-12' || ageId === '13-15') {
+            bountyVariant = 'teen';
+          } else if (ageId === '16-18') {
+            bountyVariant = 'student';
+          } else if (ageId === '+18') {
+            bountyVariant = 'adults';
+          }
+          return bountyVariant ? (
+            <ContextualBountyBanner
+              variant={bountyVariant}
+              placement={`age_landing_${ageSlug}`}
+            />
+          ) : null;
+        })()}
 
         {/* EXPERT EDITORIAL BUYER'S GUIDE */}
         <ExpertBuyerTips ageTitle={meta.h1} localeKey={localeKey} />
