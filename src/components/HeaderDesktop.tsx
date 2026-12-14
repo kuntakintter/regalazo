@@ -329,6 +329,20 @@ export default function HeaderDesktop({
       <nav aria-label={ui.navMenu} className="bg-[#232f3e] text-white border-t border-white/10">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-1 xl:gap-2 py-1.5 text-[13px]">
+            {/* 0. SUSCRIPCIONES GRATIS / ÚLTIMO MINUTO */}
+            <Link
+              href="/regalos-ultimo-minuto"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13px] font-bold bg-sky-400/15 border border-sky-400/45 text-sky-200 hover:bg-sky-400/25 hover:text-white transition-colors whitespace-nowrap shrink-0"
+              title={
+                localeKey === 'es' || localeKey === 'es-us'
+                  ? 'Suscripciones Gratis de Amazon (Audible, Prime, Kindle, Music) y Regalos de Último Minuto'
+                  : 'Free Amazon Subscriptions & Instant Last-Minute Gifts'
+              }
+            >
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-sky-300 animate-pulse" aria-hidden="true" />
+              <span>{localeKey === 'es' || localeKey === 'es-us' ? 'Suscripciones Gratis' : 'Free Trials'}</span>
+            </Link>
+
             {/* Dropdown Edades */}
             <div ref={agesDropdownRef} className="relative shrink-0">
               <button

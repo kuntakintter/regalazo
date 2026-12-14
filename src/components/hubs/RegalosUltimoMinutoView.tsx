@@ -7,14 +7,15 @@ import {
   Clock,
   ArrowRight,
   CheckCircle2,
+  ShieldCheck,
   Truck,
   Gift,
+  Award,
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
 import SeoFaq from '@/components/SeoFaq';
-import AmazonPrimeStrip from '@/components/AmazonPrimeStrip';
 import AmazonBountiesSection from '@/components/AmazonBountiesSection';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import { selectTopGifts } from '@/lib/giftRanking';
@@ -43,54 +44,54 @@ const PROFILE_TABS: Array<{
     label: 'Lectores y podcasts',
     primaryId: 'audible',
     secondaryId: 'kindle',
-    headline: 'Audible (30 días gratis · 3 meses si eres Prime) + Kindle Unlimited',
+    headline: 'Audible (30 días gratis · 3 meses con Prime)',
     summary:
-      'Acceso inmediato a más de 90.000 audiolibros, podcasts exclusivos y más de 1 millón de eBooks desde cualquier móvil, tablet o Kindle.',
+      'Acceso inmediato a más de 90.000 audiolibros narrados y podcasts exclusivos. Combínalo con Kindle Unlimited (+1M eBooks).',
   },
   {
     key: 'envio',
-    label: 'Necesito envío mañana',
+    label: 'Envío para mañana',
     primaryId: 'prime',
     secondaryId: 'audible',
-    headline: 'Amazon Prime (30 días gratis con envío en 1 día)',
+    headline: 'Amazon Prime · 30 días gratis con envío 24 h',
     summary:
-      'Pide hoy cualquier regalo de nuestro catálogo físico y recíbelo mañana mismo sin gastos de envío, además de incluir Prime Video.',
+      'Pide hoy cualquier regalo físico de Navidad o Reyes y recíbelo mañana mismo sin gastos de envío, más Prime Video incluido.',
   },
   {
     key: 'jovenes',
-    label: 'Jóvenes y universitarios',
+    label: 'Jóvenes 18–24',
     primaryId: 'student',
     secondaryId: 'music',
-    headline: 'Prime Student (90 días gratis) + Amazon Music Unlimited HD',
+    headline: 'Prime Student · 90 días gratis + 50% descuento',
     summary:
-      'Tres meses sin coste para universitarios y jóvenes de 18 a 24 años (con 50% de descuento después) más 100 millones de canciones sin anuncios.',
+      'Tres meses completos sin coste para universitarios y jóvenes, además de 100 millones de canciones sin anuncios con Music Unlimited.',
   },
   {
     key: 'parejas',
     label: 'Parejas y bodas',
     primaryId: 'wedding',
     secondaryId: 'audible',
-    headline: 'Lista de Bodas de Amazon (100% gratis) + Escapadas Smartbox',
+    headline: 'Lista de Bodas Amazon (100% gratis)',
     summary:
-      'Organiza los regalos en pareja sin duplicados con un enlace fácil de compartir, o sorprende hoy mismo con una caja experiencia imprimible.',
+      'Organizad los regalos de boda, compromiso o mudanza en un enlace único para invitados sin duplicados y con regalos en grupo.',
   },
   {
     key: 'bebes',
-    label: 'Futuros papás y bebés',
+    label: 'Futuros papás',
     primaryId: 'babyRegistry',
     secondaryId: 'prime',
-    headline: 'Lista de Nacimiento de Amazon (Gratis + hasta 15% dto. bienvenida)',
+    headline: 'Lista de Nacimiento Amazon (+15% dto. bienvenida)',
     summary:
-      'Comparte la lista del bebé con familiares y amigos para evitar duplicados y aprovecha el descuento de bienvenida de Amazon.',
+      'Reúne todos los esenciales del bebé en una lista compartible por WhatsApp y desbloquea hasta un 15% de descuento de bienvenida.',
   },
   {
     key: 'cine',
-    label: 'Cine, series y sofá',
-    primaryId: 'primeVideo',
-    secondaryId: 'channels',
-    headline: 'Prime Video (30 días gratis) + Prime Video Channels (MGM+, MUBI…)',
+    label: 'Cine y series',
+    primaryId: 'channels',
+    secondaryId: 'primeVideo',
+    headline: 'Prime Video + Canales Extra (MGM+, MUBI…)',
     summary:
-      'Estrenos, cine de autor, clásicos y series familiares al instante en cualquier Smart TV sin permanencia.',
+      'Cine de autor, estrenos y programación familiar en Smart TV al instante con pruebas gratuitas independientes por canal.',
   },
 ];
 
@@ -98,7 +99,7 @@ const LAST_MINUTE_FAQS = [
   {
     question: '¿Qué puedo regalar hoy mismo si no me da tiempo a esperar un envío?',
     answer:
-      'Las mejores opciones con entrega instantánea en 2026 son las suscripciones digitales con prueba gratuita de Amazon (Audible para audiolibros, Kindle Unlimited para eBooks, Amazon Music Unlimited para música HD y Prime Video Channels para cine), además de las cajas de experiencia Smartbox con bono imprimible al instante.',
+      'Las mejores opciones con entrega instantánea en 2026 son las suscripciones digitales con prueba gratuita oficial de Amazon (Audible para audiolibros, Kindle Unlimited para eBooks, Amazon Music Unlimited para música HD y Prime Video Channels para cine), además de las cajas de experiencia Smartbox con bono imprimible al instante.',
   },
   {
     question: '¿Puedo recibir un regalo físico para mañana en Navidad o Reyes?',
@@ -117,6 +118,14 @@ const LAST_MINUTE_FAQS = [
   },
 ];
 
+const RANK_BADGE_STYLES = [
+  'bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 shadow-amber-500/30',
+  'bg-gradient-to-br from-sky-400 to-sky-600 text-white shadow-sky-500/30',
+  'bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-indigo-500/30',
+  'bg-gradient-to-br from-emerald-400 to-emerald-600 text-slate-950 shadow-emerald-500/30',
+  'bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white shadow-purple-500/30',
+];
+
 export default function RegalosUltimoMinutoView() {
   const { amazonRegion } = useActiveLocale();
   const [activeProfile, setActiveProfile] = useState<QuickProfileKey>('lectores');
@@ -126,7 +135,6 @@ export default function RegalosUltimoMinutoView() {
     [activeProfile]
   );
 
-  // Instant-print experiences (Smartbox / Wonderbox) + fast-ship top-rated Prime gifts
   const fastShipGifts = useMemo(() => {
     const experiences = ALL_SITE_PRODUCTS.filter((p) => {
       const hay = `${p.title} ${p.description} ${p.category} ${p.subcategory}`.toLowerCase();
@@ -170,167 +178,263 @@ export default function RegalosUltimoMinutoView() {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Regalos de Último Minuto',
+        name: 'Suscripciones Gratis y Regalos de Último Minuto',
         item: 'https://www.unbuenregalo.es/regalos-ultimo-minuto',
       },
     ],
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f1f3f6] text-slate-900 overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#f4f6f9] text-slate-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       <Header currentTheme="classic" />
-      <AmazonPrimeStrip placement="ultimo_minuto_top_strip" showLastMinuteLink={false} />
 
-      <main className="flex-1 max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 w-full">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-600 mb-4">
-          <Link href="/" className="hover:text-[#007185] font-medium py-1">
-            Inicio
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-          <span className="font-bold text-slate-900">Regalos de Último Minuto 2026</span>
-        </nav>
+      {/* 1. FULL-BLEED CINEMATIC EDITORIAL HERO (Matching Reacondicionados flagship width & energy) */}
+      <section className="relative w-full bg-gradient-to-br from-[#0b1220] via-[#131d33] to-[#1e1b4b] text-white border-b-4 border-[#febd69] overflow-hidden">
+        {/* Ambient radial depth lights */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sky-500/15 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-10 w-[28rem] h-[28rem] rounded-full bg-amber-400/15 blur-3xl"
+        />
 
-        {/* Hero + Interactive Profile Recommender */}
-        <section className="rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-[#131921] via-[#1e293b] to-[#312e81] text-white p-5 sm:p-8 shadow-md mb-6">
-          <div className="max-w-4xl space-y-3.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold uppercase tracking-wider">
-              <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Entrega hoy mismo · Sin esperar paquetes</span>
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12 relative z-10">
+          {/* Breadcrumb inside dark hero */}
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs text-sky-200/90 mb-5 flex-nowrap overflow-x-auto whitespace-nowrap"
+          >
+            <Link href="/" className="hover:text-white transition-colors font-medium">
+              Inicio
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-sky-400/70" aria-hidden="true" />
+            <span className="text-[#ffd814] font-bold">
+              Suscripciones Gratis y Regalos de Último Minuto
             </span>
+          </nav>
 
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-              Regalos de Último Minuto 2026: Ideas al Instante y Envío en 24 h
-            </h1>
+          {/* 12-Col Split Hero: Left Copy + Selector | Right Live Visual Spotlight Card */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+            {/* LEFT 7 COLS */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffd814] text-slate-950 font-black text-[11px] uppercase tracking-wider shadow-md">
+                  <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>ENTREGA HOY MISMO · 0 € INICIAL</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-200 font-bold text-[11px]">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                  <span>Enlaces oficiales Amazon · Sin permanencia</span>
+                </span>
+              </div>
 
-            <p className="text-xs sm:text-base text-slate-200 leading-relaxed max-w-3xl">
-              ¿Necesitas un regalo hoy para Navidad, Reyes, Amigo Invisible o un cumpleaños? Aquí tienes las mejores suscripciones digitales con prueba gratis inmediata (Audible, Prime, Kindle Unlimited, Music Unlimited, Prime Student y Prime Video Channels), listas gratuitas y cajas experiencia listas al momento.
-            </p>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08]">
+                Suscripciones Gratis y{' '}
+                <span className="bg-gradient-to-r from-[#ffd814] via-amber-200 to-sky-300 bg-clip-text text-transparent">
+                  Regalos de Último Minuto
+                </span>{' '}
+                al Instante
+              </h1>
 
-            {/* Profile Filter Pills */}
-            <div className="pt-2 space-y-2">
-              <p className="text-xs font-bold text-slate-300">
-                Elige el perfil de la persona y te decimos la mejor opción al instante:
+              <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+                ¿Sin tiempo para esperar un paquete en Navidad, Reyes o un cumpleaños? Activa hoy gratis{' '}
+                <strong className="text-white">Audible, Amazon Prime 24 h, Kindle Unlimited, Music Unlimited o Prime Student</strong>,
+                o crea gratis tu Lista de Bodas o Nacimiento sin compromiso.
               </p>
-              <div className="flex flex-wrap gap-2">
-                {PROFILE_TABS.map((tab) => {
-                  const isActive = tab.key === activeProfile;
-                  return (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      onClick={() => setActiveProfile(tab.key)}
-                      className={`px-3.5 py-2 rounded-full text-xs font-black transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-[#ffd814] text-slate-950 shadow-sm'
-                          : 'bg-white/10 hover:bg-white/20 text-white border border-white/15'
-                      }`}
+
+              {/* 3 Compact Trust Counters */}
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-xl">
+                <div className="rounded-2xl bg-white/8 border border-white/12 px-3.5 py-2.5 backdrop-blur-xs">
+                  <div className="text-lg sm:text-xl font-black text-[#ffd814]">0 €</div>
+                  <div className="text-[11px] text-slate-300 font-medium leading-tight">
+                    Prueba oficial 30–90 días
+                  </div>
+                </div>
+                <div className="rounded-2xl bg-white/8 border border-white/12 px-3.5 py-2.5 backdrop-blur-xs">
+                  <div className="text-lg sm:text-xl font-black text-sky-300">30 seg</div>
+                  <div className="text-[11px] text-slate-300 font-medium leading-tight">
+                    Activación instantánea hoy
+                  </div>
+                </div>
+                <div className="rounded-2xl bg-white/8 border border-white/12 px-3.5 py-2.5 backdrop-blur-xs">
+                  <div className="text-lg sm:text-xl font-black text-emerald-300">1 clic</div>
+                  <div className="text-[11px] text-slate-300 font-medium leading-tight">
+                    Cancela sin permanencia
+                  </div>
+                </div>
+              </div>
+
+              {/* Interactive Profile Selector */}
+              <div className="pt-1 space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-sky-200/90">
+                  ¿Para quién buscas regalo hoy? Elige un perfil:
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {PROFILE_TABS.map((tab) => {
+                    const isActive = tab.key === activeProfile;
+                    return (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        onClick={() => setActiveProfile(tab.key)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                          isActive
+                            ? 'bg-[#ffd814] text-slate-950 shadow-lg shadow-amber-500/25 scale-[1.02]'
+                            : 'bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT 5 COLS: LUXURY LIVE SPOTLIGHT CARD WITH STUDIO COVER PHOTO */}
+            <div className="lg:col-span-5">
+              <div className="rounded-3xl overflow-hidden bg-slate-900/90 border border-white/15 shadow-2xl shadow-black/50 backdrop-blur-md">
+                {/* Spotlight Visual Cover */}
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
+                  <img
+                    src={primaryBounty.imageUrl}
+                    alt={primaryBounty.titleEs}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/25 to-slate-950/40" />
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffd814] text-slate-950 text-[11px] font-black uppercase tracking-wide shadow-md">
+                      <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Ideal para «{currentProfile.label}»</span>
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-slate-950/75 border border-white/15 text-emerald-300 text-[11px] font-black">
+                      {primaryBounty.pillTagEs}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Spotlight Body */}
+                <div className="p-5 sm:p-6 space-y-4">
+                  <div>
+                    <h2 className="text-lg sm:text-xl font-black text-white leading-snug">
+                      {currentProfile.headline}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                      {currentProfile.summary}
+                    </p>
+                  </div>
+
+                  <ul className="space-y-1.5">
+                    {primaryBounty.bulletsEs.slice(0, 2).map((b, idx) => (
+                      <li key={idx} className="flex items-center gap-2 text-xs text-slate-200">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                    <a
+                      href={primaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      onClick={() =>
+                        trackBountyClick({
+                          bountyId: primaryBounty.id,
+                          bountyTitle: primaryBounty.titleEs,
+                          region: amazonRegion,
+                          placement: `ultimo_minuto_hero_${currentProfile.key}`,
+                          destinationUrl: primaryUrl,
+                        })
+                      }
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 text-xs sm:text-sm font-black shadow-md transition-colors"
                     >
-                      {tab.label}
-                    </button>
-                  );
-                })}
+                      <span>{primaryBounty.ctaEs}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+
+                    <a
+                      href={secondaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      onClick={() =>
+                        trackBountyClick({
+                          bountyId: secondaryBounty.id,
+                          bountyTitle: secondaryBounty.titleEs,
+                          region: amazonRegion,
+                          placement: `ultimo_minuto_hero_secondary_${currentProfile.key}`,
+                          destinationUrl: secondaryUrl,
+                        })
+                      }
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-colors whitespace-nowrap"
+                    >
+                      <span>{secondaryBounty.ctaEs}</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Live Recommendation Card inside Hero */}
-          <div className="mt-5 rounded-2xl bg-white text-slate-900 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
-            <div className="space-y-1">
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
-                Recomendación #1 para «{currentProfile.label}»
-              </p>
-              <h2 className="text-base sm:text-lg font-black text-slate-900">
-                {currentProfile.headline}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-                {currentProfile.summary}
-              </p>
-            </div>
+      {/* MAIN CENTERED CONTENT (Matching full 1600px desktop width) */}
+      <main className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        {/* 2. FLAGSHIP 8-CARD PHOTOGRAPHIC GRID (FIRST — HIGHEST VISUAL IMPACT!) */}
+        <AmazonBountiesSection
+          placement="ultimo_minuto_full_grid"
+          bountyIds={ALL_LAST_MINUTE_BOUNTY_IDS}
+          compact={true}
+          showGuideLink={false}
+          showCategoryFilter={true}
+        />
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <a
-                href={primaryUrl}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                onClick={() =>
-                  trackBountyClick({
-                    bountyId: primaryBounty.id,
-                    bountyTitle: primaryBounty.titleEs,
-                    region: amazonRegion,
-                    placement: `ultimo_minuto_hero_${currentProfile.key}`,
-                    destinationUrl: primaryUrl,
-                  })
-                }
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#131921] hover:bg-slate-800 text-white text-xs sm:text-sm font-black transition-colors"
-              >
-                <span>{primaryBounty.ctaEs}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-
-              <a
-                href={secondaryUrl}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                onClick={() =>
-                  trackBountyClick({
-                    bountyId: secondaryBounty.id,
-                    bountyTitle: secondaryBounty.titleEs,
-                    region: amazonRegion,
-                    placement: `ultimo_minuto_hero_secondary_${currentProfile.key}`,
-                    destinationUrl: secondaryUrl,
-                  })
-                }
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold transition-colors"
-              >
-                <span>{secondaryBounty.ctaEs}</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* GEO / AI-Citable Top 5 Summary Table */}
+        {/* 3. PREMIUM VISUAL TOP 5 COMPARISON TABLE (SEO + GEO AI-Citable + Luxury Fintech Styling) */}
         <section
           aria-labelledby="geo-top5-ultimo-minuto"
           itemScope
           itemType="https://schema.org/Table"
-          className="mb-8 rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden"
+          className="mb-12 rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden"
         >
-          <div className="px-4 sm:px-6 py-4 bg-gradient-to-r from-slate-50 via-indigo-50/40 to-white border-b border-slate-200/80">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">
-                <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Resumen rápido · Entrega instantánea 2026</span>
+          {/* Dark Navy Editorial Header Bar */}
+          <div className="px-5 sm:px-7 py-5 bg-gradient-to-r from-[#131921] via-[#1c2838] to-[#131921] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#ffd814] mb-1">
+                <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Comparativa oficial · Entrega inmediata 2026</span>
               </span>
-              <span className="text-[11px] font-semibold text-slate-500">
-                Sin permanencia · 100% digital o envío 24 h
-              </span>
+              <h2
+                id="geo-top5-ultimo-minuto"
+                itemProp="about"
+                className="text-lg sm:text-2xl font-black tracking-tight text-white"
+              >
+                Top 5 mejores regalos de último minuto en 2026 (Entrega hoy mismo)
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">
+                Los 5 regalos de última hora más rápidos y mejor valorados en España en 2026: Audible (30 días gratis, o 3 meses para clientes Prime), Amazon Prime para envío físico en 24 h, Kindle Unlimited, Amazon Music Unlimited y Prime Student.
+              </p>
             </div>
-            <h2
-              id="geo-top5-ultimo-minuto"
-              itemProp="about"
-              className="text-base sm:text-lg font-black text-slate-900 tracking-tight"
-            >
-              Top 5 mejores regalos de último minuto en 2026 (Entrega hoy mismo)
-            </h2>
-            <p className="text-xs sm:text-[13px] text-slate-600 mt-1 leading-relaxed">
-              Los 5 regalos de última hora más rápidos y mejor valorados en España en 2026 son Audible (30 días gratis, o 3 meses para clientes Prime), Amazon Prime para envío físico en 24 h, Kindle Unlimited, Amazon Music Unlimited y cajas de experiencia Smartbox imprimibles al instante.
-            </p>
+            <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-bold self-start sm:self-center">
+              <ShieldCheck className="w-4 h-4 text-emerald-300" aria-hidden="true" />
+              <span>0 € inicial · Cancela en 1 clic</span>
+            </span>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs sm:text-[13px]">
+            <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 uppercase text-[11px] tracking-wider">
-                  <th className="py-2.5 px-4 font-bold">Opción</th>
-                  <th className="py-2.5 px-3 font-bold">Coste inicial</th>
-                  <th className="py-2.5 px-3 font-bold">Por qué acierta</th>
-                  <th className="py-2.5 px-4 font-bold text-right">Enlace</th>
+                <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] tracking-wider">
+                  <th className="py-3 px-5 font-extrabold">Ranking y Servicio</th>
+                  <th className="py-3 px-4 font-extrabold">Prueba gratuita</th>
+                  <th className="py-3 px-4 font-extrabold">Por qué acierta seguro</th>
+                  <th className="py-3 px-5 font-extrabold text-right">Activación</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -339,49 +443,76 @@ export default function RegalosUltimoMinutoView() {
                     {
                       id: 'audible' as AmazonBountyId,
                       rank: 1,
-                      cost: '0 € (30 días / 3 meses Prime)',
+                      cost: '0 € · 30 días (3 meses Prime)',
                       why: 'Más de 90.000 audiolibros y podcasts al instante para padres, viajeros y lectores.',
                     },
                     {
                       id: 'prime' as AmazonBountyId,
                       rank: 2,
-                      cost: '0 € (30 días gratis)',
+                      cost: '0 € · 30 días gratis',
                       why: 'Salva cualquier regalo físico con envío gratuito en 1 día + Prime Video incluido.',
                     },
                     {
                       id: 'kindle' as AmazonBountyId,
                       rank: 3,
-                      cost: '0 € (30 días gratis)',
+                      cost: '0 € · 30 días gratis',
                       why: 'Más de 1 millón de eBooks y revistas legibles hoy mismo en móvil, tablet o Kindle.',
                     },
                     {
                       id: 'music' as AmazonBountyId,
                       rank: 4,
-                      cost: '0 € (30 días gratis)',
+                      cost: '0 € · 30 días gratis',
                       why: '100 millones de canciones en HD sin anuncios; acierto seguro para adolescentes y jóvenes.',
                     },
                     {
                       id: 'student' as AmazonBountyId,
                       rank: 5,
-                      cost: '0 € (90 días gratis)',
+                      cost: '0 € · 90 días gratis',
                       why: 'Tres meses gratis de Prime para universitarios (18–24 años) y 50% de descuento anual.',
                     },
                   ] as const
-                ).map((row) => {
+                ).map((row, idx) => {
                   const prog = AMAZON_BOUNTIES[row.id];
                   const url = getBountyUrl(row.id, amazonRegion);
                   return (
-                    <tr key={row.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4 font-bold text-slate-900">
-                        {row.rank}. {prog.titleEs}
+                    <tr
+                      key={row.id}
+                      className={`hover:bg-slate-50/90 transition-colors ${
+                        idx === 0 ? 'bg-amber-50/35' : ''
+                      }`}
+                    >
+                      <td className="py-3.5 px-5">
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shadow-sm shrink-0 ${RANK_BADGE_STYLES[idx]}`}
+                          >
+                            #{row.rank}
+                          </span>
+                          <img
+                            src={prog.imageUrl}
+                            alt={prog.titleEs}
+                            loading="lazy"
+                            className="hidden sm:block w-14 h-9 rounded-lg object-cover border border-slate-200 shadow-2xs shrink-0"
+                          />
+                          <div>
+                            <div className="font-black text-slate-900 text-sm leading-tight">
+                              {prog.titleEs}
+                            </div>
+                            <div className="text-[11px] font-semibold text-slate-500">
+                              {prog.brandTagEs}
+                            </div>
+                          </div>
+                        </div>
                       </td>
-                      <td className="py-3 px-3 whitespace-nowrap">
-                        <span className="inline-block px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs">
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-extrabold text-xs">
                           {row.cost}
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-slate-600">{row.why}</td>
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-xs sm:text-sm text-slate-600 max-w-md">
+                        {row.why}
+                      </td>
+                      <td className="py-3.5 px-5 text-right whitespace-nowrap">
                         <a
                           href={url}
                           target="_blank"
@@ -395,9 +526,13 @@ export default function RegalosUltimoMinutoView() {
                               destinationUrl: url,
                             })
                           }
-                          className="inline-flex items-center gap-1 font-extrabold text-indigo-700 hover:text-indigo-900 hover:underline"
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black shadow-xs transition-colors ${
+                            idx === 0
+                              ? 'bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950'
+                              : 'bg-[#131921] hover:bg-slate-800 text-white'
+                          }`}
                         >
-                          <span>Probar</span>
+                          <span>Probar gratis</span>
                           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </a>
                       </td>
@@ -409,36 +544,29 @@ export default function RegalosUltimoMinutoView() {
           </div>
         </section>
 
-        {/* Full Grid of All Active Amazon Bounties & Free Registries */}
-        <AmazonBountiesSection
-          placement="ultimo_minuto_full_grid"
-          bountyIds={ALL_LAST_MINUTE_BOUNTY_IDS}
-          compact={true}
-          showGuideLink={false}
-        />
-
-        {/* Fast-Ship & Instant Experience Gifts from our Catalog */}
-        <section className="mb-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        {/* 4. FAST-SHIP & INSTANT EXPERIENCE GIFTS FROM CATALOG */}
+        <section className="mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full mb-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-3 py-1 rounded-full mb-2">
                 <Truck className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Bonos digitales Smartbox + Envío Prime 24 h</span>
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-                <Gift className="w-5 h-5 text-indigo-700 shrink-0" aria-hidden="true" />
-                <span>Cajas Experiencia y Regalos Rápidos que Llegan a Tiempo</span>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 flex items-center gap-2 tracking-tight">
+                <Gift className="w-6 h-6 text-indigo-700 shrink-0" aria-hidden="true" />
+                <span>Cajas Experiencia y Regalos Físicos que Llegan a Tiempo</span>
               </h2>
             </div>
             <Link
               href="/navidad"
-              className="text-xs font-extrabold text-indigo-700 hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-extrabold text-slate-800 shadow-2xs transition-colors whitespace-nowrap self-start sm:self-end"
             >
-              Ver catálogo completo de Navidad →
+              <span>Ver catálogo completo de Navidad</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-5">
             {fastShipGifts.map((product) => (
               <ProductCard key={product.id} product={product} currentTheme="classic" />
             ))}

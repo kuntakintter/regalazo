@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   Headphones,
@@ -12,6 +12,8 @@ import {
   Tv,
   Baby,
   ArrowRight,
+  CheckCircle2,
+  ShieldCheck,
   Clock,
 } from 'lucide-react';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
@@ -28,6 +30,7 @@ interface AmazonBountiesSectionProps {
   bountyIds?: AmazonBountyId[];
   compact?: boolean;
   showGuideLink?: boolean;
+  showCategoryFilter?: boolean;
 }
 
 function BountyIcon({ id, className }: { id: AmazonBountyId; className?: string }) {
@@ -54,53 +57,60 @@ function BountyIcon({ id, className }: { id: AmazonBountyId; className?: string 
 
 const ACCENT_UI = {
   amber: {
-    card: 'border-amber-300 bg-gradient-to-b from-amber-50/75 to-white ring-1 ring-amber-200/70',
-    iconBox: 'bg-[#f7991c] text-white',
-    trial: 'text-amber-800',
-    button: 'bg-[#131921] hover:bg-slate-800 text-white',
-    badge: 'bg-amber-500 text-white',
+    ring: 'border-amber-400/80 ring-2 ring-amber-400/30 shadow-md',
+    pill: 'bg-amber-400 text-slate-950',
+    check: 'text-amber-600',
+    trialText: 'text-amber-800',
+    button: 'bg-gradient-to-r from-[#131921] via-slate-900 to-[#131921] hover:from-amber-500 hover:to-amber-600 hover:text-slate-950 text-white',
+    iconBadge: 'bg-amber-500/90 text-white',
   },
   sky: {
-    card: 'border-slate-200 bg-gradient-to-b from-sky-50/70 to-white',
-    iconBox: 'bg-[#00a8e1] text-white',
-    trial: 'text-sky-800',
-    button: 'bg-[#00a8e1] hover:bg-sky-600 text-white',
-    badge: 'bg-sky-600 text-white',
+    ring: 'border-slate-200/90 hover:border-sky-300 shadow-xs',
+    pill: 'bg-[#00a8e1] text-white',
+    check: 'text-sky-600',
+    trialText: 'text-sky-800',
+    button: 'bg-gradient-to-r from-[#0088c2] to-[#00a8e1] hover:from-[#0073a6] hover:to-[#0092c7] text-white',
+    iconBadge: 'bg-[#00a8e1]/90 text-white',
   },
   indigo: {
-    card: 'border-slate-200 bg-gradient-to-b from-indigo-50/60 to-white',
-    iconBox: 'bg-indigo-600 text-white',
-    trial: 'text-indigo-800',
-    button: 'bg-indigo-600 hover:bg-indigo-700 text-white',
-    badge: 'bg-indigo-600 text-white',
+    ring: 'border-slate-200/90 hover:border-indigo-300 shadow-xs',
+    pill: 'bg-indigo-600 text-white',
+    check: 'text-indigo-600',
+    trialText: 'text-indigo-800',
+    button: 'bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white',
+    iconBadge: 'bg-indigo-600/90 text-white',
   },
   emerald: {
-    card: 'border-slate-200 bg-gradient-to-b from-emerald-50/65 to-white',
-    iconBox: 'bg-emerald-600 text-white',
-    trial: 'text-emerald-800',
-    button: 'bg-emerald-600 hover:bg-emerald-700 text-white',
-    badge: 'bg-emerald-600 text-white',
+    ring: 'border-slate-200/90 hover:border-emerald-300 shadow-xs',
+    pill: 'bg-emerald-500 text-slate-950',
+    check: 'text-emerald-600',
+    trialText: 'text-emerald-800',
+    button: 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white',
+    iconBadge: 'bg-emerald-600/90 text-white',
   },
   violet: {
-    card: 'border-slate-200 bg-gradient-to-b from-violet-50/65 to-white',
-    iconBox: 'bg-violet-600 text-white',
-    trial: 'text-violet-800',
-    button: 'bg-violet-600 hover:bg-violet-700 text-white',
-    badge: 'bg-violet-600 text-white',
+    ring: 'border-slate-200/90 hover:border-violet-300 shadow-xs',
+    pill: 'bg-violet-500 text-white',
+    check: 'text-violet-600',
+    trialText: 'text-violet-800',
+    button: 'bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white',
+    iconBadge: 'bg-violet-600/90 text-white',
   },
   rose: {
-    card: 'border-rose-200 bg-gradient-to-b from-rose-50/70 to-white',
-    iconBox: 'bg-rose-600 text-white',
-    trial: 'text-rose-800',
-    button: 'bg-rose-600 hover:bg-rose-700 text-white',
-    badge: 'bg-rose-600 text-white',
+    ring: 'border-slate-200/90 hover:border-rose-300 shadow-xs',
+    pill: 'bg-rose-500 text-white',
+    check: 'text-rose-600',
+    trialText: 'text-rose-800',
+    button: 'bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white',
+    iconBadge: 'bg-rose-600/90 text-white',
   },
   slate: {
-    card: 'border-slate-200 bg-gradient-to-b from-slate-100/80 to-white',
-    iconBox: 'bg-slate-800 text-white',
-    trial: 'text-slate-800',
-    button: 'bg-slate-800 hover:bg-slate-950 text-white',
-    badge: 'bg-slate-800 text-white',
+    ring: 'border-slate-200/90 hover:border-slate-400 shadow-xs',
+    pill: 'bg-sky-400 text-slate-950',
+    check: 'text-slate-700',
+    trialText: 'text-slate-800',
+    button: 'bg-gradient-to-r from-slate-800 to-slate-950 hover:from-slate-900 hover:to-black text-white',
+    iconBadge: 'bg-slate-800/90 text-white',
   },
 };
 
@@ -109,128 +119,221 @@ export default function AmazonBountiesSection({
   bountyIds = CORE_FEATURED_BOUNTY_IDS,
   compact = false,
   showGuideLink = true,
+  showCategoryFilter = false,
 }: AmazonBountiesSectionProps) {
   const { localeKey, amazonRegion } = useActiveLocale();
   const isEs = localeKey === 'es' || localeKey === 'es-us';
+  const [filterCat, setFilterCat] = useState<'all' | 'trial' | 'registry'>('all');
+
+  const visibleIds = showCategoryFilter
+    ? bountyIds.filter((id) => {
+        if (filterCat === 'all') return true;
+        return AMAZON_BOUNTIES[id].category === filterCat;
+      })
+    : bountyIds;
 
   return (
     <section
       aria-label={
         isEs
-          ? 'Regalos digitales de último minuto y pruebas gratis de Amazon'
-          : 'Last-minute digital gifts and free Amazon trials'
+          ? 'Suscripciones gratis de Amazon y regalos digitales al instante'
+          : 'Free Amazon subscriptions and instant digital gifts'
       }
-      className={`rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-xs ${
-        compact ? 'p-4 sm:p-6 mb-8' : 'p-5 sm:p-7 mb-10'
-      }`}
+      className={compact ? 'mb-10' : 'mb-12'}
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 mb-5">
-        <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200/70 px-2.5 py-1 rounded-full mb-2">
-            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+      {/* Clean Editorial Section Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-sky-900 bg-sky-100 border border-sky-200 px-3 py-1 rounded-full">
+            <Clock className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" />
             <span>
-              {isEs ? 'Entrega instantánea · Pruebas gratis 0 €' : 'Instant Delivery · $0 Free Trials'}
+              {isEs
+                ? 'Entrega instantánea · 0 € de coste inicial'
+                : 'Instant Delivery · $0 Free Trials'}
             </span>
-          </span>
-          <h2 className="text-lg sm:text-2xl font-black tracking-tight text-slate-900">
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
             {isEs
-              ? 'Regalos digitales de último minuto y suscripciones gratis de Amazon'
-              : 'Instant Last-Minute Digital Gifts & Free Amazon Trials'}
+              ? 'Suscripciones Gratis de Amazon y Regalos al Instante'
+              : 'Free Amazon Subscriptions & Instant Digital Gifts'}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+          <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
             {isEs
-              ? 'Ideales si necesitas acertar hoy mismo sin esperar paquetes o recibir tus regalos de Navidad y Reyes en 24 h. Sin permanencia y cancelables en 1 clic.'
-              : 'Perfect when you need a zero-wait gift today or 1-day holiday shipping. Cancel anytime with no commitment.'}
+              ? 'Activa pruebas gratuitas oficiales sin permanencia o crea listas de regalo sin duplicados en menos de 1 minuto.'
+              : 'Activate official commitment-free trials or free gift registries in under 1 minute.'}
           </p>
         </div>
 
-        {showGuideLink && isEs && (
-          <Link
-            href="/regalos-ultimo-minuto"
-            className="inline-flex items-center gap-1 text-xs font-extrabold text-indigo-700 hover:text-indigo-900 hover:underline whitespace-nowrap self-start sm:self-end py-1"
-          >
-            <span>Ver guía completa último minuto</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
-        )}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {showCategoryFilter && (
+            <div className="inline-flex items-center p-1 rounded-xl bg-white border border-slate-200 shadow-2xs text-xs">
+              {(
+                [
+                  { id: 'all', labelEs: `Todas (${bountyIds.length})`, labelEn: `All (${bountyIds.length})` },
+                  { id: 'trial', labelEs: 'Pruebas Gratis (30–90 días)', labelEn: 'Free Trials' },
+                  { id: 'registry', labelEs: 'Listas Gratis', labelEn: 'Free Registries' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilterCat(tab.id)}
+                  className={`px-3 py-1.5 rounded-lg font-bold transition-colors cursor-pointer ${
+                    filterCat === tab.id
+                      ? 'bg-[#131921] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {isEs ? tab.labelEs : tab.labelEn}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {showGuideLink && isEs && (
+            <Link
+              href="/regalos-ultimo-minuto"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#131921] hover:bg-slate-800 text-white text-xs font-black shadow-xs transition-colors whitespace-nowrap"
+            >
+              <span>Ver las 8 suscripciones gratis</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          )}
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {bountyIds.map((id) => {
+      {/* Luxury Studio Photo Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {visibleIds.map((id) => {
           const item = AMAZON_BOUNTIES[id];
           const uiStyle = ACCENT_UI[item.accent];
           const url = getBountyUrl(id, amazonRegion);
           const title = isEs ? item.titleEs : item.titleEn;
+          const brandTag = isEs ? item.brandTagEs : item.brandTagEn;
+          const pillTag = isEs ? item.pillTagEs : item.pillTagEn;
           const trial = isEs ? item.trialEs : item.trialEn;
-          const desc = isEs ? item.shortDescEs : item.shortDescEn;
+          const bullets = isEs ? item.bulletsEs : item.bulletsEn;
           const cta = isEs ? item.ctaEs : item.ctaEn;
-          const badge = isEs ? item.badgeEs : item.badgeEn;
 
           return (
             <article
               key={id}
-              className={`relative flex flex-col justify-between rounded-2xl border p-4 transition-shadow hover:shadow-md ${uiStyle.card}`}
+              className={`group flex flex-col overflow-hidden rounded-2xl bg-white border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${uiStyle.ring}`}
             >
-              {item.id === 'audible' && (
-                <span
-                  className={`absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wide shadow-xs ${uiStyle.badge}`}
-                >
-                  {isEs ? 'Más popular' : 'Top pick'}
-                </span>
-              )}
+              {/* Full-bleed 16:9 Studio Cover Visual */}
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                onClick={() =>
+                  trackBountyClick({
+                    bountyId: item.id,
+                    bountyTitle: title,
+                    region: amazonRegion,
+                    placement: `${placement}_image`,
+                    destinationUrl: url,
+                  })
+                }
+                className="relative block aspect-[16/9] w-full overflow-hidden bg-slate-950"
+              >
+                <img
+                  src={item.imageUrl}
+                  alt={title}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                {/* Bottom & top subtle dark scrims for razor-sharp badge legibility */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-slate-950/45" />
 
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-xs shrink-0 ${uiStyle.iconBox}`}
-                  >
-                    <BountyIcon id={id} className="w-5 h-5" />
-                  </div>
-                  <span className="text-[10px] font-bold text-slate-500 text-right leading-tight">
-                    {badge}
+                {/* Top Row: Brand Category + Top Pick Badge */}
+                <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/70 backdrop-blur-md border border-white/15 text-[10px] font-extrabold tracking-wider text-white uppercase">
+                    <span className={`w-4 h-4 rounded flex items-center justify-center ${uiStyle.iconBadge}`}>
+                      <BountyIcon id={id} className="w-2.5 h-2.5" />
+                    </span>
+                    <span>{brandTag}</span>
                   </span>
+
+                  {item.id === 'audible' && (
+                    <span className="px-2.5 py-1 rounded-lg bg-[#ffd814] text-slate-950 text-[10px] font-black uppercase tracking-wide shadow-md">
+                      {isEs ? 'TOP #1' : '#1 PICK'}
+                    </span>
+                  )}
                 </div>
 
-                <h3 className="font-black text-slate-900 text-sm sm:text-[15px] leading-snug pt-0.5">
-                  {title}
-                </h3>
+                {/* Bottom Overlay: Unmistakable Offer Pill */}
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-black tracking-wide shadow-md ${uiStyle.pill}`}
+                  >
+                    {pillTag}
+                  </span>
+                </div>
+              </a>
 
-                <p className={`text-xs font-extrabold ${uiStyle.trial}`}>{trial}</p>
+              {/* Crisp Scannable Card Body */}
+              <div className="flex-1 flex flex-col justify-between p-4 sm:p-5">
+                <div className="space-y-3">
+                  <div>
+                    <h3 className="text-base sm:text-[17px] font-black text-slate-900 leading-tight group-hover:text-indigo-900 transition-colors">
+                      {title}
+                    </h3>
+                    <p className={`text-xs font-extrabold mt-1 ${uiStyle.trialText}`}>
+                      {trial}
+                    </p>
+                  </div>
 
-                <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
-              </div>
+                  <ul className="space-y-1.5">
+                    {bullets.map((b, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs text-slate-600 leading-snug">
+                        <CheckCircle2
+                          className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${uiStyle.check}`}
+                          aria-hidden="true"
+                        />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <div className="pt-3.5 mt-3.5 border-t border-slate-200/70">
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  onClick={() =>
-                    trackBountyClick({
-                      bountyId: item.id,
-                      bountyTitle: title,
-                      region: amazonRegion,
-                      placement,
-                      destinationUrl: url,
-                    })
-                  }
-                  className={`w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-black transition-colors ${uiStyle.button}`}
-                >
-                  <span>{cta}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                <div className="pt-4 mt-4 border-t border-slate-100 space-y-2">
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    onClick={() =>
+                      trackBountyClick({
+                        bountyId: item.id,
+                        bountyTitle: title,
+                        region: amazonRegion,
+                        placement,
+                        destinationUrl: url,
+                      })
+                    }
+                    className={`w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl text-xs font-black shadow-sm transition-all ${uiStyle.button}`}
+                  >
+                    <span>{cta}</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </a>
+                  <p className="flex items-center justify-center gap-1 text-[10.5px] font-semibold text-slate-500">
+                    <ShieldCheck className="w-3 h-3 text-emerald-600 shrink-0" aria-hidden="true" />
+                    <span>
+                      {isEs ? 'Oficial Amazon · Cancela en 1 clic' : 'Official Amazon · 1-click cancel'}
+                    </span>
+                  </p>
+                </div>
               </div>
             </article>
           );
         })}
       </div>
 
-      {/* Extra free Amazon gift registries & perks quick links */}
-      {!compact && (
-        <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+      {/* Extra quick pills strip on Home */}
+      {!compact && !showCategoryFilter && (
+        <div className="mt-5 rounded-2xl bg-white border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-bold text-slate-500">
-              {isEs ? 'También gratis en Amazon:' : 'Also free on Amazon:'}
+            <span className="font-extrabold text-slate-700">
+              {isEs ? 'Más programas gratis en Amazon:' : 'More free Amazon perks:'}
             </span>
             {(['student', 'wedding', 'babyRegistry', 'channels'] as AmazonBountyId[]).map((extraId) => {
               const extra = AMAZON_BOUNTIES[extraId];
@@ -251,9 +354,9 @@ export default function AmazonBountiesSection({
                       destinationUrl: extraUrl,
                     })
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-[#131921] hover:text-white text-slate-800 font-bold transition-colors"
                 >
-                  <BountyIcon id={extraId} className="w-3.5 h-3.5 text-slate-600" />
+                  <BountyIcon id={extraId} className="w-3.5 h-3.5" />
                   <span>{extraTitle}</span>
                 </a>
               );
@@ -261,8 +364,8 @@ export default function AmazonBountiesSection({
           </div>
           <span className="text-[11px] text-slate-500">
             {isEs
-              ? 'Enlaces de afiliado · Sujeto a condiciones de prueba para clientes elegibles de Amazon.'
-              : 'Affiliate links · Subject to Amazon free-trial eligibility terms.'}
+              ? 'Enlaces de afiliado verificados · Sujeto a elegibilidad de Amazon.'
+              : 'Verified affiliate links · Subject to Amazon eligibility.'}
           </span>
         </div>
       )}

@@ -18,6 +18,12 @@ export type AmazonBountyId =
 
 export interface AmazonBountyProgram {
   id: AmazonBountyId;
+  category: 'trial' | 'registry';
+  imageUrl: string;
+  brandTagEs: string;
+  brandTagEn: string;
+  pillTagEs: string;
+  pillTagEn: string;
   badgeEs: string;
   badgeEn: string;
   titleEs: string;
@@ -26,6 +32,8 @@ export interface AmazonBountyProgram {
   trialEn: string;
   shortDescEs: string;
   shortDescEn: string;
+  bulletsEs: [string, string, string];
+  bulletsEn: [string, string, string];
   ctaEs: string;
   ctaEn: string;
   idealForEs: string;
@@ -43,16 +51,32 @@ export interface AmazonBountyProgram {
 export const AMAZON_BOUNTIES: Record<AmazonBountyId, AmazonBountyProgram> = {
   audible: {
     id: 'audible',
-    badgeEs: 'Más popular · 0 € prueba',
-    badgeEn: 'Most popular · $0 trial',
-    titleEs: 'Audible · Audiolibros y Podcasts',
-    titleEn: 'Audible · Audiobooks & Podcasts',
-    trialEs: '30 días GRATIS (3 meses con Prime)',
+    category: 'trial',
+    imageUrl: '/images/suscripciones/audible.webp',
+    brandTagEs: 'AUDIOLIBROS & PODCASTS',
+    brandTagEn: 'AUDIOBOOKS & PODCASTS',
+    pillTagEs: '0 € · 30 DÍAS GRATIS',
+    pillTagEn: '$0 · 30 DAYS FREE',
+    badgeEs: '3 meses gratis con Prime',
+    badgeEn: 'Free trial · Cancel anytime',
+    titleEs: 'Audible de Amazon',
+    titleEn: 'Audible Audiobooks',
+    trialEs: '30 días GRATIS (3 meses si tienes Prime)',
     trialEn: '30-Day FREE Trial',
     shortDescEs:
-      'Acceso ilimitado a más de 90.000 audiolibros, novelas y podcasts originales sin anuncios. Ideal para regalar al instante o probar sin permanencia.',
+      'Más de 90.000 audiolibros, novelas narradas por actores y podcasts exclusivos sin anuncios.',
     shortDescEn:
-      'Instant access to thousands of audiobooks and originals with zero shipping wait. Cancel anytime in 1 click.',
+      'Instant access to thousands of audiobooks and originals with zero shipping wait.',
+    bulletsEs: [
+      '+90.000 audiolibros y podcasts exclusivos',
+      'Escucha sin conexión en coche o paseando',
+      'Sin permanencia · cancela en 1 clic',
+    ],
+    bulletsEn: [
+      'Thousands of bestsellers & exclusive originals',
+      'Offline listening on phone or car',
+      'No commitment · cancel in 1 click',
+    ],
     ctaEs: 'Probar Audible gratis',
     ctaEn: 'Try Audible Free',
     idealForEs: 'Padres, madres, lectores, viajeros y regalos de último minuto',
@@ -64,16 +88,32 @@ export const AMAZON_BOUNTIES: Record<AmazonBountyId, AmazonBountyProgram> = {
   },
   prime: {
     id: 'prime',
-    badgeEs: 'Envío en 24 h · Gratis',
-    badgeEn: 'Fast 1-Day Delivery',
-    titleEs: 'Amazon Prime + Prime Video',
-    titleEn: 'Amazon Prime + Prime Video',
+    category: 'trial',
+    imageUrl: '/images/suscripciones/prime.webp',
+    brandTagEs: 'ENVÍO 24H + PRIME VIDEO',
+    brandTagEn: '1-DAY DELIVERY + VIDEO',
+    pillTagEs: '0 € · ENVÍO EN 24 H',
+    pillTagEn: '$0 · FAST SHIPPING',
+    badgeEs: 'Envíos gratis Navidad',
+    badgeEn: 'Holiday Express Shipping',
+    titleEs: 'Amazon Prime + Video',
+    titleEn: 'Amazon Prime + Video',
     trialEs: '30 días GRATIS sin compromiso',
     trialEn: '30-Day FREE Trial',
     shortDescEs:
-      'Envíos rápidos gratis en 1 día para llegar a tiempo en Navidad y Reyes, más películas, series en Prime Video y descuentos exclusivos.',
+      'Recibe tus regalos físicos en 1 día sin gastos de envío + películas, series y ofertas flash.',
     shortDescEn:
-      'Fast free delivery on holiday gifts plus streaming movies and series on Prime Video. Cancel anytime.',
+      'Fast free delivery on holiday gifts plus hit movies and series on Prime Video.',
+    bulletsEs: [
+      'Envíos rápidos gratis en 24 h en millones de productos',
+      'Incluye Prime Video, Prime Reading y Prime Gaming',
+      '30 días gratis · cancela cuando quieras',
+    ],
+    bulletsEn: [
+      'Fast free 1-day shipping on millions of gifts',
+      'Includes Prime Video, Reading & Gaming perks',
+      '30 days free · cancel anytime in 1 click',
+    ],
     ctaEs: 'Activar Prime 30 días gratis',
     ctaEn: 'Start 30-Day Free Trial',
     idealForEs: 'Recibir cualquier regalo mañana mismo sin gastos de envío',
@@ -85,16 +125,32 @@ export const AMAZON_BOUNTIES: Record<AmazonBountyId, AmazonBountyProgram> = {
   },
   kindle: {
     id: 'kindle',
-    badgeEs: 'Lectura ilimitada · 0 €',
-    badgeEn: 'Unlimited Reading · $0',
+    category: 'trial',
+    imageUrl: '/images/suscripciones/kindle.webp',
+    brandTagEs: 'LECTURA ILIMITADA',
+    brandTagEn: 'UNLIMITED EBOOKS',
+    pillTagEs: '0 € · +1M DE EBOOKS',
+    pillTagEn: '$0 · MILLIONS OF BOOKS',
+    badgeEs: 'En móvil, tablet o Kindle',
+    badgeEn: 'Any phone, tablet or Kindle',
     titleEs: 'Kindle Unlimited',
     titleEn: 'Kindle Unlimited',
-    trialEs: '30 días GRATIS · +1 millón de eBooks',
-    trialEn: '30-Day FREE Trial · Millions of eBooks',
+    trialEs: '30 días GRATIS · +1 millón de libros',
+    trialEn: '30-Day FREE Trial · Unlimited Reading',
     shortDescEs:
-      'Millones de libros digitales, cómics y revistas en cualquier móvil, tablet o eReader Kindle. Acompañamiento perfecto si regalas un libro o Kindle.',
+      'Biblioteca infinita de novelas, cómics y revistas en cualquier dispositivo al instante.',
     shortDescEn:
-      'Read millions of eBooks, magazines, and audiobooks on any phone, tablet, or Kindle eReader.',
+      'Read millions of eBooks, magazines, and audiobooks on any phone, tablet, or Kindle.',
+    bulletsEs: [
+      'Más de 1 millón de eBooks y revistas al instante',
+      'No necesitas Kindle: funciona en móvil y tablet',
+      'Complemento ideal si regalas un libro o eReader',
+    ],
+    bulletsEn: [
+      'Over 1 million eBooks & magazines immediately',
+      'Works on any smartphone, tablet, or Kindle',
+      'Perfect instant companion to any book gift',
+    ],
     ctaEs: 'Probar Kindle Unlimited gratis',
     ctaEn: 'Try Kindle Unlimited Free',
     idealForEs: 'Amantes de la lectura, padres, madres y estudiantes',
@@ -106,16 +162,32 @@ export const AMAZON_BOUNTIES: Record<AmazonBountyId, AmazonBountyProgram> = {
   },
   music: {
     id: 'music',
-    badgeEs: 'Audio HD · Sin anuncios',
-    badgeEn: 'HD Audio · Ad-Free',
+    category: 'trial',
+    imageUrl: '/images/suscripciones/music.webp',
+    brandTagEs: 'AUDIO HD · SIN ANUNCIOS',
+    brandTagEn: 'HD AUDIO · AD-FREE',
+    pillTagEs: '0 € · 100M CANCIONES',
+    pillTagEn: '$0 · 100M SONGS HD',
+    badgeEs: 'Audio espacial y offline',
+    badgeEn: 'Spatial audio & offline',
     titleEs: 'Amazon Music Unlimited',
     titleEn: 'Amazon Music Unlimited',
     trialEs: '30 días GRATIS · 100M canciones',
     trialEn: '30-Day FREE Trial · 100M Songs',
     shortDescEs:
-      'Música a la carta en alta definición sin anuncios y modo sin conexión. El extra perfecto si regalas auriculares inalámbricos o un altavoz.',
+      'Música en alta definición sin interrupciones y descarga sin conexión desde el primer minuto.',
     shortDescEn:
-      'Ad-free HD streaming and offline playlists. The ideal instant bonus when gifting headphones or speakers.',
+      'Ad-free HD streaming and offline playlists—ideal when gifting headphones or speakers.',
+    bulletsEs: [
+      '100 millones de canciones en Audio HD y Espacial',
+      'Cero anuncios y descargas offline en el móvil',
+      'Acierto total junto a auriculares o altavoces',
+    ],
+    bulletsEn: [
+      '100M songs in lossless HD & Spatial Audio',
+      'Zero ads plus unlimited offline downloads',
+      'Ideal instant bonus with headphones or speakers',
+    ],
     ctaEs: 'Probar Music gratis',
     ctaEn: 'Try Amazon Music Free',
     idealForEs: 'Adolescentes, jóvenes y amantes de la música',
@@ -127,16 +199,32 @@ export const AMAZON_BOUNTIES: Record<AmazonBountyId, AmazonBountyProgram> = {
   },
   student: {
     id: 'student',
-    badgeEs: 'Universitarios y 18–24 años',
-    badgeEn: 'Students & Ages 18–24',
-    titleEs: 'Prime Student · 90 días gratis',
-    titleEn: 'Prime Student · Free Trial',
-    trialEs: '90 días GRATIS + 50% dto. anual',
+    category: 'trial',
+    imageUrl: '/images/suscripciones/student.webp',
+    brandTagEs: 'UNIVERSITARIOS 18–24',
+    brandTagEn: 'STUDENTS & AGES 18–24',
+    pillTagEs: '90 DÍAS GRATIS · -50%',
+    pillTagEn: 'FREE TRIAL · 50% OFF',
+    badgeEs: '3 meses sin coste',
+    badgeEn: 'Half-price Prime membership',
+    titleEs: 'Prime Student',
+    titleEn: 'Prime Student',
+    trialEs: '90 días GRATIS + 50% de descuento',
     trialEn: 'Free Trial + 50% Off Prime',
     shortDescEs:
-      'Tres meses gratis de envíos en 24 h, Prime Video, ofertas exclusivas para universitarios y tarifa reducida a mitad de precio.',
+      'Tres meses gratis de envíos en 24 h, Prime Video y ofertas exclusivas para universitarios.',
     shortDescEn:
-      'Fast shipping, Prime Video, and exclusive student discounts at half the standard Prime price.',
+      'Fast shipping, Prime Video, and student-only deals at half the standard Prime price.',
+    bulletsEs: [
+      '90 días completos gratis con envíos en 1 día',
+      'Después cuesta la mitad que Prime normal',
+      'Descuentos exclusivos en tecnología y libros',
+    ],
+    bulletsEn: [
+      'Extended free trial with fast 1-day shipping',
+      '50% off standard Prime rate after trial',
+      'Exclusive deals on tech, audio & study gear',
+    ],
     ctaEs: 'Activar Prime Student gratis',
     ctaEn: 'Start Prime Student Free',
     idealForEs: 'Jóvenes de 18 a 24 años y estudiantes universitarios',
@@ -145,38 +233,34 @@ export const AMAZON_BOUNTIES: Record<AmazonBountyId, AmazonBountyProgram> = {
     esUrl: `https://www.amazon.es/joinstudent?tag=${AMAZON_AFFILIATE_TAG_ES}`,
     intlUrl: `https://www.amazon.com/joinstudent?tag=${AMAZON_AFFILIATE_TAG_INTL}`,
   },
-  wedding: {
-    id: 'wedding',
-    badgeEs: 'Gratis para parejas',
-    badgeEn: 'Free Wedding Registry',
-    titleEs: 'Lista de Bodas en Amazon',
-    titleEn: 'Amazon Wedding Registry',
-    trialEs: '100% GRATIS · Comparte en 1 enlace',
-    trialEn: '100% FREE · Easy Gift Sharing',
-    shortDescEs:
-      'Organiza los regalos de boda o aniversario en una lista compartible con familiares e invitados para evitar duplicados y elegir exactamente lo que deseáis.',
-    shortDescEn:
-      'Create a free shareable wedding gift list with universal items, fast shipping, and easy returns.',
-    ctaEs: 'Crear Lista de Bodas gratis',
-    ctaEn: 'Create Wedding Registry Free',
-    idealForEs: 'Parejas, bodas, compromisos y regalos en grupo',
-    idealForEn: 'Couples, engagements & group wedding gifts',
-    accent: 'rose',
-    esUrl: `https://www.amazon.es/wedding?tag=${AMAZON_AFFILIATE_TAG_ES}`,
-    intlUrl: `https://www.amazon.com/wedding?tag=${AMAZON_AFFILIATE_TAG_INTL}`,
-  },
   channels: {
     id: 'channels',
-    badgeEs: 'Cine, series y documentales',
-    badgeEn: 'Movies & Streaming Channels',
+    category: 'trial',
+    imageUrl: '/images/suscripciones/channels.webp',
+    brandTagEs: 'CINE & SERIES EXTRA',
+    brandTagEn: 'STREAMING CHANNELS',
+    pillTagEs: 'PRUEBAS GRATIS / CANAL',
+    pillTagEn: 'FREE CHANNEL TRIALS',
+    badgeEs: 'MGM+, MUBI, Noggin…',
+    badgeEn: 'MGM+, Starz, Paramount+…',
     titleEs: 'Prime Video Channels',
     titleEn: 'Prime Video Channels',
-    trialEs: 'Pruebas GRATIS por canal (MUBI, MGM+…)',
-    trialEn: 'FREE Channel Trials (MGM+, Starz…)',
+    trialEs: 'Pruebas GRATIS por canal sin permanencia',
+    trialEn: 'FREE Channel Trials · Cancel Anytime',
     shortDescEs:
-      'Añade canales temáticos de cine de autor, clásicos, conciertos y series infantiles dentro de Prime Video sin contratos de permanencia.',
+      'Añade canales de cine de autor, clásicos, conciertos y programación infantil dentro de Prime Video.',
     shortDescEn:
-      'Add specialty streaming channels right inside Prime Video with free trial offers and 1-click cancellation.',
+      'Add specialty movie and series channels right inside Prime Video with 1-click cancellation.',
+    bulletsEs: [
+      'Canales como MUBI, MGM+, Mezzo o Noggin',
+      'Todo integrado en la misma app de Prime Video',
+      'Activa y cancela cada canal por separado en 1 clic',
+    ],
+    bulletsEn: [
+      'Top cinema, indie & family specialty channels',
+      'Unified inside your existing Prime Video app',
+      'Independent free trials · cancel in 1 click',
+    ],
     ctaEs: 'Explorar canales gratis',
     ctaEn: 'Explore Free Channel Trials',
     idealForEs: 'Cinéfilos, series en familia y regalos para disfrutar en el sofá',
@@ -187,16 +271,32 @@ export const AMAZON_BOUNTIES: Record<AmazonBountyId, AmazonBountyProgram> = {
   },
   primeVideo: {
     id: 'primeVideo',
-    badgeEs: 'Cine y series al instante',
-    badgeEn: 'Instant Streaming',
+    category: 'trial',
+    imageUrl: '/images/suscripciones/channels.webp',
+    brandTagEs: 'CINE Y SERIES AL INSTANTE',
+    brandTagEn: 'INSTANT STREAMING',
+    pillTagEs: '0 € · 30 DÍAS GRATIS',
+    pillTagEn: '$0 · 30 DAYS FREE',
+    badgeEs: 'Smart TV, móvil y tablet',
+    badgeEn: 'Smart TV, phone & tablet',
     titleEs: 'Prime Video · 30 días gratis',
-    titleEn: 'Prime Video · 30-Day Free Trial',
+    titleEn: 'Prime Video · 30-Day Trial',
     trialEs: '30 días GRATIS · Películas y series',
     trialEn: '30-Day FREE Trial',
     shortDescEs:
-      'Estrenos, series originales y cine familiar en Smart TV, móvil o tablet incluido con la prueba gratuita de 30 días.',
+      'Estrenos, series originales y cine familiar en Smart TV, móvil o tablet al instante.',
     shortDescEn:
       'Watch hit originals, movies, and family classics on any Smart TV, phone, or tablet.',
+    bulletsEs: [
+      'Películas de estreno y series Amazon Originals',
+      'Calidad 4K HDR y descargas sin conexión',
+      '30 días gratis sin permanencia',
+    ],
+    bulletsEn: [
+      'Hit movies and acclaimed Amazon Originals',
+      '4K HDR streaming & offline downloads',
+      '30 days free with zero commitment',
+    ],
     ctaEs: 'Ver Prime Video gratis',
     ctaEn: 'Try Prime Video Free',
     idealForEs: 'Noches de peli en familia y entretenimiento inmediato',
@@ -205,18 +305,70 @@ export const AMAZON_BOUNTIES: Record<AmazonBountyId, AmazonBountyProgram> = {
     esUrl: `https://www.primevideo.com/?tag=${AMAZON_AFFILIATE_TAG_ES}`,
     intlUrl: `https://www.amazon.com/gp/video/primesignup?tag=${AMAZON_AFFILIATE_TAG_INTL}`,
   },
+  wedding: {
+    id: 'wedding',
+    category: 'registry',
+    imageUrl: '/images/suscripciones/wedding.webp',
+    brandTagEs: 'PAREJAS & BODAS',
+    brandTagEn: 'COUPLES & WEDDINGS',
+    pillTagEs: '100% GRATIS · SIN DUPLICADOS',
+    pillTagEn: '100% FREE REGISTRY',
+    badgeEs: 'Comparte en 1 enlace',
+    badgeEn: '1-link guest sharing',
+    titleEs: 'Lista de Bodas Amazon',
+    titleEn: 'Amazon Wedding Registry',
+    trialEs: '100% GRATIS · Regalos elegidos por vosotros',
+    trialEn: '100% FREE · Easy Gift Sharing',
+    shortDescEs:
+      'Organiza regalos de boda, compromiso o mudanza en una lista compartible con invitados.',
+    shortDescEn:
+      'Create a free shareable wedding gift list with fast delivery and extended returns.',
+    bulletsEs: [
+      'Crea y comparte vuestra lista en 2 minutos gratis',
+      'Evita regalos repetidos y controla cada envío',
+      'Regalos en grupo para artículos de mayor importe',
+    ],
+    bulletsEn: [
+      'Free shareable gift list ready in 2 minutes',
+      'Eliminate duplicate gifts with live tracking',
+      'Group gifting support for big-ticket items',
+    ],
+    ctaEs: 'Crear Lista de Bodas gratis',
+    ctaEn: 'Create Wedding Registry Free',
+    idealForEs: 'Parejas, bodas, compromisos y regalos en grupo',
+    idealForEn: 'Couples, engagements & group wedding gifts',
+    accent: 'rose',
+    esUrl: `https://www.amazon.es/wedding?tag=${AMAZON_AFFILIATE_TAG_ES}`,
+    intlUrl: `https://www.amazon.com/wedding?tag=${AMAZON_AFFILIATE_TAG_INTL}`,
+  },
   babyRegistry: {
     id: 'babyRegistry',
-    badgeEs: 'Gratis + 15% dto. bienvenida',
-    badgeEn: 'Free + 15% Completion Discount',
-    titleEs: 'Lista de Nacimiento de Amazon',
+    category: 'registry',
+    imageUrl: '/images/suscripciones/baby.webp',
+    brandTagEs: 'BEBÉS & FUTUROS PAPÁS',
+    brandTagEn: 'EXPECTING PARENTS',
+    pillTagEs: 'GRATIS + 15% DTO.',
+    pillTagEn: 'FREE + 15% DISCOUNT',
+    badgeEs: 'Regalo de bienvenida',
+    badgeEn: 'Welcome Box eligible',
+    titleEs: 'Lista de Nacimiento Amazon',
     titleEn: 'Amazon Baby Registry',
-    trialEs: '100% GRATIS · Regalo de bienvenida',
-    trialEn: '100% FREE · Welcome Box Eligible',
+    trialEs: '100% GRATIS · Hasta 15% dto. bienvenida',
+    trialEn: '100% FREE · 15% Completion Discount',
     shortDescEs:
-      'Crea gratis la lista del bebé para compartir con familia y amigos, evitar regalos repetidos y disfrutar de hasta un 15% de descuento en artículos seleccionados.',
+      'Comparte los imprescindibles del bebé con familia y amigos y desbloquea hasta un 15% de descuento.',
     shortDescEn:
-      'Build a free baby gift list to share with family, unlock a 15% completion discount, and enjoy easy 1-year returns.',
+      'Share your baby gift list in one link and unlock up to 15% off eligible essentials.',
+    bulletsEs: [
+      'Hasta 15% de descuento de bienvenida en tu lista',
+      'Comparte por WhatsApp para evitar duplicados',
+      'Acceso a regalo de bienvenida (según condiciones)',
+    ],
+    bulletsEn: [
+      'Up to 15% completion discount on baby essentials',
+      'Easy WhatsApp sharing to avoid duplicate gifts',
+      'Welcome box perk for eligible Prime members',
+    ],
     ctaEs: 'Crear Lista de Nacimiento gratis',
     ctaEn: 'Create Baby Registry Free',
     idealForEs: 'Embarazadas, recién nacidos, baby shower y futuros papás',

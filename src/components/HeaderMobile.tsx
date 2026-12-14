@@ -476,20 +476,29 @@ export default function HeaderMobile({
 
       {/* 2. SUB-NAV MENÚ MÓVIL */}
       <nav aria-label={ui.navMenu} className="bg-[#1f2833] text-white border-t border-slate-700/60 shadow-inner px-3 py-2">
-        {/* Botones Destacados Móvil: Reacondicionados y Competición */}
-        <div className="mb-1.5 grid grid-cols-2 gap-2">
+        {/* Botones Destacados Móvil: Suscripciones Gratis, Reacondicionados y Competición */}
+        <div className="mb-1.5 grid grid-cols-3 gap-1.5">
+          <Link
+            href="/regalos-ultimo-minuto"
+            className="w-full h-8.5 flex items-center justify-center gap-1 px-1.5 rounded-xl bg-sky-950/90 hover:bg-sky-900 text-sky-200 text-[10.5px] font-black shadow-md border border-sky-400/60 active:scale-98 transition-colors"
+          >
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-sky-300 shrink-0" aria-hidden="true" />
+            <span className="tracking-tight truncate">
+              {localeKey === 'es' || localeKey === 'es-us' ? 'Suscripciones' : 'Free Trials'}
+            </span>
+          </Link>
           <Link
             href={localePath('/reacondicionados')}
-            className="w-full h-8.5 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-200 text-[11px] font-black shadow-md border-2 border-emerald-400 active:scale-98 transition-colors"
+            className="w-full h-8.5 flex items-center justify-center gap-1 px-1.5 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-200 text-[10.5px] font-black shadow-md border border-emerald-400/70 active:scale-98 transition-colors"
           >
             <span className="text-xs leading-none" aria-hidden="true">♻️</span>
             <span className="tracking-tight truncate">
-              {localeKey === 'es' || localeKey === 'es-us' ? 'Reacondicionados' : 'Refurbished'}
+              {localeKey === 'es' || localeKey === 'es-us' ? 'Reacond.' : 'Refurbished'}
             </span>
           </Link>
           <Link
             href={localePath('/competicion')}
-            className="w-full h-8.5 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-700 to-amber-600 text-white text-[11px] font-black shadow-md border border-red-400/60 active:scale-98 transition-colors"
+            className="w-full h-8.5 flex items-center justify-center gap-1 px-1.5 rounded-xl bg-gradient-to-r from-red-600 via-rose-700 to-amber-600 text-white text-[10.5px] font-black shadow-md border border-red-400/60 active:scale-98 transition-colors"
           >
             <span className="text-xs" aria-hidden="true">🏁</span>
             <span className="tracking-tight truncate">
