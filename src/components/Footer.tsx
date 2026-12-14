@@ -107,6 +107,7 @@ export default function Footer({ currentTheme }: FooterProps) {
               <li><Link href={localePath('/fiesta-revelacion-genero')} className="inline-block py-0.5 hover:underline">🎈 {tTerm('Fiesta Revelación de Género')}</Link></li>
               <li><Link href={localePath('/halloween')} className="inline-block py-0.5 hover:underline">🎃 {hubLabel('halloween')}</Link></li>
               <li><Link href={localePath('/regalos-gta-6')} className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-pink-300' : 'text-pink-700'}`}>🌴 {hubLabel('regalos-gta-6')}</Link></li>
+              <li><Link href="/harrypotter" className={`inline-block py-0.5 hover:underline font-bold ${isDark ? 'text-amber-300' : 'text-amber-800'}`}>⚡ Regalos de Harry Potter (Serie HBO)</Link></li>
             </ul>
           </div>
 

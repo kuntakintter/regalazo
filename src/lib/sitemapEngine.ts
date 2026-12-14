@@ -323,6 +323,16 @@ export function getAllCanonicalRouteSpecs(): CanonicalRouteSpec[] {
       esOnly: true,
     },
     {
+      id: 'hub:harrypotter',
+      baseEsPath: '/harrypotter',
+      category: 'ocasiones',
+      priority: 0.94,
+      changefreq: 'daily',
+      kind: 'hub',
+      slug: 'harrypotter',
+      esOnly: true,
+    },
+    {
       id: 'hub:sobre-nosotros',
       baseEsPath: '/sobre-nosotros',
       category: 'ocasiones',

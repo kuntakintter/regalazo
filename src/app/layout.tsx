@@ -208,6 +208,7 @@ export default function RootLayout({
           'Productos Reacondicionados Certificados Amazon Renewed',
           'Regalos para hombres y mujeres',
           'Regalos GTA 6 y gaming',
+          'Regalos de Harry Potter y especial serie HBO',
           'Votación de regalos en grupo por WhatsApp',
         ],
       },
@@ -266,6 +267,14 @@ export default function RootLayout({
         name: 'Regalos de Último Minuto 2026',
         description: 'Ideas de entrega instantánea con pruebas gratis de Amazon (Audible, Prime, Kindle Unlimited, Music) y envío en 24 h.',
         url: 'https://www.unbuenregalo.es/regalos-ultimo-minuto',
+      },
+      {
+        '@type': 'SiteNavigationElement',
+        '@id': 'https://www.unbuenregalo.es/#nav-harrypotter',
+        position: 8,
+        name: 'Regalos de Harry Potter y Especial Serie HBO',
+        description: 'Catálogo oficial de regalos de Harry Potter desde 7,95 €, LEGO Hogwarts, juegos en español y 7 audiolibros gratis en Audible.',
+        url: 'https://www.unbuenregalo.es/harrypotter',
       },
       {
         '@type': 'SiteNavigationElement',

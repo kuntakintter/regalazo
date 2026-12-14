@@ -476,7 +476,7 @@ export default function HeaderDesktop({
                     {PASSION_DROPDOWN_ITEMS.map((item) => (
                       <Link
                         key={item.slug}
-                        href={localePath(`/${item.slug}`)}
+                        href={item.slug === 'harrypotter' ? '/harrypotter' : localePath(`/${item.slug}`)}
                         onClick={() => setIsPassionsOpen(false)}
                         className="flex items-start gap-2.5 p-2 rounded-xl hover:bg-purple-50/70 border border-slate-100 hover:border-purple-200 transition-all group cursor-pointer"
                       >
@@ -534,6 +534,15 @@ export default function HeaderDesktop({
               className="px-3 py-1.5 rounded-md text-[13px] font-semibold text-pink-300 hover:bg-white/10 hover:text-pink-200 transition-colors whitespace-nowrap shrink-0"
             >
               GTA 6
+            </Link>
+
+            {/* 6b. HARRY POTTER */}
+            <Link
+              href="/harrypotter"
+              className="px-3 py-1.5 rounded-md text-[13px] font-bold text-amber-300 hover:bg-white/10 hover:text-amber-200 transition-colors whitespace-nowrap shrink-0"
+              title="Regalos de Harry Potter y Especial Serie HBO 2026–2027"
+            >
+              ⚡ Harry Potter
             </Link>
 
             {/* 7. CARTA PAPÁ NOEL */}

@@ -88,6 +88,7 @@ export const AGE_DROPDOWN_ITEMS = [
 ];
 
 export const PASSION_DROPDOWN_ITEMS = [
+  { termKey: 'Harry Potter', descTermKey: 'Especial Serie HBO, LEGO y Varitas', slug: 'harrypotter', icon: '⚡' },
   { termKey: 'Motoristas', descTermKey: 'Motoristas', slug: 'motoristas', icon: '🏍️' },
   { termKey: 'Gaming', descTermKey: 'Videojuegos y Setup Gamer', slug: 'gaming', icon: '🎮' },
   { termKey: 'Amantes del Café', descTermKey: 'Gourmet, Café y Coctelería', slug: 'amantes-del-cafe', icon: '☕' },
@@ -657,7 +658,7 @@ export default function HeaderMobile({
                     {PASSION_DROPDOWN_ITEMS.map((item) => (
                       <Link
                         key={item.slug}
-                        href={localePath(`/${item.slug}`)}
+                        href={item.slug === 'harrypotter' ? '/harrypotter' : localePath(`/${item.slug}`)}
                         onClick={() => setIsPassionsOpen(false)}
                         className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-purple-50 border border-slate-100 transition-colors group"
                       >
