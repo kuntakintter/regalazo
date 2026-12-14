@@ -27,6 +27,7 @@ import {
   TrendingUp,
   Gift,
   ChevronRight,
+  ChevronDown,
   ShoppingBag,
   Compass,
   ArrowRight,
@@ -193,32 +194,43 @@ export default function AgeLandingView({
           {/* THEMATIC EXPLORATION: SLEEK MOBILE PILL STRIP + DESKTOP GRID */}
           {subcategoryList.length > 0 && (
             <>
-              {/* MOBILE: Clean modern app-style horizontal swipe pill strip (no bulky box, no vertical wall) */}
-              <div className="sm:hidden mb-4 text-left">
-                <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
-                    <Compass className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
-                    <span>{ui.exploreThemesTitle}</span>
+              {/* MOBILE: Clean 1-line dropdown trigger that expands into a symmetrical 2-col grid (zero horizontal scroll, zero vertical bloat when closed) */}
+              <details className="sm:hidden group mb-3.5 text-left rounded-2xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
+                <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none px-3.5 py-2.5 flex items-center justify-between gap-2 bg-white active:bg-slate-50">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-7 h-7 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                      <Compass className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-black text-slate-900 truncate">
+                      {ui.exploreThemesTitle}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-extrabold shrink-0">
+                    <span>{subcategoryList.length}</span>
+                    <ChevronDown
+                      className="w-3.5 h-3.5 text-slate-600 transition-transform duration-200 group-open:rotate-180"
+                      aria-hidden="true"
+                    />
                   </span>
-                  <span className="text-[10px] font-bold text-slate-500 shrink-0">
-                    {subcategoryList.length} {ui.themesCountWord} →
-                  </span>
-                </div>
-                <div className="relative -mx-3.5 px-3.5">
-                  <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                </summary>
+
+                <div className="p-2.5 border-t border-slate-100 bg-slate-50/70">
+                  <div className="grid grid-cols-2 gap-2">
                     {subcategoryList.map((sub) => (
                       <Link
                         key={sub.slug}
                         href={localePath(`/${ageSlug}/${sub.slug}`)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-slate-200 text-slate-800 active:bg-[#131921] active:text-white text-xs font-bold whitespace-nowrap shrink-0 shadow-2xs transition-colors"
+                        className="flex items-center justify-between gap-1.5 px-3 py-2.5 rounded-xl bg-white border border-slate-200/90 text-slate-800 active:bg-[#131921] active:text-white shadow-2xs transition-colors"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" aria-hidden="true" />
-                        <span>{tTerm(sub.label)}</span>
+                        <span className="text-[11.5px] font-bold leading-tight line-clamp-2">
+                          {tTerm(sub.label)}
+                        </span>
+                        <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
                       </Link>
                     ))}
                   </div>
                 </div>
-              </div>
+              </details>
 
               {/* DESKTOP / TABLET: Editorial Category Grid */}
               <div className="hidden sm:block max-w-4xl mx-auto mb-10 text-left rounded-3xl overflow-hidden border-2 border-slate-300 bg-white shadow-lg">
