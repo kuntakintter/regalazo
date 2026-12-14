@@ -10,6 +10,7 @@ import AmazonLiveSearchCard from '@/components/AmazonLiveSearchCard';
 import AmazonGridDiscoveryCard from '@/components/AmazonGridDiscoveryCard';
 import ThemeAtmosphere from '@/components/ThemeAtmosphere';
 import TopPodium from '@/components/TopPodium';
+import GeoTop5Summary from '@/components/GeoTop5Summary';
 import AgeStageInterlinking from '@/components/AgeStageInterlinking';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import {
@@ -287,14 +288,40 @@ export default function FilterLandingView({
           </div>
         </section>
 
-        {/* PODIUM & FILTERED PRODUCTS */}
+        {/* GEO TOP 5 SUMMARY, PODIUM & FILTERED PRODUCTS */}
         <section className="mb-8 sm:mb-14">
+          {matchedProducts.length >= 3 && (
+            <GeoTop5Summary
+              products={matchedProducts}
+              profileLabel={
+                localeKey === 'es' || localeKey === 'es-us'
+                  ? meta.h1.split(':')[0].replace(/^Regalos\s+(?:para\s+)?/i, '').replace(/\s*\(202\d\).*$/i, '').trim()
+                  : meta.h1.split(':')[0].trim()
+              }
+              customHeading={
+                localeKey === 'es' || localeKey === 'es-us'
+                  ? `Top 5 mejores ${meta.h1.split(':')[0].replace(/\s*\(202\d\).*$/i, '').trim().replace(/^./, (c) => c.toLowerCase())} en 2026`
+                  : undefined
+              }
+              rankOptions={{
+                allowBabyBasics: ageRoute?.ageId === '0-3',
+                preferGender:
+                  filterSlug === 'regalos-para-ella'
+                    ? 'girl'
+                    : filterSlug === 'regalos-para-el'
+                    ? 'boy'
+                    : undefined,
+              }}
+            />
+          )}
+
           {matchedProducts.length >= 3 && (
             <TopPodium
               products={matchedProducts}
               filterLabel={localizedLabel}
-              showTable={true}
+              showTable={false}
               omitSchema={true}
+              allowBabyBasics={ageRoute?.ageId === '0-3'}
             />
           )}
 

@@ -10,6 +10,7 @@ import AmazonLiveSearchCard from '@/components/AmazonLiveSearchCard';
 import AmazonGridDiscoveryCard from '@/components/AmazonGridDiscoveryCard';
 import ThemeAtmosphere from '@/components/ThemeAtmosphere';
 import TopPodium from '@/components/TopPodium';
+import GeoTop5Summary from '@/components/GeoTop5Summary';
 import ChristmasCountdown from '@/components/ChristmasCountdown';
 import SeoFaq from '@/components/SeoFaq';
 import {
@@ -393,6 +394,18 @@ export default function NavidadView({
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
+        )}
+
+        {/* GEO TOP 5 SUMMARY TABLE (AI citation-ready) */}
+        {sortedDisplayProducts.length >= 3 && (
+          <GeoTop5Summary
+            products={sortedDisplayProducts}
+            profileLabel={
+              localeKey === 'es' || localeKey === 'es-us'
+                ? 'Navidad y Reyes'
+                : hubMeta.breadcrumbLabel
+            }
+          />
         )}
 
         {/* TOP PODIUM */}

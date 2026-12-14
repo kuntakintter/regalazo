@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import Image from 'next/image';
 import { Product } from '@/data/products';
 import { getAmazonProductUrl } from '@/lib/amazon';
+import { scoreGiftProduct } from '@/lib/giftRanking';
 import { useVoting } from '@/context/VotingContext';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
 import {
@@ -26,6 +27,7 @@ interface TopPodiumProps {
   isDark?: boolean;
   showTable?: boolean;
   omitSchema?: boolean;
+  allowBabyBasics?: boolean;
 }
 
 function getProductFamily(p: Product): string {
@@ -49,7 +51,7 @@ function getProductFamily(p: Product): string {
   return (p.subcategory || p.category || 'other').toLowerCase();
 }
 
-export default function TopPodium({ products, filterLabel, isDark = false, showTable = false, omitSchema = false }: TopPodiumProps) {
+export default function TopPodium({ products, filterLabel, isDark = false, showTable = false, omitSchema = false, allowBabyBasics = false }: TopPodiumProps) {
   const { ui, langCode, amazonRegion, formatPrice } = useActiveLocale();
   const { toggleItem, isItemInList } = useVoting();
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
@@ -95,11 +97,11 @@ export default function TopPodium({ products, filterLabel, isDark = false, showT
   const podiumSets = useMemo(() => {
     if (!products || products.length < 3) return [];
 
-    const sorted = [...products].sort((a, b) => {
-      const scoreA = (a.reviewsCount || 0) * (a.rating || 1);
-      const scoreB = (b.reviewsCount || 0) * (b.rating || 1);
-      return scoreB - scoreA;
-    });
+    const sorted = [...products].sort(
+      (a, b) =>
+        scoreGiftProduct(b, { allowBabyBasics }) -
+        scoreGiftProduct(a, { allowBabyBasics })
+    );
 
     const sets: Array<[Product, Product, Product]> = [];
     const usedIds = new Set<string>();
@@ -136,7 +138,7 @@ export default function TopPodium({ products, filterLabel, isDark = false, showT
     }
 
     return sets;
-  }, [products]);
+  }, [products, allowBabyBasics]);
 
   useEffect(() => {
     if (activeSetIndex >= podiumSets.length) {
@@ -247,13 +249,13 @@ export default function TopPodium({ products, filterLabel, isDark = false, showT
 
   const top10ComparisonList = useMemo(() => {
     if (!products || products.length === 0) return [];
-    const sorted = [...products].sort((a, b) => {
-      const scoreA = (a.reviewsCount || 0) * (a.rating || 1);
-      const scoreB = (b.reviewsCount || 0) * (b.rating || 1);
-      return scoreB - scoreA;
-    });
+    const sorted = [...products].sort(
+      (a, b) =>
+        scoreGiftProduct(b, { allowBabyBasics }) -
+        scoreGiftProduct(a, { allowBabyBasics })
+    );
     return sorted.slice(0, 10);
-  }, [products]);
+  }, [products, allowBabyBasics]);
 
   const awardForRank = (idx: number) => {
     if (idx === 0) return `🥇 #1 ${ui.podiumAwards[0]}`;

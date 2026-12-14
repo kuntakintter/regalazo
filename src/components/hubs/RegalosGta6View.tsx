@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import GeoTop5Summary from '@/components/GeoTop5Summary';
 import SeoFaq from '@/components/SeoFaq';
 import {
   GTA_PRODUCTS,
@@ -318,6 +319,17 @@ export default function RegalosGta6View({
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+        {/* GEO TOP 5 SUMMARY TABLE (AI citation-ready + instant gamer overview) */}
+        <GeoTop5Summary
+          products={schemaProducts}
+          profileLabel={
+            localeKey === 'es' || localeKey === 'es-us'
+              ? 'fans de GTA 6'
+              : hubMeta.breadcrumbLabel
+          }
+          isDark={true}
+        />
+
         {/* Category Filters */}
         <div className="mb-6">
           <div className="flex items-center justify-between mb-3">

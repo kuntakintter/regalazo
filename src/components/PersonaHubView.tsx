@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
 import TopPodium from '@/components/TopPodium';
+import GeoTop5Summary from '@/components/GeoTop5Summary';
 import SeoFaq from '@/components/SeoFaq';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import { Product } from '@/data/products';
@@ -509,12 +510,41 @@ export default function PersonaHubView({
           </div>
         </section>
 
-        {/* TOP 3 PODIUM + QUICK COMPARISON TABLE (localized natively, omitSchema=true since ItemList is emitted above) */}
+        {/* GEO TOP 5 SUMMARY TABLE (AI citation-ready + instant buyer overview) */}
+        <GeoTop5Summary
+          products={poolProducts}
+          profileLabel={
+            localeKey === 'es' || localeKey === 'es-us'
+              ? personaKey === 'hombre'
+                ? 'hombres'
+                : personaKey === 'mujer'
+                ? 'mujeres'
+                : personaKey === 'novio'
+                ? 'tu novio'
+                : personaKey === 'novia'
+                ? 'tu novia'
+                : personaKey === 'under20'
+                ? 'por menos de 20 €'
+                : 'los que tienen de todo'
+              : hubMeta.breadcrumbLabel
+          }
+          esPreposition={personaKey === 'under20' ? '' : 'para'}
+          rankOptions={{
+            preferGender:
+              personaKey === 'hombre' || personaKey === 'novio'
+                ? 'boy'
+                : personaKey === 'mujer' || personaKey === 'novia'
+                ? 'girl'
+                : undefined,
+          }}
+        />
+
+        {/* TOP 3 PODIUM (localized natively, omitSchema=true since ItemList is emitted above) */}
         <div className="mb-4 sm:mb-8">
           <TopPodium
             products={poolProducts}
             filterLabel={personaLabels.podiumLabel}
-            showTable={true}
+            showTable={false}
             omitSchema={true}
           />
         </div>

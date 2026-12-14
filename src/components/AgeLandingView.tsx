@@ -10,6 +10,7 @@ import AmazonLiveSearchCard from '@/components/AmazonLiveSearchCard';
 import AmazonGridDiscoveryCard from '@/components/AmazonGridDiscoveryCard';
 import ThemeAtmosphere from '@/components/ThemeAtmosphere';
 import TopPodium from '@/components/TopPodium';
+import GeoTop5Summary from '@/components/GeoTop5Summary';
 import AgeStageInterlinking from '@/components/AgeStageInterlinking';
 import ExpertBuyerTips from '@/components/ExpertBuyerTips';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
@@ -266,10 +267,22 @@ export default function AgeLandingView({
 
         {/* PRODUCTS GRID */}
         <section className="mb-8 sm:mb-14">
+          <GeoTop5Summary
+            products={ageProducts}
+            profileLabel={meta.h1.split(':')[0].replace(/^Regalos\s+(?:para\s+)?/i, '').replace(/\s*\(202\d\).*$/i, '').trim()}
+            customHeading={
+              localeKey === 'es' || localeKey === 'es-us'
+                ? `Top 5 mejores ${meta.h1.split(':')[0].replace(/\s*\(202\d\).*$/i, '').trim().replace(/^./, (c) => c.toLowerCase())} en 2026`
+                : undefined
+            }
+            rankOptions={{ allowBabyBasics: routeMeta.ageId === '0-3' }}
+          />
+
           <TopPodium
             products={ageProducts}
             filterLabel={meta.h1}
             omitSchema={true}
+            allowBabyBasics={routeMeta.ageId === '0-3'}
           />
 
           <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">

@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
 import TopPodium from '@/components/TopPodium';
+import GeoTop5Summary from '@/components/GeoTop5Summary';
 import SeoFaq from '@/components/SeoFaq';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import { parsePrice } from '@/lib/amazon';
@@ -130,13 +131,33 @@ export default function GoldenGiftLandingView({ slug }: { slug: GoldenLandingSlu
           </div>
         </section>
 
-        {/* Top 3 Podium + Quick Comparison Table for instant Amazon conversion */}
+        {/* GEO TOP 5 SUMMARY TABLE (AI citation-ready + instant buyer overview) */}
+        {baseProducts.length >= 3 && (
+          <GeoTop5Summary
+            products={baseProducts}
+            profileLabel={
+              slug === 'regalos-amigo-invisible'
+                ? 'Amigo Invisible'
+                : slug === 'regalos-para-madres'
+                ? 'madres'
+                : slug === 'regalos-para-padres'
+                ? 'padres'
+                : slug === 'regalos-para-amigos'
+                ? 'amigos'
+                : slug === 'regalos-para-abuelos'
+                ? 'abuelos'
+                : config.breadcrumbLabel
+            }
+          />
+        )}
+
+        {/* Top 3 Podium */}
         {baseProducts.length >= 3 && (
           <div className="mb-6">
             <TopPodium
               products={baseProducts}
               filterLabel={config.breadcrumbLabel}
-              showTable={true}
+              showTable={false}
               omitSchema={true}
             />
           </div>
