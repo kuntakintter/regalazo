@@ -209,13 +209,13 @@ export default function RegalosUltimoMinutoView() {
           {/* Breadcrumb inside dark hero */}
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-sky-200/90 mb-5 flex-nowrap overflow-x-auto whitespace-nowrap"
+            className="flex items-center gap-1.5 text-xs text-sky-200/90 mb-4 sm:mb-5 min-w-0 overflow-hidden"
           >
-            <Link href="/" className="hover:text-white transition-colors font-medium">
+            <Link href="/" className="hover:text-white transition-colors font-medium shrink-0">
               Inicio
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-sky-400/70" aria-hidden="true" />
-            <span className="text-[#ffd814] font-bold">
+            <ChevronRight className="w-3.5 h-3.5 text-sky-400/70 shrink-0" aria-hidden="true" />
+            <span className="text-[#ffd814] font-bold truncate min-w-0">
               Suscripciones Gratis y Regalos de Último Minuto
             </span>
           </nav>

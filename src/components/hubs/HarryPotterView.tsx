@@ -145,13 +145,13 @@ export default function HarryPotterView() {
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-amber-200/90 mb-5 flex-nowrap overflow-x-auto whitespace-nowrap"
+            className="flex items-center gap-1.5 text-xs text-amber-200/90 mb-4 sm:mb-5 min-w-0 overflow-hidden"
           >
-            <Link href="/" className="hover:text-white transition-colors font-medium">
+            <Link href="/" className="hover:text-white transition-colors font-medium shrink-0">
               Inicio
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-amber-400/70" aria-hidden="true" />
-            <span className="text-[#ffd814] font-bold">Especial Harry Potter 2026–2027</span>
+            <ChevronRight className="w-3.5 h-3.5 text-amber-400/70 shrink-0" aria-hidden="true" />
+            <span className="text-[#ffd814] font-bold truncate min-w-0">Especial Harry Potter 2026–2027</span>
           </nav>
 
           {/* 12-Col Split Hero */}

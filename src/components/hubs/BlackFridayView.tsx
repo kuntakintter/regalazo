@@ -657,12 +657,12 @@ export default function BlackFridayView() {
 
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-10 relative z-10">
           {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-300 mb-2 sm:mb-4 flex-nowrap overflow-x-auto whitespace-nowrap">
-            <Link href={localePath('/')} className="hover:text-amber-300 transition-colors font-medium">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-300 mb-2 sm:mb-4 min-w-0 overflow-hidden">
+            <Link href={localePath('/')} className="hover:text-amber-300 transition-colors font-medium shrink-0">
               Inicio
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-            <span className="text-amber-300 font-bold">Black Friday 2026</span>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+            <span className="text-amber-300 font-bold truncate min-w-0">Black Friday 2026</span>
           </nav>
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 mb-3 sm:mb-6">

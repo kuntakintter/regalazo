@@ -15,6 +15,7 @@ import ContextualBountyBanner, { ContextualBountyVariant } from '@/components/Co
 import AgeStageInterlinking from '@/components/AgeStageInterlinking';
 import ExpertBuyerTips from '@/components/ExpertBuyerTips';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
+import { AGE_CATEGORIES } from '@/data/categories';
 import { Product } from '@/data/products';
 import { SEO_AGE_ROUTES, getSubcategorySlugMap } from '@/lib/seoRoutes';
 import { BASE_SITE_URL } from '@/lib/filterRoutes';
@@ -60,6 +61,13 @@ export default function AgeLandingView({
     () => getLocalizedAgeMeta(localeKey, ageSlug, activeCurrency),
     [localeKey, ageSlug, activeCurrency]
   );
+
+  const shortAgeLabel = useMemo(() => {
+    if (!routeMeta) return meta.h1;
+    if (routeMeta.ageId === 'reveal') return tTerm('Fiesta Revelación de Género');
+    const ageCat = AGE_CATEGORIES.find((c) => c.id === routeMeta.ageId);
+    return ageCat ? tTerm(ageCat.label) : meta.h1;
+  }, [routeMeta, meta.h1, tTerm]);
 
   const subcategoryList = useMemo(
     () => (routeMeta ? getSubcategorySlugMap(routeMeta.ageId) : []),
@@ -161,19 +169,19 @@ export default function AgeLandingView({
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-semibold text-slate-700 mb-2 sm:mb-6 flex-nowrap sm:flex-wrap overflow-x-auto whitespace-nowrap"
+          className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-2 sm:mb-6 min-w-0 overflow-hidden"
         >
           <Link
             href={localePath('/')}
-            className="hover:text-indigo-800 transition-colors py-1"
+            className="hover:text-indigo-800 transition-colors py-1 shrink-0"
           >
             {ui.breadcrumbHome}
           </Link>
           <ChevronRight
-            className={`w-3.5 h-3.5 text-slate-500 ${isRtl ? 'rotate-180' : ''}`}
+            className={`w-3.5 h-3.5 text-slate-500 shrink-0 ${isRtl ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />
-          <span className="text-slate-950 font-bold">{meta.h1}</span>
+          <span className="text-slate-950 font-bold truncate min-w-0">{shortAgeLabel}</span>
         </nav>
 
         {/* HERO SEO SECTION */}

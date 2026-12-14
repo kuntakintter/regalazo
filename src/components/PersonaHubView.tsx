@@ -460,20 +460,20 @@ export default function PersonaHubView({
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-6 w-full">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-2 sm:mb-4 text-xs text-slate-600 flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto whitespace-nowrap">
-          <Link href={localePath('/')} className="hover:underline hover:text-slate-900">
+        <nav aria-label="Breadcrumb" className="mb-2 sm:mb-4 text-xs text-slate-600 flex items-center gap-1.5 min-w-0 overflow-hidden">
+          <Link href={localePath('/')} className="hover:underline hover:text-slate-900 shrink-0">
             {ui.breadcrumbHome}
           </Link>
           {parentBreadcrumbSlug && parentMeta && (
             <>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-              <Link href={localePath(`/${parentBreadcrumbSlug}`)} className="hover:underline hover:text-slate-900">
+              <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+              <Link href={localePath(`/${parentBreadcrumbSlug}`)} className="hover:underline hover:text-slate-900 truncate max-w-[42%] sm:max-w-none shrink-0">
                 {parentMeta.breadcrumbLabel}
               </Link>
             </>
           )}
-          <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-          <span className="font-bold text-slate-900">{hubMeta.breadcrumbLabel}</span>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+          <span className="font-bold text-slate-900 truncate min-w-0">{hubMeta.breadcrumbLabel}</span>
         </nav>
 
         {/* HERO BANNER */}

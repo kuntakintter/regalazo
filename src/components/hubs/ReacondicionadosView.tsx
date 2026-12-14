@@ -773,12 +773,12 @@ export default function ReacondicionadosView({
       {/* 1. HERO & OFFICIAL AMAZON RENEWED WARRANTY EXPLANATION */}
       <section className="relative bg-gradient-to-br from-[#062019] via-[#0a2e23] to-[#0f172a] text-white border-b-4 border-emerald-400 overflow-visible z-30">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-10 relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-emerald-200 mb-2 sm:mb-4 flex-nowrap overflow-x-auto whitespace-nowrap">
-            <Link href={localePath('/')} className="hover:text-white transition-colors font-medium">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-emerald-200 mb-2 sm:mb-4 min-w-0 overflow-hidden">
+            <Link href={localePath('/')} className="hover:text-white transition-colors font-medium shrink-0">
               {isEs ? 'Inicio' : 'Home'}
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-emerald-500" />
-            <span className="text-emerald-300 font-bold">
+            <ChevronRight className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+            <span className="text-emerald-300 font-bold truncate min-w-0">
               {isEs ? 'Reacondicionados Certificados Amazon' : 'Certified Amazon Renewed (Refurbished)'}
             </span>
           </nav>

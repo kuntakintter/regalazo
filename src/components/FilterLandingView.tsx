@@ -13,6 +13,7 @@ import TopPodium from '@/components/TopPodium';
 import GeoTop5Summary from '@/components/GeoTop5Summary';
 import AgeStageInterlinking from '@/components/AgeStageInterlinking';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
+import { AGE_CATEGORIES } from '@/data/categories';
 import {
   SEO_FILTER_ROUTES,
   BASE_SITE_URL,
@@ -81,6 +82,13 @@ export default function FilterLandingView({
         : null,
     [localeKey, ageSlug, ageRoute, activeCurrency]
   );
+
+  const shortAgeLabel = useMemo(() => {
+    if (!ageRoute) return ageMeta?.h1 || '';
+    if (ageRoute.ageId === 'reveal') return tTerm('Fiesta Revelación de Género');
+    const ageCat = AGE_CATEGORIES.find((c) => c.id === ageRoute.ageId);
+    return ageCat ? tTerm(ageCat.label) : ageMeta?.h1 || '';
+  }, [ageRoute, ageMeta, tTerm]);
 
   const labels = useMemo(
     () => getHubLabels(localeKey, activeCurrency),
@@ -227,33 +235,33 @@ export default function FilterLandingView({
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-semibold text-slate-700 mb-2 sm:mb-6 flex-nowrap sm:flex-wrap overflow-x-auto whitespace-nowrap"
+          className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-2 sm:mb-6 min-w-0 overflow-hidden"
         >
           <Link
             href={localePath('/')}
-            className="hover:text-indigo-800 transition-colors py-1"
+            className="hover:text-indigo-800 transition-colors py-1 shrink-0"
           >
             {ui.breadcrumbHome}
           </Link>
           {ageSlug && ageMeta && (
             <>
               <ChevronRight
-                className={`w-3.5 h-3.5 text-slate-500 ${isRtl ? 'rotate-180' : ''}`}
+                className={`w-3.5 h-3.5 text-slate-500 shrink-0 ${isRtl ? 'rotate-180' : ''}`}
                 aria-hidden="true"
               />
               <Link
                 href={localePath(`/${ageSlug}`)}
-                className="hover:text-indigo-800 transition-colors py-1"
+                className="hover:text-indigo-800 transition-colors py-1 truncate max-w-[42%] sm:max-w-none shrink-0"
               >
-                {ageMeta.h1}
+                {shortAgeLabel}
               </Link>
             </>
           )}
           <ChevronRight
-            className={`w-3.5 h-3.5 text-slate-500 ${isRtl ? 'rotate-180' : ''}`}
+            className={`w-3.5 h-3.5 text-slate-500 shrink-0 ${isRtl ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />
-          <span className="text-slate-950 font-bold">{localizedLabel}</span>
+          <span className="text-slate-950 font-bold truncate min-w-0">{localizedLabel}</span>
         </nav>
 
         {/* HERO */}
