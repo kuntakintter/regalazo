@@ -190,63 +190,93 @@ export default function AgeLandingView({
             {meta.description}
           </p>
 
-          {/* THEMATIC EXPLORATION BOX (AMAZON-STYLE CATEGORY NAV) */}
+          {/* THEMATIC EXPLORATION: SLEEK MOBILE PILL STRIP + DESKTOP GRID */}
           {subcategoryList.length > 0 && (
-            <div className="max-w-4xl mx-auto mb-3 sm:mb-10 text-left rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-slate-300 bg-white shadow-lg">
-              <div className="bg-[#131921] px-3 sm:px-5 py-2 sm:py-3.5 border-b-2 border-amber-400/60 flex items-center justify-between text-white gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-[#febd69] text-slate-950 flex items-center justify-center font-black shadow-xs shrink-0">
-                    <Compass className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <h2 className="text-xs sm:text-sm font-black text-[#febd69] uppercase tracking-wider">
-                      {ui.exploreThemesTitle}
-                    </h2>
-                    <p className="text-[11px] text-slate-300 hidden sm:block">
-                      {ui.exploreThemesSubtitle}
-                    </p>
-                  </div>
+            <>
+              {/* MOBILE: Clean modern app-style horizontal swipe pill strip (no bulky box, no vertical wall) */}
+              <div className="sm:hidden mb-4 text-left">
+                <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                    <Compass className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
+                    <span>{ui.exploreThemesTitle}</span>
+                  </span>
+                  <span className="text-[10px] font-bold text-slate-500 shrink-0">
+                    {subcategoryList.length} {ui.themesCountWord} →
+                  </span>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-amber-300 border border-white/20 shrink-0">
-                  {subcategoryList.length} {ui.themesCountWord}
-                </span>
-              </div>
-
-              <div className="p-2.5 sm:p-5 bg-gradient-to-b from-slate-50/80 via-white to-amber-50/30">
-                <div className="flex flex-nowrap overflow-x-auto sm:grid sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-2.5 pb-1 sm:pb-0 [&>*]:shrink-0 sm:[&>*]:shrink [&>*]:whitespace-nowrap sm:[&>*]:whitespace-normal">
-                  {subcategoryList.map((sub) => (
-                    <Link
-                      key={sub.slug}
-                      href={localePath(`/${ageSlug}/${sub.slug}`)}
-                      className="group relative flex items-center justify-between p-3 rounded-2xl bg-white hover:bg-[#131921] border-2 border-slate-200 hover:border-[#131921] text-slate-900 hover:text-white transition-all shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                        <span className="w-2 h-2 rounded-full bg-amber-500 group-hover:scale-125 transition-transform shrink-0" aria-hidden="true" />
-                        <span className="text-xs font-bold truncate group-hover:text-amber-200 transition-colors">
-                          {tTerm(sub.label)}
-                        </span>
-                      </div>
-                      <ArrowRight
-                        className={`w-3.5 h-3.5 text-slate-600 group-hover:text-[#febd69] transition-all shrink-0 ${
-                          isRtl ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  ))}
+                <div className="relative -mx-3.5 px-3.5">
+                  <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    {subcategoryList.map((sub) => (
+                      <Link
+                        key={sub.slug}
+                        href={localePath(`/${ageSlug}/${sub.slug}`)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-slate-200 text-slate-800 active:bg-[#131921] active:text-white text-xs font-bold whitespace-nowrap shrink-0 shadow-2xs transition-colors"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" aria-hidden="true" />
+                        <span>{tTerm(sub.label)}</span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <div className="hidden sm:flex px-5 py-2.5 bg-slate-50 border-t border-slate-200/80 flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-slate-700">
-                <span className="flex items-center gap-1.5 font-medium">
-                  <span className="text-amber-800 font-black" aria-hidden="true">✓</span>
-                  <span>{ui.verifiedCatalogNote}</span>
-                </span>
-                <span className="font-bold text-slate-800">
-                  {ageProducts.length} {ui.analyzedWord}
-                </span>
+              {/* DESKTOP / TABLET: Editorial Category Grid */}
+              <div className="hidden sm:block max-w-4xl mx-auto mb-10 text-left rounded-3xl overflow-hidden border-2 border-slate-300 bg-white shadow-lg">
+                <div className="bg-[#131921] px-5 py-3.5 border-b-2 border-amber-400/60 flex items-center justify-between text-white gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-8 h-8 rounded-xl bg-[#febd69] text-slate-950 flex items-center justify-center font-black shadow-xs shrink-0">
+                      <Compass className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="text-sm font-black text-[#febd69] uppercase tracking-wider">
+                        {ui.exploreThemesTitle}
+                      </h2>
+                      <p className="text-[11px] text-slate-300">
+                        {ui.exploreThemesSubtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-amber-300 border border-white/20 shrink-0">
+                    {subcategoryList.length} {ui.themesCountWord}
+                  </span>
+                </div>
+
+                <div className="p-5 bg-gradient-to-b from-slate-50/80 via-white to-amber-50/30">
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
+                    {subcategoryList.map((sub) => (
+                      <Link
+                        key={sub.slug}
+                        href={localePath(`/${ageSlug}/${sub.slug}`)}
+                        className="group relative flex items-center justify-between p-3 rounded-2xl bg-white hover:bg-[#131921] border-2 border-slate-200 hover:border-[#131921] text-slate-900 hover:text-white transition-all shadow-xs hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                          <span className="w-2 h-2 rounded-full bg-amber-500 group-hover:scale-125 transition-transform shrink-0" aria-hidden="true" />
+                          <span className="text-xs font-bold truncate group-hover:text-amber-200 transition-colors">
+                            {tTerm(sub.label)}
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className={`w-3.5 h-3.5 text-slate-600 group-hover:text-[#febd69] transition-all shrink-0 ${
+                            isRtl ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex px-5 py-2.5 bg-slate-50 border-t border-slate-200/80 items-center justify-between gap-1 text-[11px] text-slate-700">
+                  <span className="flex items-center gap-1.5 font-medium">
+                    <span className="text-amber-800 font-black" aria-hidden="true">✓</span>
+                    <span>{ui.verifiedCatalogNote}</span>
+                  </span>
+                  <span className="font-bold text-slate-800">
+                    {ageProducts.length} {ui.analyzedWord}
+                  </span>
+                </div>
               </div>
-            </div>
+            </>
           )}
 
           {/* Trust badges */}
