@@ -96,7 +96,6 @@ export default function AmazonGridDiscoveryCard({
           </div>
 
           <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-slate-600 font-normal mb-2">
-            <span className="text-[#007185] font-black text-xs">✓ Prime</span>
             <span className="truncate">{ui.freeShippingPrime}</span>
           </div>
 

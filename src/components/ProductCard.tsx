@@ -231,14 +231,14 @@ export default function ProductCard({ product, rankBadge, eager = false }: Produ
           </div>
         </div>
 
-        {/* Price, Prime & High-Converting Gold CTA + Heart Vote */}
+        {/* Price & CTA */}
         <div className="pt-1 mt-auto">
           <div className="flex items-baseline justify-between gap-2 mb-3">
             <span className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
               {formatPrice(product.priceText)}
             </span>
-            <span className="text-[11px] sm:text-xs font-extrabold text-[#007185] whitespace-nowrap">
-              ✓prime
+            <span className="text-[10.5px] font-semibold text-slate-500 whitespace-nowrap">
+              {ui.podiumPriceLabel}
             </span>
           </div>
 

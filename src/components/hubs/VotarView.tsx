@@ -373,8 +373,8 @@ function VotingContent() {
                     <span className="text-xl font-black text-slate-950 tracking-tight">
                       {formatPrice(product.priceText)}
                     </span>
-                    <span className="text-xs font-extrabold text-[#00a8e1]">
-                      ✓prime
+                    <span className="text-[11px] font-semibold text-slate-500">
+                      {ui.podiumPriceLabel}
                     </span>
                   </div>
 

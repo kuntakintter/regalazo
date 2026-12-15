@@ -458,9 +458,8 @@ function RefurbishedProductCard({ item }: { item: RefurbishedProduct }) {
           </div>
 
           <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-slate-600 font-normal mb-2">
-            <span className="text-[#007185] font-black text-xs">✓prime</span>
-            <span className="text-slate-700 font-medium">
-              {isEs ? '1 Año de Garantía Oficial' : '1-Year Official Warranty'}
+            <span className="text-emerald-700 font-bold">
+              ✓ {isEs ? '1 Año de Garantía Oficial' : '1-Year Official Warranty'}
             </span>
           </div>
 

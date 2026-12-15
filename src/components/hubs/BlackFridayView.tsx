@@ -674,7 +674,7 @@ export default function BlackFridayView() {
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold text-[11px]">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Precios y fotos 100% reales en directo ({amazonSiteName})</span>
+                  <span>Selección editorial de ofertas en {amazonSiteName}</span>
                 </span>
               </div>
 

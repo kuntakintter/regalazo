@@ -1,29 +1,55 @@
-function parseNumericPrice(raw) {
-  if (!raw) return 0;
-  const cleaned = raw.replace(/\u00a0/g, ' ').replace(/[^0-9.,]/g, '').trim();
-  if (!cleaned) return 0;
-  // European format: 1.299,99 or 79,99
-  if (cleaned.includes(',') && (!cleaned.includes('.') || cleaned.lastIndexOf(',') > cleaned.lastIndexOf('.'))) {
-    return parseFloat(cleaned.replace(/\./g, '').replace(',', '.')) || 0;
-  }
-  // US format: 1,299.99 or 79.99
-  return parseFloat(cleaned.replace(/,/g, '')) || 0;
-}
+/**
+ * Cloudflare Pages Function: /api/live-search
+ * Uses ONLY the official Amazon Creators API v3.2 (OAuth2 LwA EU endpoint).
+ * Zero HTML scraping. While the Associates account is below the 10-shipped-sales / 30-day
+ * eligibility threshold (403 AssociateNotEligible), it returns an empty result set gracefully
+ * so the frontend falls back to curated catalog matches + direct official Amazon search links.
+ */
 
-function formatMoney(amount, isIntl) {
-  if (!amount || amount <= 0) return '';
-  if (isIntl) {
+let cachedToken = null;
+let cachedTokenExpiresAt = 0;
+
+function formatMoney(amount, currency, isIntl) {
+  if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) return '';
+  if (currency === 'USD' || isIntl) {
     return `$${amount.toFixed(2)}`;
   }
   return `${amount.toFixed(2).replace('.', ',')} €`;
+}
+
+async function getCreatorsAccessToken(clientId, clientSecret) {
+  const now = Date.now();
+  if (cachedToken && now < cachedTokenExpiresAt - 60_000) {
+    return cachedToken;
+  }
+
+  const res = await fetch('https://api.amazon.co.uk/auth/o2/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      grant_type: 'client_credentials',
+      client_id: clientId,
+      client_secret: clientSecret,
+      scope: 'creatorsapi::default',
+    }),
+  });
+
+  if (!res.ok) return null;
+  const data = await res.json();
+  if (!data || !data.access_token) return null;
+
+  cachedToken = data.access_token;
+  const ttlSeconds = Number(data.expires_in) || 3600;
+  cachedTokenExpiresAt = now + ttlSeconds * 1000;
+  return cachedToken;
 }
 
 export async function onRequestGet(context) {
   const { request, env } = context;
   try {
     const url = new URL(request.url);
-    const query = url.searchParams.get('q');
-    const limit = Math.min(40, Math.max(1, parseInt(url.searchParams.get('limit') || '8', 10)));
+    const query = (url.searchParams.get('q') || '').trim();
+    const limit = Math.min(10, Math.max(1, parseInt(url.searchParams.get('limit') || '8', 10)));
     const page = Math.min(10, Math.max(1, parseInt(url.searchParams.get('page') || '1', 10)));
     const minPrice = parseFloat(url.searchParams.get('minPrice') || '') || 0;
     const maxPrice = parseFloat(url.searchParams.get('maxPrice') || '') || 0;
@@ -39,139 +65,135 @@ export async function onRequestGet(context) {
         ? 'intl'
         : 'es';
 
-    if (!query || query.trim().length < 2) {
+    if (query.length < 2) {
       return Response.json({ success: true, region, count: 0, page, results: [] });
     }
 
     const isIntl = region === 'intl';
+    const marketplace = isIntl ? 'www.amazon.com' : 'www.amazon.es';
     const baseUrl = isIntl ? 'https://www.amazon.com' : 'https://www.amazon.es';
-    const affiliateTag = isIntl
+    const partnerTag = isIntl
       ? (env && env.AMAZON_PARTNER_TAG_INTL) || 'vapegadgets22-20'
       : (env && env.AMAZON_PARTNER_TAG) || 'vapegadgets22-21';
-    const acceptLanguage = isIntl ? 'en-US,en;q=0.9' : 'es-ES,es;q=0.9';
 
-    const amazonParams = new URLSearchParams();
-    amazonParams.set('k', query.trim());
-    if (page > 1) amazonParams.set('page', String(page));
-    if (minPrice > 0) amazonParams.set('low-price', String(Math.floor(minPrice)));
-    if (maxPrice > 0) amazonParams.set('high-price', String(Math.ceil(maxPrice)));
-    if (sort === 'price-asc') amazonParams.set('s', 'price-asc-rank');
-    else if (sort === 'price-desc') amazonParams.set('s', 'price-desc-rank');
-    else if (sort === 'rating') amazonParams.set('s', 'review-rank');
+    const clientId = env && env.AMAZON_CLIENT_ID;
+    const clientSecret = env && env.AMAZON_CLIENT_SECRET;
 
-    const searchUrl = `${baseUrl}/s?${amazonParams.toString()}`;
+    if (!clientId || !clientSecret) {
+      return Response.json({
+        success: true,
+        region,
+        query,
+        page,
+        source: 'creators_api',
+        apiEligible: false,
+        count: 0,
+        results: [],
+      });
+    }
 
-    const resp = await fetch(searchUrl, {
+    const accessToken = await getCreatorsAccessToken(clientId, clientSecret);
+    if (!accessToken) {
+      return Response.json({
+        success: true,
+        region,
+        query,
+        page,
+        source: 'creators_api',
+        apiEligible: false,
+        count: 0,
+        results: [],
+      });
+    }
+
+    const payload = {
+      keywords: query,
+      itemCount: limit,
+      itemPage: page,
+      marketplace,
+      partnerTag,
+      partnerType: 'Associates',
+      resources: [
+        'images.primary.large',
+        'itemInfo.title',
+        'offersV2.listings.price',
+        'customerReviews.starRating',
+      ],
+    };
+
+    if (minPrice > 0) payload.minPrice = Math.round(minPrice * 100);
+    if (maxPrice > 0) payload.maxPrice = Math.round(maxPrice * 100);
+    if (sort === 'price-asc') payload.sortBy = 'Price:LowToHigh';
+    else if (sort === 'price-desc') payload.sortBy = 'Price:HighToLow';
+    else if (sort === 'rating') payload.sortBy = 'AvgCustomerReviews';
+
+    const apiRes = await fetch('https://creatorsapi.amazon/catalog/v1/searchItems', {
+      method: 'POST',
       headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
-        'Accept-Language': acceptLanguage,
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+        'x-marketplace': marketplace,
       },
+      body: JSON.stringify(payload),
     });
 
-    const data = await resp.text();
+    if (!apiRes.ok) {
+      return Response.json({
+        success: true,
+        region,
+        query,
+        page,
+        source: 'creators_api',
+        apiEligible: false,
+        count: 0,
+        results: [],
+      });
+    }
+
+    const data = await apiRes.json();
+    const rawItems = (data && data.searchResult && Array.isArray(data.searchResult.items))
+      ? data.searchResult.items
+      : [];
+
     const results = [];
-    const seenAsins = new Set();
-    const blocks = data.split('data-asin="').slice(1);
+    for (const item of rawItems) {
+      const asin = item && item.asin;
+      const title = item && item.itemInfo && item.itemInfo.title && item.itemInfo.title.displayValue;
+      const imageUrl = item && item.images && item.images.primary && item.images.primary.large && item.images.primary.large.url;
+      const listing = item && item.offersV2 && Array.isArray(item.offersV2.listings) && item.offersV2.listings[0];
+      const priceObj = listing && listing.price;
+      const money = priceObj && priceObj.money;
+      const amount = money && typeof money.amount === 'number' ? money.amount : 0;
+      const currency = (money && money.currency) || (isIntl ? 'USD' : 'EUR');
+      const priceText = (money && money.displayAmount) || formatMoney(amount, currency, isIntl);
 
-    for (const block of blocks) {
-      const asin = block.substring(0, 10);
-      if (!asin || !/^[A-Z0-9]{10}$/.test(asin) || seenAsins.has(asin)) continue;
+      if (!asin || !title || !imageUrl || !priceText) continue;
 
-      const titleMatch =
-        block.match(/<h2[^>]*>[\s\S]*?<span[^>]*>([^<]+)<\/span>/) ||
-        block.match(/<h2[^>]*>([^<]+)<\/h2>/);
-      const rawTitle = titleMatch ? titleMatch[1].trim() : null;
-      if (
-        !rawTitle ||
-        rawTitle.length < 5 ||
-        rawTitle.includes('Resultados') ||
-        rawTitle.includes('Results') ||
-        rawTitle.toLowerCase().includes('patrocinado') ||
-        rawTitle.toLowerCase().includes('sponsored')
-      ) {
-        continue;
-      }
+      const savingBasis = priceObj && priceObj.savingBasis && priceObj.savingBasis.money;
+      const savings = priceObj && priceObj.savings;
+      const originalAmount = savingBasis && typeof savingBasis.amount === 'number' ? savingBasis.amount : 0;
+      const discountPercent =
+        savings && typeof savings.percentage === 'number' && savings.percentage >= 3
+          ? Math.round(savings.percentage)
+          : originalAmount > amount && amount > 0
+          ? Math.round(((originalAmount - amount) / originalAmount) * 100)
+          : undefined;
+      const originalPriceText =
+        discountPercent && originalAmount > amount
+          ? (savingBasis && savingBasis.displayAmount) || formatMoney(originalAmount, currency, isIntl)
+          : undefined;
+      const savingsText =
+        discountPercent && savings && savings.money
+          ? savings.money.displayAmount || formatMoney(savings.money.amount, currency, isIntl)
+          : undefined;
 
-      // Require a REAL Amazon product photo (never invent or use placeholder images)
-      const imgMatch = block.match(/src="(https:\/\/m\.media-amazon\.com\/images\/I\/[^"]+\.(?:jpg|jpeg|png|webp))"/i);
-      if (!imgMatch || !imgMatch[1]) continue;
-      const imageUrl = imgMatch[1];
+      if (dealsOnly && !discountPercent) continue;
 
-      // Require a REAL current price from Amazon HTML (never invent prices)
-      const priceWhole = block.match(/class="a-price-whole">([0-9.,]+)/);
-      const priceFraction = block.match(/class="a-price-fraction">([0-9]+)/);
-      const cleanWhole = priceWhole ? priceWhole[1].replace(/[.,]+$/, '') : '';
-      if (!cleanWhole) continue;
+      const rating =
+        item && item.customerReviews && item.customerReviews.starRating
+          ? Number(item.customerReviews.starRating.value) || 0
+          : 0;
 
-      const priceText = isIntl
-        ? `$${cleanWhole}.${priceFraction ? priceFraction[1] : '00'}`
-        : `${cleanWhole},${priceFraction ? priceFraction[1] : '00'} €`;
-      const currentNumeric = parseNumericPrice(priceText);
-      if (!currentNumeric || currentNumeric <= 0) continue;
-
-      // Apply exact min/max price bounds if specified
-      if (minPrice > 0 && currentNumeric < minPrice) continue;
-      if (maxPrice > 0 && currentNumeric > maxPrice) continue;
-
-      // Extract REAL crossed-out original price (a-text-price with data-a-strike="true")
-      const strikeMatch =
-        block.match(/a-text-price[^>]*data-a-strike="true"[^>]*>[\s\S]*?<span class="a-offscreen">([^<]+)<\/span>/) ||
-        block.match(/data-a-strike="true"[^>]*a-text-price[^>]*>[\s\S]*?<span class="a-offscreen">([^<]+)<\/span>/) ||
-        block.match(/class="a-price a-text-price"[^>]*><span class="a-offscreen">([^<]+)<\/span>/);
-
-      let originalPriceText = undefined;
-      let discountPercent = undefined;
-      let savingsText = undefined;
-
-      if (strikeMatch && strikeMatch[1]) {
-        const cleanOrig = strikeMatch[1].replace(/\u00a0/g, ' ').replace(/&euro;/g, '€').trim();
-        const origNumeric = parseNumericPrice(cleanOrig);
-        if (origNumeric > currentNumeric) {
-          const pct = Math.round(((origNumeric - currentNumeric) / origNumeric) * 100);
-          if (pct >= 3 && pct <= 92) {
-            originalPriceText = formatMoney(origNumeric, isIntl);
-            discountPercent = pct;
-            savingsText = formatMoney(origNumeric - currentNumeric, isIntl);
-          }
-        }
-      }
-
-      // Extract REAL Amazon deal badge if present (e.g. "Oferta Black Friday", "Gran Oferta Black Friday", "Oferta flash")
-      const badgeMatches = [...block.matchAll(/class="a-badge-text"[^>]*>([^<]+)<\/span>/g)]
-        .map((m) => m[1].replace(/\u00a0/g, ' ').trim())
-        .filter((b) =>
-          /black friday|oferta|flash|deal|cyber|descuento|rebaja|ahorr/i.test(b)
-        );
-      const dealBadge = badgeMatches.length > 0 ? badgeMatches[0] : undefined;
-
-      if (dealsOnly && !discountPercent && !dealBadge) {
-        continue;
-      }
-
-      const title = rawTitle
-        .replace(/&amp;/g, '&')
-        .replace(/&quot;/g, '"')
-        .replace(/&#39;/g, "'")
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&euro;/g, '€')
-        .trim();
-
-      const ratingMatch =
-        block.match(/([0-9],[0-9]) de 5 estrellas/) ||
-        block.match(/([0-9]\.[0-9]) out of 5 stars/);
-      const rating = ratingMatch ? parseFloat(ratingMatch[1].replace(',', '.')) : 0;
-
-      const reviewMatch =
-        block.match(/aria-label="([0-9.,]+)\s*(?:valoraciones|calificaciones|opiniones|ratings|reviews)"/i) ||
-        block.match(/class="a-size-base s-underline-text">([0-9.,]+)<\/span>/);
-      const reviewsCount = reviewMatch
-        ? parseInt(reviewMatch[1].replace(/[.,]/g, ''), 10) || 0
-        : 0;
-
-      seenAsins.add(asin);
       results.push({
         asin,
         title,
@@ -180,33 +202,23 @@ export async function onRequestGet(context) {
         originalPriceText,
         discountPercent,
         savingsText,
-        dealBadge,
         rating,
-        reviewsCount,
-        url: `${baseUrl}/dp/${asin}/?tag=${affiliateTag}&linkCode=ll1`,
+        reviewsCount: 0,
+        isPrimeEligible: Boolean(listing && listing.deliveryInfo && listing.deliveryInfo.isPrimeEligible),
+        url: item.detailPageURL || `${baseUrl}/dp/${asin}/?tag=${partnerTag}&linkCode=ll1`,
       });
     }
-
-    // Apply discount sorting on the server if requested
-    if (sort === 'discount-desc') {
-      results.sort((a, b) => (b.discountPercent || 0) - (a.discountPercent || 0));
-    } else if (sort === 'price-asc') {
-      results.sort((a, b) => parseNumericPrice(a.priceText) - parseNumericPrice(b.priceText));
-    } else if (sort === 'price-desc') {
-      results.sort((a, b) => parseNumericPrice(b.priceText) - parseNumericPrice(a.priceText));
-    } else if (sort === 'rating') {
-      results.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-    }
-
-    const sliced = results.slice(0, limit);
 
     return Response.json({
       success: true,
       region,
-      query: query.trim(),
+      query,
       page,
-      count: sliced.length,
-      results: sliced,
+      source: 'creators_api',
+      apiEligible: true,
+      updatedAt: new Date().toISOString(),
+      count: results.length,
+      results,
     });
   } catch (err) {
     return Response.json(

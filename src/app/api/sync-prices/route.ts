@@ -6,10 +6,7 @@ import {
   AmazonRegion,
   AMAZON_AFFILIATE_TAG_ES,
   AMAZON_AFFILIATE_TAG_INTL,
-  AMAZON_BASE_URL,
-  AMAZON_INTL_URL,
 } from '@/lib/amazon';
-import https from 'https';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +15,8 @@ interface SyncItemResult {
   title: string;
   previousPriceText: string;
   currentPriceText: string;
-  source: 'creators_api' | 'live_fetch' | 'cached';
+  imageUrl?: string;
+  source: 'creators_api' | 'cached';
   status: 'updated' | 'unchanged' | 'unavailable';
 }
 
@@ -36,62 +34,10 @@ function resolveRequestRegion(request: Request, regionParam: string | null): Ama
   return 'es';
 }
 
-// 1. Helper: Fetch live price directly from Amazon regional HTML
-function fetchLivePriceDirect(asin: string, region: AmazonRegion = 'es'): Promise<string | null> {
-  return new Promise((resolve) => {
-    const isIntl = region === 'intl';
-    const baseUrl = isIntl ? AMAZON_INTL_URL : AMAZON_BASE_URL;
-    const acceptLanguage = isIntl ? 'en-US,en;q=0.9' : 'es-ES,es;q=0.9';
-    const url = `${baseUrl}/dp/${asin}`;
-    const req = https.get(
-      url,
-      {
-        headers: {
-          'User-Agent':
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-          'Accept-Language': acceptLanguage,
-          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        },
-      },
-      (res) => {
-        if (res.statusCode && res.statusCode >= 400) {
-          res.resume();
-          resolve(null);
-          return;
-        }
-        let data = '';
-        res.on('data', (chunk) => (data += chunk));
-        res.on('end', () => {
-          const priceWhole = data.match(/class="a-price-whole">([0-9.,]+)/);
-          const priceFraction = data.match(/class="a-price-fraction">([0-9]+)/);
-          const cleanWhole = priceWhole ? priceWhole[1].replace(/[.,]+$/, '') : '';
-          if (cleanWhole) {
-            resolve(
-              isIntl
-                ? `$${cleanWhole}.${priceFraction ? priceFraction[1] : '00'}`
-                : `${cleanWhole},${priceFraction ? priceFraction[1] : '00'} €`
-            );
-          } else {
-            const offscreenPrice = data.match(/<span class="a-offscreen">([^<]+)<\/span>/);
-            if (offscreenPrice) {
-              resolve(offscreenPrice[1].trim());
-            } else {
-              resolve(null);
-            }
-          }
-        });
-      }
-    );
-    req.on('error', () => resolve(null));
-    req.setTimeout(5000, () => {
-      req.destroy();
-      resolve(null);
-    });
-  });
-}
-
-// 2. Helper: Authenticate with Amazon Creators API (OAuth2)
-async function getAmazonOAuthToken(clientId: string, clientSecret: string): Promise<string | null> {
+async function getAmazonOAuthToken(
+  clientId: string,
+  clientSecret: string
+): Promise<string | null> {
   try {
     const res = await fetch('https://api.amazon.co.uk/auth/o2/token', {
       method: 'POST',
@@ -103,6 +49,7 @@ async function getAmazonOAuthToken(clientId: string, clientSecret: string): Prom
         scope: 'creatorsapi::default',
       }),
     });
+    if (!res.ok) return null;
     const data = await res.json();
     return data.access_token || null;
   } catch {
@@ -114,7 +61,7 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const targetAsin = searchParams.get('asin');
-    const limit = parseInt(searchParams.get('limit') || '10', 10);
+    const limit = Math.min(20, Math.max(1, parseInt(searchParams.get('limit') || '10', 10)));
     const region = resolveRequestRegion(request, searchParams.get('region'));
     const marketplaceHost = region === 'intl' ? 'www.amazon.com' : 'www.amazon.es';
 
@@ -125,97 +72,101 @@ export async function GET(request: Request) {
         ? process.env.AMAZON_PARTNER_TAG_INTL || AMAZON_AFFILIATE_TAG_INTL
         : process.env.AMAZON_PARTNER_TAG || AMAZON_AFFILIATE_TAG_ES;
 
-    // Filter target ASIN or batch (skipping known dead/404 ASINs in batch mode)
-    const itemsToProcess = targetAsin
-      ? PRODUCTS.filter((p) => p.asin === targetAsin && isValidActiveAsin(p.asin))
-      : PRODUCTS.filter((p) => isValidActiveAsin(p.asin)).slice(0, Math.min(limit, 25));
+    const itemsToProcess = (
+      targetAsin
+        ? PRODUCTS.filter((p) => p.asin === targetAsin && isValidActiveAsin(p.asin))
+        : PRODUCTS.filter(
+            (p) =>
+              isValidActiveAsin(p.asin) &&
+              !(region === 'intl' && INTL_FALLBACK_ASINS.has(p.asin || ''))
+          ).slice(0, limit)
+    ).filter((p): p is typeof p & { asin: string } => Boolean(p.asin));
 
-    // Try official Creators API token
-    let apiToken: string | null = null;
+    const apiToken =
+      clientId && clientSecret ? await getAmazonOAuthToken(clientId, clientSecret) : null;
+
     let apiEligible = false;
+    const apiItemMap = new Map<string, { priceText?: string; imageUrl?: string }>();
 
-    if (clientId && clientSecret) {
-      apiToken = await getAmazonOAuthToken(clientId, clientSecret);
-      // Check if Creators API is eligible (doesn't return AssociateNotEligible)
-      if (apiToken && itemsToProcess.length > 0) {
-        try {
-          const testRes = await fetch('https://creatorsapi.amazon/catalog/v1/getItems', {
-            method: 'POST',
-            headers: {
-              Authorization: 'Bearer ' + apiToken,
-              'Content-Type': 'application/json',
-              'x-marketplace': marketplaceHost,
-            },
-            body: JSON.stringify({
-              itemIds: [itemsToProcess[0].asin],
-              itemIdType: 'ASIN',
-              marketplace: marketplaceHost,
-              partnerTag,
-              partnerType: 'Associates',
-              resources: ['offersV2.listings.price'],
-            }),
-          });
-          apiEligible = testRes.status === 200;
-        } catch {
+    if (apiToken && itemsToProcess.length > 0) {
+      // Official Creators API supports up to 10 ASINs per getItems batch call
+      for (let i = 0; i < itemsToProcess.length; i += 10) {
+        const batchAsins = itemsToProcess.slice(i, i + 10).map((p) => p.asin);
+        const res = await fetch('https://creatorsapi.amazon/catalog/v1/getItems', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${apiToken}`,
+            'Content-Type': 'application/json',
+            'x-marketplace': marketplaceHost,
+          },
+          body: JSON.stringify({
+            itemIds: batchAsins,
+            itemIdType: 'ASIN',
+            marketplace: marketplaceHost,
+            partnerTag,
+            partnerType: 'Associates',
+            resources: [
+              'images.primary.large',
+              'itemInfo.title',
+              'offersV2.listings.price',
+              'customerReviews.starRating',
+            ],
+          }),
+        });
+
+        if (!res.ok) {
           apiEligible = false;
+          break;
+        }
+
+        apiEligible = true;
+        const data = await res.json();
+        const returnedItems = Array.isArray(data?.itemsResult?.items)
+          ? data.itemsResult.items
+          : [];
+        for (const item of returnedItems) {
+          const asin: string | undefined = item?.asin;
+          if (!asin) continue;
+          const displayAmount: string | undefined =
+            item?.offersV2?.listings?.[0]?.price?.money?.displayAmount;
+          const imageUrl: string | undefined = item?.images?.primary?.large?.url;
+          apiItemMap.set(asin, { priceText: displayAmount, imageUrl });
         }
       }
     }
 
-    const results: SyncItemResult[] = [];
-
-    for (const item of itemsToProcess) {
-      if (!item.asin) continue;
-
-      let livePrice: string | null = null;
-      let source: 'creators_api' | 'live_fetch' | 'cached' = 'cached';
-
-      if (
-        isValidActiveAsin(item.asin) &&
-        !(region === 'intl' && INTL_FALLBACK_ASINS.has(item.asin))
-      ) {
-        // Fallback: direct live fetch (reliable & works without 30-day sales requirement)
-        livePrice = await fetchLivePriceDirect(item.asin, region);
-        if (livePrice) {
-          source = 'live_fetch';
-        }
-      }
-
+    const results: SyncItemResult[] = itemsToProcess.map((item) => {
+      const apiData = apiItemMap.get(item.asin);
+      const livePrice = apiData?.priceText;
       const isUpdated = Boolean(livePrice && livePrice !== item.priceText);
-
-      results.push({
+      return {
         asin: item.asin,
         title: item.title,
         previousPriceText: item.priceText,
         currentPriceText: livePrice || item.priceText,
-        source,
+        imageUrl: apiData?.imageUrl,
+        source: livePrice ? 'creators_api' : 'cached',
         status: isUpdated ? 'updated' : livePrice ? 'unchanged' : 'unavailable',
-      });
-    }
-
-    const timestamp = new Date().toISOString();
+      };
+    });
 
     return NextResponse.json({
       success: true,
       region,
       marketplace: marketplaceHost,
-      message: `Sincronizador inteligente de precios de ${region === 'intl' ? 'Amazon Global' : 'Amazon España'} ejecutado`,
-      timestamp,
+      timestamp: new Date().toISOString(),
       partnerTag,
       credentialsConfigured: Boolean(clientId && clientSecret),
       officialApiEligible: apiEligible,
-      methodUsed: apiEligible ? 'Amazon Creators API Oficial' : 'Extractor Inteligente Live (Plan B Activo)',
+      methodUsed: apiEligible
+        ? 'Amazon Creators API v3.2 Oficial'
+        : 'Pendiente de elegibilidad Creators API (10 ventas enviadas / 30 días)',
       itemsProcessed: results.length,
       items: results,
     });
-  } catch (error: any) {
-    return NextResponse.json(
-      {
-        success: false,
-        error: error.message || 'Error en la sincronización de precios',
-      },
-      { status: 500 }
-    );
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Error en sincronización de precios';
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }
 

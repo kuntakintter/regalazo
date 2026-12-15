@@ -373,8 +373,8 @@ export default function GeoTop5Summary({
                       <span className={`font-black text-sm block ${isDark ? 'text-white' : 'text-slate-950'}`}>
                         {formatPrice(item.priceText)}
                       </span>
-                      <span className={`text-[11px] font-bold ${isDark ? 'text-cyan-300' : 'text-[#007185]'}`}>
-                        ✓ Prime
+                      <span className={`text-[10.5px] font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                        {localeKey === 'es' || localeKey === 'es-us' ? 'Precio ref.' : 'Ref. price'}
                       </span>
                     </td>
                     <td className="py-3 px-4 align-top">

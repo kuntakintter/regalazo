@@ -29,6 +29,7 @@ export interface LiveSearchResult {
   dealBadge?: string;
   rating: number;
   reviewsCount: number;
+  isPrimeEligible?: boolean;
   url: string;
 }
 export async function GET() {

@@ -14,7 +14,6 @@ import {
   ExternalLink,
   ShieldCheck,
   Flame,
-  Clock,
   ShoppingBag,
   Heart,
   ChevronLeft,
@@ -59,40 +58,6 @@ export default function TopPodium({ products, filterLabel, isDark = false, showT
   const [isPaused, setIsPaused] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showFullTop10, setShowFullTop10] = useState(false);
-
-  const [timeLeft, setTimeLeft] = useState<{ hours: number; minutes: number; seconds: number; isTomorrow: boolean }>({
-    hours: 3,
-    minutes: 42,
-    seconds: 18,
-    isTomorrow: true,
-  });
-
-  useEffect(() => {
-    const updateCountdown = () => {
-      const now = new Date();
-      const cutoff = new Date();
-      cutoff.setHours(19, 30, 0, 0);
-
-      let diff = cutoff.getTime() - now.getTime();
-      let isTomorrow = true;
-
-      if (diff <= 0) {
-        cutoff.setDate(cutoff.getDate() + 1);
-        diff = cutoff.getTime() - now.getTime();
-        isTomorrow = false;
-      }
-
-      const hours = Math.floor(diff / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      setTimeLeft({ hours, minutes, seconds, isTomorrow });
-    };
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   const podiumSets = useMemo(() => {
     if (!products || products.length < 3) return [];
@@ -335,24 +300,7 @@ export default function TopPodium({ products, filterLabel, isDark = false, showT
             </div>
           </div>
 
-          <div className="hidden sm:flex flex-col sm:flex-row items-end sm:items-center gap-2 self-end sm:self-center">
-            <div
-              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold shadow-2xs border ${
-                isDark
-                  ? 'bg-rose-950/70 border-rose-500/40 text-rose-300'
-                  : 'bg-rose-50 border-rose-200 text-rose-800'
-              }`}
-            >
-              <Clock className="w-3.5 h-3.5 text-rose-600 animate-pulse" />
-              <span>
-                {ui.podiumCountdownLabel}:{' '}
-                <strong className={`font-mono ${isDark ? 'text-rose-200' : 'text-rose-900'}`}>
-                  {String(timeLeft.hours).padStart(2, '0')}:{String(timeLeft.minutes).padStart(2, '0')}:
-                  {String(timeLeft.seconds).padStart(2, '0')}
-                </strong>
-              </span>
-            </div>
-
+          <div className="hidden sm:flex items-center gap-2 self-end sm:self-center">
             <div className={`text-xs font-semibold flex items-center gap-1.5 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
               <Flame className="w-4 h-4 text-orange-600" />
               <span>{ui.badgeUpdated2026}</span>

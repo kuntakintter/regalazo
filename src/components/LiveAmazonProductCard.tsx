@@ -262,8 +262,10 @@ export default function LiveAmazonProductCard({
           )}
 
           <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-slate-600 font-normal mb-2">
-            <span className="text-[#007185] font-black text-xs">✓prime</span>
-            <span className="text-slate-700 font-medium">{ui.amazonPrimeFast}</span>
+            <span className="text-slate-700 font-medium">
+              {product.isPrimeEligible ? 'Envío Prime · ' : ''}
+              {ui.amazonPrimeFast}
+            </span>
           </div>
 
           <a
