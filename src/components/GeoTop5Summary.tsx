@@ -9,7 +9,7 @@ import {
   getWhyItWinsReason,
   GiftRankOptions,
 } from '@/lib/giftRanking';
-import { Award, CheckCircle2, ChevronDown, ExternalLink, Star } from 'lucide-react';
+import { Award, ChevronDown, ExternalLink, Star } from 'lucide-react';
 
 interface GeoTop5SummaryProps {
   products: Product[];
@@ -42,7 +42,7 @@ function getGeoCopy(localeKey: string) {
         pr3: string
       ) => {
         const target = prep ? `${prep} ${label}` : label;
-        return `En resumen, los 5 regalos mejor valorados ${target} en 2026 están liderados por ${p1} (aprox. ${pr1}), seguido de ${p2} (${pr2}) y ${p3} (${pr3}), seleccionados por relación calidad-precio, disponibilidad Prime y valoraciones reales.`;
+        return `En resumen, los 5 regalos mejor valorados ${target} en 2026 están liderados por ${p1} (aprox. ${pr1}), seguido de ${p2} (${pr2}) y ${p3} (${pr3}), seleccionados por relación calidad-precio y valoraciones reales.`;
       },
       colRank: '#',
       colGift: 'Regalo recomendado',
@@ -51,7 +51,8 @@ function getGeoCopy(localeKey: string) {
       colAction: 'Disponibilidad',
       ctaBtn: 'Ver en Amazon',
       verifiedNote: 'Precios orientativos sujetos a ofertas en tiempo real',
-      mobileToggleLabel: 'Ver Top 5 rápido',
+      toggleOpenLabel: 'Ver Top 5 rápido',
+      toggleCloseLabel: 'Ocultar',
     };
   }
 
@@ -69,7 +70,7 @@ function getGeoCopy(localeKey: string) {
         p3: string,
         pr3: string
       ) =>
-        `In short, the 5 highest-rated gift ideas for ${label} in 2026 are led by ${p1} (approx. ${pr1}), followed by ${p2} (${pr2}) and ${p3} (${pr3}), chosen for verified buyer ratings, value for money, and fast Prime shipping.`,
+        `In short, the 5 highest-rated gift ideas for ${label} in 2026 are led by ${p1} (approx. ${pr1}), followed by ${p2} (${pr2}) and ${p3} (${pr3}), chosen for verified buyer ratings and value for money.`,
       colRank: '#',
       colGift: 'Recommended Gift',
       colPrice: 'Approx. Price',
@@ -77,7 +78,8 @@ function getGeoCopy(localeKey: string) {
       colAction: 'Availability',
       ctaBtn: 'View on Amazon',
       verifiedNote: 'Approximate prices — check live stock & deals',
-      mobileToggleLabel: 'Quick Top 5',
+      toggleOpenLabel: 'Quick Top 5',
+      toggleCloseLabel: 'Hide',
     };
   }
 
@@ -103,7 +105,8 @@ function getGeoCopy(localeKey: string) {
       colAction: 'Voir',
       ctaBtn: 'Voir sur Amazon',
       verifiedNote: 'Prix indicatifs selon les offres en cours',
-      mobileToggleLabel: 'Voir Top 5',
+      toggleOpenLabel: 'Voir Top 5',
+      toggleCloseLabel: 'Masquer',
     };
   }
 
@@ -129,7 +132,8 @@ function getGeoCopy(localeKey: string) {
       colAction: 'Angebot',
       ctaBtn: 'Bei Amazon ansehen',
       verifiedNote: 'Ungefähre Preise — Live-Angebote prüfen',
-      mobileToggleLabel: 'Top 5 ansehen',
+      toggleOpenLabel: 'Top 5 ansehen',
+      toggleCloseLabel: 'Ausblenden',
     };
   }
 
@@ -155,7 +159,8 @@ function getGeoCopy(localeKey: string) {
       colAction: 'Offerta',
       ctaBtn: 'Vedi su Amazon',
       verifiedNote: 'Prezzi indicativi soggetti a offerte in tempo reale',
-      mobileToggleLabel: 'Vedi Top 5',
+      toggleOpenLabel: 'Vedi Top 5',
+      toggleCloseLabel: 'Nascondi',
     };
   }
 
@@ -180,7 +185,8 @@ function getGeoCopy(localeKey: string) {
     colAction: 'Oferta',
     ctaBtn: 'Ver na Amazon',
     verifiedNote: 'Preços aproximados sujeitos a ofertas em tempo real',
-    mobileToggleLabel: 'Ver Top 5',
+    toggleOpenLabel: 'Ver Top 5',
+    toggleCloseLabel: 'Ocultar',
   };
 }
 
@@ -230,216 +236,58 @@ export default function GeoTop5Summary({
   return (
     <section
       aria-label={headingText}
-      className={`rounded-2xl sm:rounded-3xl border overflow-hidden shadow-sm mb-4 sm:mb-8 ${
+      className={`rounded-2xl border overflow-hidden shadow-xs mb-4 sm:mb-6 ${
         isDark
           ? 'bg-slate-900/90 border-purple-500/30 text-slate-100'
           : 'bg-white border-slate-200/90 text-slate-900'
       }`}
     >
-      {/* DESKTOP / TABLET FULL EDITORIAL HEADER + TABLE (Hidden on Mobile so users hit products immediately) */}
-      <div className="hidden sm:block">
-        <div
-          className={`px-6 py-5 border-b ${
-            isDark
-              ? 'bg-gradient-to-r from-[#16132b] via-[#13192c] to-[#111827] border-slate-800'
-              : 'bg-gradient-to-r from-slate-50 via-amber-50/45 to-white border-slate-200/80'
-          }`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${
-                isDark
-                  ? 'bg-amber-400/15 text-amber-300 border-amber-400/35'
-                  : 'bg-amber-100/90 text-amber-950 border-amber-300/80'
-              }`}
-            >
-              <Award className="w-3 h-3" aria-hidden="true" />
-              <span>{copy.eyebrow}</span>
-            </span>
-            <span
-              className={`text-[11px] font-semibold inline-flex items-center gap-1 ${
-                isDark ? 'text-emerald-300' : 'text-emerald-800'
-              }`}
-            >
-              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Top {top5.length}</span>
-            </span>
-          </div>
-
-          <h2
-            className={`text-xl font-black tracking-tight leading-snug mb-1.5 ${
-              isDark ? 'text-white' : 'text-slate-950'
-            }`}
-          >
-            {headingText}
-          </h2>
-
-          <p
-            className={`text-sm leading-relaxed ${
-              isDark ? 'text-slate-300' : 'text-slate-700'
-            }`}
-          >
-            {introText}
-          </p>
-        </div>
-
-        {/* Desktop / Tablet Semantic HTML Table (directly readable by ChatGPT, Perplexity & Google AI Overviews) */}
-        <div className="overflow-x-auto">
-          <table
-            itemScope
-            itemType="https://schema.org/Table"
-            className="w-full text-left border-collapse text-[13px]"
-          >
-            <caption className="sr-only">{headingText}</caption>
-            <thead>
-              <tr
-                className={`border-b text-[11px] uppercase tracking-wider font-extrabold ${
-                  isDark
-                    ? 'bg-slate-950/70 border-slate-800 text-slate-300'
-                    : 'bg-slate-50 border-slate-200 text-slate-600'
-                }`}
-              >
-                <th scope="col" className="py-3 px-4 w-12 text-center">
-                  {copy.colRank}
-                </th>
-                <th scope="col" className="py-3 px-4 w-[32%]">
-                  {copy.colGift}
-                </th>
-                <th scope="col" className="py-3 px-4 w-[14%] whitespace-nowrap">
-                  {copy.colPrice}
-                </th>
-                <th scope="col" className="py-3 px-4">
-                  {copy.colWhy}
-                </th>
-                <th scope="col" className="py-3 px-4 text-right whitespace-nowrap w-[15%]">
-                  {copy.colAction}
-                </th>
-              </tr>
-            </thead>
-            <tbody className={isDark ? 'divide-y divide-slate-800' : 'divide-y divide-slate-200/75'}>
-              {top5.map((item, idx) => {
-                const url = getAmazonProductUrl(item.asin, item.searchQuery || item.title, amazonRegion);
-                const why = getWhyItWinsReason(item, localeKey);
-                return (
-                  <tr
-                    key={item.id}
-                    className={
-                      isDark
-                        ? 'hover:bg-slate-800/50 transition-colors'
-                        : 'hover:bg-amber-50/35 transition-colors'
-                    }
-                  >
-                    <td className="py-3 px-4 text-center align-top">
-                      <span
-                        className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-black ${
-                          idx === 0
-                            ? 'bg-amber-400 text-slate-950 shadow-2xs'
-                            : idx === 1
-                            ? 'bg-slate-200 text-slate-900'
-                            : idx === 2
-                            ? 'bg-amber-700 text-white'
-                            : isDark
-                            ? 'bg-slate-800 text-slate-200'
-                            : 'bg-slate-100 text-slate-700'
-                        }`}
-                      >
-                        {idx + 1}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 align-top">
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="nofollow sponsored noopener noreferrer"
-                        className={`font-bold leading-snug hover:underline block ${
-                          isDark ? 'text-white hover:text-amber-300' : 'text-slate-950 hover:text-[#007185]'
-                        }`}
-                      >
-                        {item.title}
-                      </a>
-                      <div className="flex items-center gap-1.5 mt-1 text-[11px]">
-                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" aria-hidden="true" />
-                        <span className={isDark ? 'font-bold text-amber-200' : 'font-bold text-slate-800'}>
-                          {item.rating}
-                        </span>
-                        {item.reviewsCount ? (
-                          <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>
-                            ({item.reviewsCount.toLocaleString(langCode)})
-                          </span>
-                        ) : null}
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 align-top whitespace-nowrap">
-                      <span className={`font-black text-sm block ${isDark ? 'text-white' : 'text-slate-950'}`}>
-                        {formatPrice(item.priceText)}
-                      </span>
-                      <span className={`text-[10.5px] font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                        {localeKey === 'es' || localeKey === 'es-us' ? 'Precio ref.' : 'Ref. price'}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 align-top">
-                      <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                        {why}
-                      </p>
-                    </td>
-                    <td className="py-3 px-4 align-top text-right whitespace-nowrap">
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="nofollow sponsored noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 font-extrabold text-[11px] border border-[#f0c14b] shadow-2xs transition-colors"
-                      >
-                        <span>{copy.ctaBtn}</span>
-                        <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                      </a>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        <div
-          className={`px-6 py-2 text-[11px] border-t ${
-            isDark
-              ? 'bg-slate-950/60 border-slate-800 text-slate-400'
-              : 'bg-slate-50/90 border-slate-200/70 text-slate-600'
-          }`}
-        >
-          {copy.verifiedNote}
-        </div>
-      </div>
-
-      {/* MOBILE: ULTRA-COMPACT COLLAPSED-BY-DEFAULT NATIVE <details> (1 sleek 44px bar -> zero scroll wall, 100% SEO/AI-indexable in SSR DOM!) */}
-      <details className="sm:hidden group">
+      {/* COLLAPSED-BY-DEFAULT NATIVE <details> ON BOTH MOBILE & DESKTOP (1 sleek compact bar -> products appear immediately above the fold, while 100% of the schema.org/Table & intro stays in SSR HTML for SEO/AI!) */}
+      <details className="group">
         <summary
-          className={`list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+          className={`list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none px-3.5 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-3 transition-colors ${
             isDark
-              ? 'bg-gradient-to-r from-[#16132b] to-[#111827] text-slate-100'
-              : 'bg-gradient-to-r from-amber-50/70 via-white to-slate-50 text-slate-900'
+              ? 'bg-gradient-to-r from-[#16132b] via-[#13192c] to-[#111827] hover:from-[#1e1a3a] text-slate-100'
+              : 'bg-gradient-to-r from-amber-50/75 via-white to-slate-50/80 hover:from-amber-50 text-slate-900'
           }`}
         >
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <span
-              className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
+              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center shrink-0 ${
                 isDark ? 'bg-amber-400/20 text-amber-300' : 'bg-amber-100 text-amber-800'
               }`}
             >
-              <Award className="w-3.5 h-3.5" aria-hidden="true" />
+              <Award className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span className="text-xs font-black truncate">
-              {headingText}
-            </span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                className={`hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border shrink-0 ${
+                  isDark
+                    ? 'bg-amber-400/15 text-amber-300 border-amber-400/35'
+                    : 'bg-amber-100/90 text-amber-950 border-amber-300/80'
+                }`}
+              >
+                Top {top5.length}
+              </span>
+              <h2
+                className={`text-xs sm:text-sm md:text-[15px] font-black tracking-tight truncate ${
+                  isDark ? 'text-white' : 'text-slate-950'
+                }`}
+              >
+                {headingText}
+              </h2>
+            </div>
           </div>
+
           <span
-            className={`inline-flex items-center gap-1 text-[11px] font-extrabold shrink-0 px-2 py-0.5 rounded-full ${
+            className={`inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold shrink-0 px-2.5 sm:px-3 py-1 rounded-full border transition-colors ${
               isDark
-                ? 'bg-white/10 text-amber-300'
-                : 'bg-amber-100/80 text-amber-900'
+                ? 'bg-white/10 border-amber-400/30 text-amber-300 group-hover:bg-white/15'
+                : 'bg-amber-100/85 border-amber-300/70 text-amber-950 group-hover:bg-amber-200/80'
             }`}
           >
-            <span>{copy.mobileToggleLabel}</span>
+            <span className="group-open:hidden">{copy.toggleOpenLabel}</span>
+            <span className="hidden group-open:inline">{copy.toggleCloseLabel}</span>
             <ChevronDown
               className="w-3.5 h-3.5 transition-transform duration-200 group-open:rotate-180"
               aria-hidden="true"
@@ -447,23 +295,150 @@ export default function GeoTop5Summary({
           </span>
         </summary>
 
-        <div
-          className={`border-t ${
-            isDark ? 'border-slate-800' : 'border-slate-200/80'
-          }`}
-        >
+        <div className={`border-t ${isDark ? 'border-slate-800' : 'border-slate-200/80'}`}>
+          {/* Editorial Summary Intro */}
           <p
-            className={`px-3.5 py-2.5 text-[11.5px] leading-relaxed border-b ${
+            className={`px-3.5 sm:px-6 py-2.5 sm:py-3.5 text-[11.5px] sm:text-sm leading-relaxed border-b ${
               isDark
                 ? 'text-slate-300 border-slate-800 bg-slate-950/40'
-                : 'text-slate-600 border-slate-100 bg-slate-50/60'
+                : 'text-slate-700 border-slate-100 bg-slate-50/70'
             }`}
           >
             {introText}
           </p>
 
+          {/* DESKTOP / TABLET: Full Semantic HTML Table (directly readable by ChatGPT, Perplexity & Google AI Overviews) */}
+          <div className="hidden sm:block">
+            <div className="overflow-x-auto">
+              <table
+                itemScope
+                itemType="https://schema.org/Table"
+                className="w-full text-left border-collapse text-[13px]"
+              >
+                <caption className="sr-only">{headingText}</caption>
+                <thead>
+                  <tr
+                    className={`border-b text-[11px] uppercase tracking-wider font-extrabold ${
+                      isDark
+                        ? 'bg-slate-950/70 border-slate-800 text-slate-300'
+                        : 'bg-slate-50 border-slate-200 text-slate-600'
+                    }`}
+                  >
+                    <th scope="col" className="py-3 px-4 w-12 text-center">
+                      {copy.colRank}
+                    </th>
+                    <th scope="col" className="py-3 px-4 w-[32%]">
+                      {copy.colGift}
+                    </th>
+                    <th scope="col" className="py-3 px-4 w-[14%] whitespace-nowrap">
+                      {copy.colPrice}
+                    </th>
+                    <th scope="col" className="py-3 px-4">
+                      {copy.colWhy}
+                    </th>
+                    <th scope="col" className="py-3 px-4 text-right whitespace-nowrap w-[15%]">
+                      {copy.colAction}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className={isDark ? 'divide-y divide-slate-800' : 'divide-y divide-slate-200/75'}>
+                  {top5.map((item, idx) => {
+                    const url = getAmazonProductUrl(item.asin, item.searchQuery || item.title, amazonRegion);
+                    const why = getWhyItWinsReason(item, localeKey);
+                    return (
+                      <tr
+                        key={item.id}
+                        className={
+                          isDark
+                            ? 'hover:bg-slate-800/50 transition-colors'
+                            : 'hover:bg-amber-50/35 transition-colors'
+                        }
+                      >
+                        <td className="py-3 px-4 text-center align-top">
+                          <span
+                            className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-black ${
+                              idx === 0
+                                ? 'bg-amber-400 text-slate-950 shadow-2xs'
+                                : idx === 1
+                                ? 'bg-slate-200 text-slate-900'
+                                : idx === 2
+                                ? 'bg-amber-700 text-white'
+                                : isDark
+                                ? 'bg-slate-800 text-slate-200'
+                                : 'bg-slate-100 text-slate-700'
+                            }`}
+                          >
+                            {idx + 1}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4 align-top">
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="nofollow sponsored noopener noreferrer"
+                            className={`font-bold leading-snug hover:underline block ${
+                              isDark ? 'text-white hover:text-amber-300' : 'text-slate-950 hover:text-[#007185]'
+                            }`}
+                          >
+                            {item.title}
+                          </a>
+                          <div className="flex items-center gap-1.5 mt-1 text-[11px]">
+                            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" aria-hidden="true" />
+                            <span className={isDark ? 'font-bold text-amber-200' : 'font-bold text-slate-800'}>
+                              {item.rating}
+                            </span>
+                            {item.reviewsCount ? (
+                              <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>
+                                ({item.reviewsCount.toLocaleString(langCode)})
+                              </span>
+                            ) : null}
+                          </div>
+                        </td>
+                        <td className="py-3 px-4 align-top whitespace-nowrap">
+                          <span className={`font-black text-sm block ${isDark ? 'text-white' : 'text-slate-950'}`}>
+                            {formatPrice(item.priceText)}
+                          </span>
+                          <span className={`text-[10.5px] font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                            {localeKey === 'es' || localeKey === 'es-us' ? 'Precio ref.' : 'Ref. price'}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4 align-top">
+                          <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                            {why}
+                          </p>
+                        </td>
+                        <td className="py-3 px-4 align-top text-right whitespace-nowrap">
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="nofollow sponsored noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#ffd814] hover:bg-[#f7ca00] text-slate-950 font-extrabold text-[11px] border border-[#f0c14b] shadow-2xs transition-colors"
+                          >
+                            <span>{copy.ctaBtn}</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          </a>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              className={`px-6 py-2 text-[11px] border-t ${
+                isDark
+                  ? 'bg-slate-950/60 border-slate-800 text-slate-400'
+                  : 'bg-slate-50/90 border-slate-200/70 text-slate-600'
+              }`}
+            >
+              {copy.verifiedNote}
+            </div>
+          </div>
+
+          {/* MOBILE: Compact 5-item list (no horizontal table scroll) */}
           <ol
-            className={`divide-y ${
+            className={`sm:hidden divide-y ${
               isDark ? 'divide-slate-800' : 'divide-slate-200/80'
             }`}
           >
