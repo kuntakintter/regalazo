@@ -19,7 +19,6 @@ import SeoFaq from '@/components/SeoFaq';
 import AmazonBountiesSection from '@/components/AmazonBountiesSection';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import { selectTopGifts } from '@/lib/giftRanking';
-import { AMAZON_DISCLOSURE } from '@/lib/amazon';
 import {
   ALL_LAST_MINUTE_BOUNTY_IDS,
   AMAZON_BOUNTIES,
@@ -572,11 +571,6 @@ export default function RegalosUltimoMinutoView() {
             ))}
           </div>
         </section>
-
-        {/* Affiliate Disclosure */}
-        <p className="text-[11px] text-slate-500 leading-relaxed mb-8 px-1">
-          {AMAZON_DISCLOSURE}
-        </p>
 
         {/* FAQ Section with JSON-LD */}
         <SeoFaq

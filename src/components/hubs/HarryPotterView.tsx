@@ -24,7 +24,6 @@ import {
   HARRY_POTTER_PRODUCTS,
   HarryPotterCategory,
 } from '@/data/harryPotterData';
-import { AMAZON_DISCLOSURE } from '@/lib/amazon';
 import { AMAZON_BOUNTIES, getBountyUrl } from '@/lib/amazonBounties';
 import { trackBountyClick } from '@/lib/analytics';
 import { generateProductItemListSchema } from '@/lib/schemaProduct';
@@ -569,11 +568,6 @@ export default function HarryPotterView() {
             </div>
           </div>
         </section>
-
-        {/* Affiliate disclosure */}
-        <p className="text-[11px] text-slate-500 leading-relaxed mb-8 px-1">
-          {AMAZON_DISCLOSURE}
-        </p>
 
         {/* FAQ Section with JSON-LD */}
         <SeoFaq
