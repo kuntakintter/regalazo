@@ -396,10 +396,14 @@ export default function RootLayout({
           {`
             (function() {
               var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+              var isPrivateAdminRoute =
+                typeof window !== 'undefined' &&
+                window.location &&
+                window.location.pathname.indexOf('/panel-clics') === 0;
               var isAutomatedBot =
                 (typeof navigator !== 'undefined' && navigator.webdriver === true) ||
                 /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|inspect|gptbot|chatgpt|claudebot|perplexity|facebookexternalhit|pinterest|whatsapp|telegrambot|discordbot|twitterbot|Applebot|bingpreview/i.test(ua);
-              if (isAutomatedBot) {
+              if (isAutomatedBot || isPrivateAdminRoute) {
                 window['ga-disable-G-YVZTK194QQ'] = true;
                 return;
               }

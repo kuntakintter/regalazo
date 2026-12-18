@@ -82,6 +82,7 @@ export default function PanelClicsPage() {
 
   useEffect(() => {
     try {
+      (window as unknown as Record<string, unknown>)['ga-disable-G-YVZTK194QQ'] = true;
       const saved = localStorage.getItem('ubr_panel_clics_key');
       if (saved) {
         setAdminKey(saved);

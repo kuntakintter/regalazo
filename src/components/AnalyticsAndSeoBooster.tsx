@@ -22,6 +22,7 @@ function sendGaEvent(eventName: string, params: Record<string, unknown>) {
   if (
     typeof window === 'undefined' ||
     typeof window.gtag !== 'function' ||
+    window.location.pathname.startsWith('/panel-clics') ||
     isAutomatedVisitor()
   ) {
     return;
@@ -41,6 +42,10 @@ export default function AnalyticsAndSeoBooster() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (pathname?.startsWith('/panel-clics') || window.location.pathname.startsWith('/panel-clics')) {
+      (window as unknown as Record<string, unknown>)['ga-disable-G-YVZTK194QQ'] = true;
+      return;
+    }
 
     // Track session start time & UTM attribution in sessionStorage across SPA navigations
     let sessionStartTime = Number(sessionStorage.getItem('ubr_session_start'));
