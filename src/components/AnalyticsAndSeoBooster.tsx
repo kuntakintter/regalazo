@@ -158,11 +158,21 @@ export default function AnalyticsAndSeoBooster() {
         const href = anchor.href;
         if (href.includes('amazon.') || href.includes('amzn.')) {
           const elapsedSec = Math.round((performance.now() - pageEnterTime) / 1000);
-          const label =
-            (anchor.getAttribute('aria-label') || anchor.textContent || '')
-              .replace(/\s+/g, ' ')
-              .trim()
-              .slice(0, 80) || 'Amazon Product';
+          const rawLabel = (anchor.getAttribute('aria-label') || anchor.textContent || '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const cardHeading = anchor
+            .closest('article')
+            ?.querySelector('h3, h2')
+            ?.textContent?.replace(/\s+/g, ' ')
+            .trim();
+          const isGenericBtn =
+            !rawLabel ||
+            /^(ver en amazon|comprar|ver oferta|ver precio|activar|probar)/i.test(rawLabel);
+          const label = (isGenericBtn && cardHeading ? cardHeading : rawLabel || cardHeading || 'Amazon Product').slice(
+            0,
+            90
+          );
 
           sendGaEvent('amazon_outbound_click', {
             event_category: 'affiliate_conversion',
@@ -173,6 +183,36 @@ export default function AnalyticsAndSeoBooster() {
             time_on_page_sec: elapsedSec,
             ...activeUtm,
           });
+
+          // Zero-blocking 24h affiliate cookie window tracker beacon (Cloudflare Pages KV)
+          if (!isAutomatedVisitor() && window.location.hostname !== 'localhost') {
+            try {
+              let sid = localStorage.getItem('ubr_aff_sid');
+              if (!sid) {
+                sid = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+                localStorage.setItem('ubr_aff_sid', sid);
+              }
+              const payload = JSON.stringify({
+                href,
+                title: label,
+                page: window.location.pathname || '/',
+                sid,
+              });
+              if (typeof navigator.sendBeacon === 'function') {
+                const blob = new Blob([payload], { type: 'application/json' });
+                navigator.sendBeacon('/api/affiliate-clicks', blob);
+              } else {
+                fetch('/api/affiliate-clicks', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: payload,
+                  keepalive: true,
+                }).catch(() => {});
+              }
+            } catch {
+              // ignore tracking errors in restricted browsers
+            }
+          }
           return;
         }
       }
