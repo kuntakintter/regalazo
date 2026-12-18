@@ -5,6 +5,9 @@ const nextConfig = {
   ...(isCfPages ? { output: 'export' } : {}),
   reactStrictMode: true,
   htmlLimitedBots: /.*/,
+  experimental: {
+    agentUpgrade: 'security',
+  },
   images: {
     unoptimized: true,
     formats: ['image/avif', 'image/webp'],
