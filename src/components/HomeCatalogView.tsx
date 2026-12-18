@@ -209,6 +209,32 @@ const HERO_REACONDICIONADOS_SLIDES = [
   },
 ] as const;
 
+// Deterministic subtle snowflakes for the Christmas Hero Card (zero hydration drift, 100% GPU CSS)
+const HERO_SNOWFLAKES = [
+  { left: 3, size: 4.5, opacity: 0.65, duration: 8.4, delay: -1.2 },
+  { left: 8, size: 3.5, opacity: 0.50, duration: 10.6, delay: -5.4 },
+  { left: 13, size: 5.5, opacity: 0.78, duration: 7.2, delay: -3.1 },
+  { left: 18, size: 3, opacity: 0.45, duration: 11.4, delay: -8.2 },
+  { left: 23, size: 4.5, opacity: 0.62, duration: 9.0, delay: -2.0 },
+  { left: 28, size: 3.5, opacity: 0.48, duration: 12.0, delay: -6.7 },
+  { left: 33, size: 5, opacity: 0.72, duration: 7.8, delay: -0.6 },
+  { left: 38, size: 3, opacity: 0.46, duration: 10.2, delay: -4.9 },
+  { left: 43, size: 4.5, opacity: 0.64, duration: 8.6, delay: -7.1 },
+  { left: 48, size: 5.5, opacity: 0.80, duration: 6.9, delay: -2.6 },
+  { left: 52, size: 3.5, opacity: 0.52, duration: 9.8, delay: -5.8 },
+  { left: 57, size: 5, opacity: 0.74, duration: 7.5, delay: -1.5 },
+  { left: 61, size: 3.5, opacity: 0.50, duration: 11.0, delay: -8.9 },
+  { left: 66, size: 6, opacity: 0.84, duration: 6.6, delay: -3.8 },
+  { left: 70, size: 4, opacity: 0.60, duration: 9.2, delay: -0.9 },
+  { left: 74, size: 5, opacity: 0.76, duration: 7.4, delay: -6.1 },
+  { left: 78, size: 3.5, opacity: 0.54, duration: 10.4, delay: -4.2 },
+  { left: 82, size: 5.5, opacity: 0.82, duration: 7.0, delay: -2.3 },
+  { left: 86, size: 4, opacity: 0.62, duration: 8.8, delay: -5.1 },
+  { left: 90, size: 5, opacity: 0.78, duration: 7.6, delay: -1.7 },
+  { left: 93, size: 3.5, opacity: 0.52, duration: 10.8, delay: -7.5 },
+  { left: 96, size: 4.5, opacity: 0.68, duration: 8.2, delay: -3.4 },
+] as const;
+
 const HOME_FEATURED_FILTERS = [
   'regalos-para-el',
   'regalos-para-ella',
@@ -932,9 +958,33 @@ export function HomeCatalogView({
         {/* V3 VIBRANT 3-CARD EDITORIAL HERO SHOWCASE (Native smooth rounded-2xl overflow-hidden) */}
         <section aria-label="Destacados de temporada" className="mb-5 sm:mb-7">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4">
-            {/* CARD 1 (LEFT 6 COLS): CARTA MÁGICA A PAPÁ NOEL */}
+            {/* CARD 1 (LEFT 6 COLS): CARTA MÁGICA A PAPÁ NOEL Y REYES MAGOS */}
             <div className="lg:col-span-6 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#8a1420] via-[#6b111b] to-[#1a0b10] text-white shadow-md ring-1 ring-amber-400/35 p-5 sm:p-6 flex flex-col justify-between min-h-[220px] sm:min-h-[248px] group">
               <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amber-400/10 blur-3xl pointer-events-none" />
+              {/* Subtle GPU-only CSS snowfall clipped inside this card (0 JS, 0 CLS) */}
+              <div
+                aria-hidden="true"
+                className="hero-snowfall absolute inset-0 overflow-hidden pointer-events-none select-none z-[1]"
+              >
+                {HERO_SNOWFLAKES.map((flake, idx) => (
+                  <span
+                    key={idx}
+                    className={
+                      idx % 2 === 0
+                        ? 'hero-snowflake hero-snowflake-a'
+                        : 'hero-snowflake hero-snowflake-b'
+                    }
+                    style={{
+                      left: `${flake.left}%`,
+                      width: `${flake.size}px`,
+                      height: `${flake.size}px`,
+                      opacity: flake.opacity,
+                      animationDuration: `${flake.duration}s`,
+                      animationDelay: `${flake.delay}s`,
+                    }}
+                  />
+                ))}
+              </div>
               <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
                 <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#fde047] text-slate-950 font-black text-[10px] uppercase tracking-wider shadow-xs">
                   {isEs ? 'ESPECIAL NAVIDAD 2026 · GRATIS' : ui.badgeUpdated2026}
@@ -944,8 +994,8 @@ export function HomeCatalogView({
                 </div>
               </div>
 
-              <div className="relative z-10 flex items-end justify-between gap-4">
-                <div className="max-w-[68%] sm:max-w-[66%]">
+              <div className="relative z-10 flex items-end justify-between gap-2.5 sm:gap-3">
+                <div className="flex-1 min-w-0">
                   <h2 className="text-2xl sm:text-[27px] font-black tracking-tight leading-[1.12] text-white mb-2">
                     {isEs ? (
                       <>
@@ -964,7 +1014,7 @@ export function HomeCatalogView({
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={localePath('/carta-papa-noel')}
-                      className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] text-slate-950 font-black text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] text-slate-950 font-black text-xs sm:text-[13px] shadow-sm transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <span>{isEs ? '🎅 Carta Papá Noel' : ui.navLetter}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -972,7 +1022,7 @@ export function HomeCatalogView({
                     {isEs && (
                       <Link
                         href="/carta-reyes-magos"
-                        className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#162149] hover:bg-[#1e2d63] text-amber-200 font-black text-xs sm:text-sm border border-amber-300/60 shadow-sm transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-[#162149] hover:bg-[#1e2d63] text-amber-200 font-black text-xs sm:text-[13px] border border-amber-300/60 shadow-sm transition-colors cursor-pointer whitespace-nowrap"
                       >
                         <span>👑 Carta Reyes Magos</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -981,12 +1031,26 @@ export function HomeCatalogView({
                   </div>
                 </div>
 
-                <div className="relative w-28 h-28 sm:w-40 sm:h-40 shrink-0 -mb-2 -mr-1 select-none pointer-events-none">
+                <div
+                  className={
+                    isEs
+                      ? 'relative w-32 h-[94px] sm:w-52 sm:h-[152px] lg:w-40 lg:h-[118px] xl:w-[218px] xl:h-[160px] shrink-0 -mb-2.5 -mr-2 select-none pointer-events-none'
+                      : 'relative w-28 h-28 sm:w-40 sm:h-40 shrink-0 -mb-2 -mr-1 select-none pointer-events-none'
+                  }
+                >
                   <Image
-                    src="/images/cast-papa-noel-rodolfo.webp"
-                    alt="Papá Noel y Rodolfo"
+                    src={isEs ? '/images/cast-papa-noel-reyes.webp' : '/images/cast-papa-noel-rodolfo.webp'}
+                    alt={
+                      isEs
+                        ? 'Papá Noel, Rodolfo y los Reyes Magos Melchor, Gaspar y Baltasar'
+                        : 'Santa Claus and Rudolph'
+                    }
                     fill
-                    sizes="(max-width: 640px) 112px, 160px"
+                    sizes={
+                      isEs
+                        ? '(max-width: 640px) 128px, (max-width: 1024px) 208px, (max-width: 1280px) 160px, 228px'
+                        : '(max-width: 640px) 112px, 160px'
+                    }
                     priority
                     fetchPriority="high"
                     loading="eager"

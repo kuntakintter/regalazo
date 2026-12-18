@@ -91,3 +91,58 @@
   animation: flickerFlame 2.5s ease-in-out infinite;
 }
 
+/* Lightweight GPU-only snowfall clipped inside the Christmas Hero Card (0 JS, 0 CLS) */
+.hero-snowfall {
+  contain: layout paint style;
+}
+
+.hero-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0) 100%);
+  will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.hero-snowflake-a {
+  animation-name: heroSnowFallA;
+}
+
+.hero-snowflake-b {
+  animation-name: heroSnowFallB;
+}
+
+@keyframes heroSnowFallA {
+  0% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(14px, 165px, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 330px, 0);
+  }
+}
+
+@keyframes heroSnowFallB {
+  0% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(-16px, 165px, 0);
+  }
+  100% {
+    transform: translate3d(12px, 330px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-snowflake {
+    animation: none;
+    display: none;
+  }
+}
+
+
