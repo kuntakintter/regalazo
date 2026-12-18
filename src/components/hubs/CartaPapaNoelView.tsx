@@ -25,6 +25,7 @@ import {
   buildAmazonRemoteCartUrl,
 } from '@/data/cartaNavidadToys';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
+import { trackLetterEvent } from '@/lib/analytics';
 import { getAmazonProductUrl } from '@/lib/amazon';
 import { getLocalizedStaticHubMeta } from '@/lib/i18nContent';
 import { getHubLabels } from '@/lib/hubLabels';
@@ -280,6 +281,7 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
       return;
     }
 
+    trackLetterEvent('created', isReyes ? 'reyes' : 'papa-noel', selectedToys.length);
     setIsSending(true);
     setSendStep(1);
     setTimeout(() => setSendStep(2), 1800);
@@ -599,7 +601,10 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => {
+                    trackLetterEvent('printed', isReyes ? 'reyes' : 'papa-noel', selectedToys.length);
+                    window.print();
+                  }}
                   className="py-3 px-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-black text-xs sm:text-sm shadow-md border border-amber-300/40 flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Printer className="w-4 h-4" aria-hidden="true" />

@@ -4,6 +4,53 @@ declare global {
   }
 }
 
+function sendPrivatePanelEvent(
+  eventType: 'whatsapp_group' | 'letter_created' | 'letter_printed',
+  extra?: { letterKind?: 'papa-noel' | 'reyes' }
+) {
+  if (typeof window === 'undefined' || window.location.hostname === 'localhost') return;
+  if (typeof navigator !== 'undefined' && navigator.webdriver === true) return;
+  try {
+    let sid = localStorage.getItem('ubr_aff_sid');
+    if (!sid) {
+      sid = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      localStorage.setItem('ubr_aff_sid', sid);
+    }
+    const payload = JSON.stringify({
+      eventType,
+      letterKind: extra?.letterKind,
+      sid,
+    });
+    if (typeof navigator.sendBeacon === 'function') {
+      const blob = new Blob([payload], { type: 'application/json' });
+      navigator.sendBeacon('/api/affiliate-clicks', blob);
+    } else {
+      fetch('/api/affiliate-clicks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    }
+  } catch {
+    // ignore storage/network errors
+  }
+}
+
+export function trackLetterEvent(
+  action: 'created' | 'printed',
+  letterKind: 'papa-noel' | 'reyes',
+  toysCount: number
+) {
+  sendPrivatePanelEvent(action === 'printed' ? 'letter_printed' : 'letter_created', { letterKind });
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', `letter_${action}`, {
+      letter_kind: letterKind,
+      toys_count: toysCount,
+    });
+  }
+}
+
 /**
  * Tracks sharing actions silently into Google Analytics 4 (GA4).
  * Completely transparent to the user (no popups, alerts or UI changes).
@@ -28,6 +75,9 @@ export function trackShareEvent(
       content_type: contentType,
       ...extraData,
     });
+  }
+  if (method === 'WhatsApp' && contentType === 'voting_group') {
+    sendPrivatePanelEvent('whatsapp_group');
   }
 }
 

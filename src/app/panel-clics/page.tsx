@@ -13,6 +13,9 @@ import {
   Users,
   AlertTriangle,
   CheckCircle2,
+  MessageCircle,
+  Mail,
+  Printer,
 } from 'lucide-react';
 
 interface SessionRow {
@@ -40,11 +43,25 @@ interface ClickRow {
   sid: string;
 }
 
+interface EngagementCounts {
+  whatsappGroups: number;
+  lettersCreated: number;
+  lettersCreatedPapaNoel: number;
+  lettersCreatedReyes: number;
+  lettersPrinted: number;
+  lettersPrintedPapaNoel: number;
+  lettersPrintedReyes: number;
+}
+
 interface DashboardPayload {
   now: number;
   persistent: boolean;
   live30m: { clicks: number; people: number };
   active24h: { clicks: number; people: number; expiringUnder3h: number };
+  engagement?: {
+    last24h: EngagementCounts;
+    totals: EngagementCounts;
+  };
   topPages: Array<{ name: string; count: number }>;
   topCountries: Array<{ name: string; count: number }>;
   topProducts: Array<{ name: string; count: number }>;
@@ -284,6 +301,61 @@ export default function PanelClicsPage() {
                 .slice(1, 4)
                 .map((c) => `${c.name}: ${c.count}`)
                 .join(' · ') || 'Esperando primeros clics'}
+            </p>
+          </div>
+        </section>
+
+        {/* TOOLS ENGAGEMENT INDICATORS (WHATSAPP GROUPS + LETTERS CREATED & PRINTED) */}
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div className="rounded-2xl bg-gradient-to-br from-emerald-950/60 to-slate-900 border border-emerald-500/25 p-4">
+            <div className="flex items-center justify-between text-emerald-300 text-xs font-bold mb-1.5">
+              <span>Grupos de WhatsApp</span>
+              <MessageCircle className="w-4 h-4" />
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-3xl font-black text-white tabular-nums">
+                {data?.engagement?.last24h.whatsappGroups ?? 0}
+              </span>
+              <span className="text-xs font-bold text-emerald-300/90">últimas 24 h</span>
+            </div>
+            <p className="text-[11px] text-slate-400 mt-1.5">
+              Total acumulado: <strong className="text-slate-200 tabular-nums">{data?.engagement?.totals.whatsappGroups ?? 0}</strong>
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-gradient-to-br from-rose-950/60 to-slate-900 border border-rose-500/25 p-4">
+            <div className="flex items-center justify-between text-rose-300 text-xs font-bold mb-1.5">
+              <span>Cartas hechas</span>
+              <Mail className="w-4 h-4" />
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-3xl font-black text-white tabular-nums">
+                {data?.engagement?.last24h.lettersCreated ?? 0}
+              </span>
+              <span className="text-xs font-bold text-rose-300/90">últimas 24 h</span>
+            </div>
+            <p className="text-[11px] text-slate-400 mt-1.5">
+              🎅 {data?.engagement?.last24h.lettersCreatedPapaNoel ?? 0} · 👑{' '}
+              {data?.engagement?.last24h.lettersCreatedReyes ?? 0} · Total:{' '}
+              <strong className="text-slate-200 tabular-nums">{data?.engagement?.totals.lettersCreated ?? 0}</strong>
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-indigo-400/25 p-4">
+            <div className="flex items-center justify-between text-indigo-300 text-xs font-bold mb-1.5">
+              <span>Cartas impresas</span>
+              <Printer className="w-4 h-4" />
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-3xl font-black text-white tabular-nums">
+                {data?.engagement?.last24h.lettersPrinted ?? 0}
+              </span>
+              <span className="text-xs font-bold text-indigo-300/90">últimas 24 h</span>
+            </div>
+            <p className="text-[11px] text-slate-400 mt-1.5">
+              🎅 {data?.engagement?.last24h.lettersPrintedPapaNoel ?? 0} · 👑{' '}
+              {data?.engagement?.last24h.lettersPrintedReyes ?? 0} · Total:{' '}
+              <strong className="text-slate-200 tabular-nums">{data?.engagement?.totals.lettersPrinted ?? 0}</strong>
             </p>
           </div>
         </section>
