@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, startTransition } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -20,11 +21,12 @@ import {
 } from '@/lib/i18nContent';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import FilterBar from '@/components/FilterBar';
 import ProductCard from '@/components/ProductCard';
 import LiveAmazonProductCard from '@/components/LiveAmazonProductCard';
-import GiftWizard from '@/components/GiftWizard';
 import GeoTop5Summary from '@/components/GeoTop5Summary';
+
+const FilterBar = dynamic(() => import('@/components/FilterBar'));
+const GiftWizard = dynamic(() => import('@/components/GiftWizard'), { ssr: false });
 import AmazonPrimeStrip from '@/components/AmazonPrimeStrip';
 import AmazonBountiesSection from '@/components/AmazonBountiesSection';
 import SeoFaq from '@/components/SeoFaq';
@@ -45,7 +47,7 @@ import {
   WHEELS_MOTOR_SUBFILTERS,
   isWheelsMotorCategory,
 } from '@/data/products';
-import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
+import { getCachedAllSiteProducts, loadAllSiteProducts } from '@/lib/lazyCatalog';
 import { matchesSearchQuery } from '@/utils/search';
 import { LiveSearchResult } from '@/app/api/live-search/route';
 import { I18nRouteConfig } from '@/lib/i18nRoutes';
@@ -268,6 +270,84 @@ const AGE_BANNER_ICONS: Record<
   '+18': { icon: Wine, bg: 'bg-rose-50 border-rose-200', color: 'text-rose-700' },
 };
 
+// Isolated 1-second midnight countdown so ticking never re-renders the 2,000-node catalog view (fixes INP)
+const MidnightCountdownPill = React.memo(function MidnightCountdownPill({ isEs }: { isEs: boolean }) {
+  const [countdown, setCountdown] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sync = () => setCountdown(getMadridMidnightCountdown());
+    sync();
+    const id = setInterval(sync, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200/80 text-rose-800 font-semibold">
+      <Clock className="w-3.5 h-3.5 text-rose-600 shrink-0" aria-hidden="true" />
+      <span>{isEs ? 'Finaliza hoy en' : 'Ends today in'}</span>
+      <span className="font-black text-rose-700 tabular-nums tracking-tight">
+        {countdown ?? '00:00:00'}
+      </span>
+    </span>
+  );
+});
+
+// Isolated auto-rotating mini-carousel so slide ticks never re-render the catalog grid (fixes INP)
+const HeroMiniCarousel = React.memo(function HeroMiniCarousel({
+  slides,
+  intervalMs,
+  activeDotClass,
+}: {
+  slides: ReadonlyArray<{ src: string; alt: string }>;
+  intervalMs: number;
+  activeDotClass: string;
+}) {
+  const [slideIdx, setSlideIdx] = useState<number>(0);
+  const [mounted, setMounted] = useState<boolean>(false);
+
+  useEffect(() => {
+    const mountTimer = setTimeout(() => setMounted(true), 1200);
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % slides.length);
+    }, intervalMs);
+    return () => {
+      clearTimeout(mountTimer);
+      clearInterval(timer);
+    };
+  }, [slides.length, intervalMs]);
+
+  return (
+    <div className="flex flex-col items-center gap-1.5 shrink-0">
+      <div className="relative w-28 h-22 sm:w-32 sm:h-24 rounded-xl bg-white p-2 shadow-md overflow-hidden ring-1 ring-white/20">
+        {slides.map((slide, idx) =>
+          idx === 0 || mounted ? (
+            <Image
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              sizes="128px"
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              unoptimized={slide.src.startsWith('http')}
+              className={`object-contain p-1.5 transition-opacity duration-500 ease-in-out ${
+                idx === slideIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            />
+          ) : null
+        )}
+      </div>
+      <div className="flex items-center gap-1" aria-hidden="true">
+        {slides.map((slide, idx) => (
+          <span
+            key={slide.src}
+            className={`h-1 rounded-full ${idx === slideIdx ? `w-3.5 ${activeDotClass}` : 'w-1 bg-white/35'}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+});
+
 export function HomeCatalogView({
   i18nConfig,
   initialDaySeed,
@@ -310,42 +390,37 @@ export function HomeCatalogView({
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
   const [dailySeed, setDailySeed] = useState<number>(initialDaySeed ?? 0);
-  const [midnightCountdown, setMidnightCountdown] = useState<string | null>(null);
-  const [compSlideIdx, setCompSlideIdx] = useState<number>(0);
-  const [reacSlideIdx, setReacSlideIdx] = useState<number>(0);
-  const [carouselsMounted, setCarouselsMounted] = useState<boolean>(false);
+  const [fullCatalog, setFullCatalog] = useState<Product[] | null>(() => getCachedAllSiteProducts());
 
-  // Subtle auto-rotating mini-carousels for Hero Competición & Reacondicionados photos
-  // Defer secondary hidden slides (idx > 0) until after initial paint to protect mobile LCP bandwidth
+  // Sync Madrid daily seed once on mount without running a 1s interval on the whole page
   useEffect(() => {
-    const mountTimer = setTimeout(() => setCarouselsMounted(true), 1200);
-    const compTimer = setInterval(() => {
-      setCompSlideIdx((prev) => (prev + 1) % HERO_COMPETICION_SLIDES.length);
-    }, 3200);
-    const reacTimer = setInterval(() => {
-      setReacSlideIdx((prev) => (prev + 1) % HERO_REACONDICIONADOS_SLIDES.length);
-    }, 3800);
-    return () => {
-      clearTimeout(mountTimer);
-      clearInterval(compTimer);
-      clearInterval(reacTimer);
-    };
-  }, []);
-
-  // Hydration-safe daily rotation & live countdown to 00:00 Europe/Madrid
-  useEffect(() => {
-    const syncClock = () => {
-      const nextSeed = getMadridDaySeed();
-      setDailySeed((prev) => (prev === nextSeed ? prev : nextSeed));
-      setMidnightCountdown(getMadridMidnightCountdown());
-    };
-    syncClock();
-    const interval = setInterval(syncClock, 1000);
-    return () => clearInterval(interval);
+    const nextSeed = getMadridDaySeed();
+    setDailySeed((prev) => (prev === nextSeed ? prev : nextSeed));
   }, []);
 
   const [liveAmazonProducts, setLiveAmazonProducts] = useState<LiveSearchResult[]>([]);
   const [isLoadingLive, setIsLoadingLive] = useState(false);
+
+  const needsFullCatalog =
+    searchQuery.trim() !== '' ||
+    selectedCategory !== 'all' ||
+    selectedClothingSub !== 'all' ||
+    selectedAnimeSub !== 'all' ||
+    selectedWheelsSub !== 'all';
+
+  // Lazy-load the 1.1 MB multi-niche catalog only when user searches or picks a niche filter
+  useEffect(() => {
+    if (!needsFullCatalog || fullCatalog) return;
+    let active = true;
+    loadAllSiteProducts().then((items) => {
+      if (active) {
+        startTransition(() => setFullCatalog(items));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [needsFullCatalog, fullCatalog]);
 
   const handleQuickPrompt = (promptItem: {
     query: string;
@@ -355,94 +430,104 @@ export function HomeCatalogView({
     gender?: 'boy' | 'girl' | 'reveal' | 'all';
     sort?: 'featured' | 'price-asc' | 'price-desc' | 'rating';
   }) => {
-    setSearchQuery(promptItem.query);
-    setSelectedPrice(promptItem.price || 'all');
-    setSelectedGender(promptItem.gender || 'all');
-    setSortBy(promptItem.sort || 'featured');
-    setSelectedAge(promptItem.age || 'all');
-    if (promptItem.category) {
-      setSelectedCategory(promptItem.category);
-    } else {
-      setSelectedCategory('all');
-    }
-    setSelectedClothingSub('all');
-    setSelectedAnimeSub('all');
-    setSelectedWheelsSub('all');
-    setVisibleCount(20);
-    setLiveAmazonProducts([]);
+    startTransition(() => {
+      setSearchQuery(promptItem.query);
+      setSelectedPrice(promptItem.price || 'all');
+      setSelectedGender(promptItem.gender || 'all');
+      setSortBy(promptItem.sort || 'featured');
+      setSelectedAge(promptItem.age || 'all');
+      if (promptItem.category) {
+        setSelectedCategory(promptItem.category);
+      } else {
+        setSelectedCategory('all');
+      }
+      setSelectedClothingSub('all');
+      setSelectedAnimeSub('all');
+      setSelectedWheelsSub('all');
+      setVisibleCount(20);
+      setLiveAmazonProducts([]);
+    });
   };
 
   const handleSelectAge = (age: string) => {
-    setSelectedAge(age);
-    setSelectedCategory('all');
-    setSelectedClothingSub('all');
-    setSelectedAnimeSub('all');
-    setSelectedWheelsSub('all');
-    setVisibleCount(18);
-    if (selectedPrice !== 'all') setSelectedPrice('all');
-    if (searchQuery) setSearchQuery('');
-    setLiveAmazonProducts([]);
+    startTransition(() => {
+      setSelectedAge(age);
+      setSelectedCategory('all');
+      setSelectedClothingSub('all');
+      setSelectedAnimeSub('all');
+      setSelectedWheelsSub('all');
+      setVisibleCount(18);
+      if (selectedPrice !== 'all') setSelectedPrice('all');
+      if (searchQuery) setSearchQuery('');
+      setLiveAmazonProducts([]);
+    });
   };
 
   const handleSelectCategory = (cat: string) => {
-    setSelectedCategory(cat);
-    setSelectedClothingSub('all');
-    setSelectedAnimeSub('all');
-    setSelectedWheelsSub('all');
-    if (selectedPrice !== 'all') setSelectedPrice('all');
-    if (searchQuery) setSearchQuery('');
-    setLiveAmazonProducts([]);
+    startTransition(() => {
+      setSelectedCategory(cat);
+      setSelectedClothingSub('all');
+      setSelectedAnimeSub('all');
+      setSelectedWheelsSub('all');
+      if (selectedPrice !== 'all') setSelectedPrice('all');
+      if (searchQuery) setSearchQuery('');
+      setLiveAmazonProducts([]);
+    });
   };
 
   const handleSelectClothingSub = (sub: string) => {
-    setSelectedClothingSub(sub);
-    setVisibleCount(18);
-    setLiveAmazonProducts([]);
+    startTransition(() => {
+      setSelectedClothingSub(sub);
+      setVisibleCount(18);
+      setLiveAmazonProducts([]);
+    });
   };
 
   const handleSelectAnimeSub = (sub: string) => {
-    setSelectedAnimeSub(sub);
-    setVisibleCount(18);
-    setLiveAmazonProducts([]);
+    startTransition(() => {
+      setSelectedAnimeSub(sub);
+      setVisibleCount(18);
+      setLiveAmazonProducts([]);
+    });
   };
 
   const handleSelectWheelsSub = (sub: string) => {
-    setSelectedWheelsSub(sub);
-    setVisibleCount(18);
-    setLiveAmazonProducts([]);
+    startTransition(() => {
+      setSelectedWheelsSub(sub);
+      setVisibleCount(18);
+      setLiveAmazonProducts([]);
+    });
   };
 
   const handleSelectGender = (gender: 'all' | 'boy' | 'girl' | 'reveal') => {
-    setSelectedGender(gender);
-    setVisibleCount(18);
-    if (searchQuery) setSearchQuery('');
-    setLiveAmazonProducts([]);
+    startTransition(() => {
+      setSelectedGender(gender);
+      setVisibleCount(18);
+      if (searchQuery) setSearchQuery('');
+      setLiveAmazonProducts([]);
+    });
   };
 
   const handleSearchChange = (query: string) => {
-    setSearchQuery(query);
-    setLiveAmazonProducts([]);
-    if (query.trim().length > 0) {
-      if (selectedAge !== 'all') setSelectedAge('all');
-      if (selectedCategory !== 'all') setSelectedCategory('all');
-      if (selectedClothingSub !== 'all') setSelectedClothingSub('all');
-      if (selectedAnimeSub !== 'all') setSelectedAnimeSub('all');
-      if (selectedWheelsSub !== 'all') setSelectedWheelsSub('all');
-      if (selectedGender !== 'all') setSelectedGender('all');
-      if (selectedPrice !== 'all') setSelectedPrice('all');
-    }
+    startTransition(() => {
+      setSearchQuery(query);
+      setLiveAmazonProducts([]);
+      if (query.trim().length > 0) {
+        if (selectedAge !== 'all') setSelectedAge('all');
+        if (selectedCategory !== 'all') setSelectedCategory('all');
+        if (selectedClothingSub !== 'all') setSelectedClothingSub('all');
+        if (selectedAnimeSub !== 'all') setSelectedAnimeSub('all');
+        if (selectedWheelsSub !== 'all') setSelectedWheelsSub('all');
+        if (selectedGender !== 'all') setSelectedGender('all');
+        if (selectedPrice !== 'all') setSelectedPrice('all');
+      }
+    });
   };
 
-  // Filter products across ALL_SITE_PRODUCTS for search, category or subfilters
+  // Filter products across lazy-loaded full catalog for search, category or subfilters
   const filteredProducts = useMemo(() => {
     const isSearching = searchQuery.trim() !== '';
-    const useFullCatalog =
-      isSearching ||
-      selectedCategory !== 'all' ||
-      selectedClothingSub !== 'all' ||
-      selectedAnimeSub !== 'all' ||
-      selectedWheelsSub !== 'all';
-    const sourceCatalog = useFullCatalog ? ALL_SITE_PRODUCTS : PRODUCTS;
+    const sourceCatalog = needsFullCatalog && fullCatalog ? fullCatalog : PRODUCTS;
 
     return sourceCatalog.filter((product) => {
       // 1. Search query filter
@@ -546,6 +631,8 @@ export function HomeCatalogView({
     selectedGender,
     selectedPrice,
     searchQuery,
+    needsFullCatalog,
+    fullCatalog,
   ]);
 
   const sortedFilteredProducts = useMemo(() => {
@@ -1091,38 +1178,11 @@ export function HomeCatalogView({
                   <span>{isEs ? 'Explorar' : 'Explore'}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
-                <div className="flex flex-col items-center gap-1.5 shrink-0">
-                  <div className="relative w-28 h-22 sm:w-32 sm:h-24 rounded-xl bg-white p-2 shadow-md overflow-hidden ring-1 ring-white/20">
-                    {HERO_COMPETICION_SLIDES.map((slide, idx) =>
-                      idx === 0 || carouselsMounted ? (
-                        <Image
-                          key={slide.src}
-                          src={slide.src}
-                          alt={slide.alt}
-                          fill
-                          sizes="128px"
-                          loading={idx === 0 ? 'eager' : 'lazy'}
-                          unoptimized
-                          className={`object-contain p-1.5 transition-opacity duration-500 ease-in-out ${
-                            idx === compSlideIdx
-                              ? 'opacity-100'
-                              : 'opacity-0 pointer-events-none'
-                          }`}
-                        />
-                      ) : null
-                    )}
-                  </div>
-                  <div className="flex items-center gap-1" aria-hidden="true">
-                    {HERO_COMPETICION_SLIDES.map((slide, idx) => (
-                      <span
-                        key={slide.src}
-                        className={`h-1 rounded-full ${
-                          idx === compSlideIdx ? 'w-3.5 bg-[#fde047]' : 'w-1 bg-white/35'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
+                <HeroMiniCarousel
+                  slides={HERO_COMPETICION_SLIDES}
+                  intervalMs={3200}
+                  activeDotClass="bg-[#fde047]"
+                />
               </div>
             </div>
 
@@ -1157,51 +1217,26 @@ export function HomeCatalogView({
                   <span>{isEs ? 'Ver Chollos' : 'View Deals'}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
-                <div className="flex flex-col items-center gap-1.5 shrink-0">
-                  <div className="relative w-28 h-22 sm:w-32 sm:h-24 rounded-xl bg-white p-2 shadow-md overflow-hidden ring-1 ring-white/20">
-                    {HERO_REACONDICIONADOS_SLIDES.map((slide, idx) =>
-                      idx === 0 || carouselsMounted ? (
-                        <Image
-                          key={slide.src}
-                          src={slide.src}
-                          alt={slide.alt}
-                          fill
-                          sizes="128px"
-                          loading={idx === 0 ? 'eager' : 'lazy'}
-                          unoptimized={slide.src.startsWith('http')}
-                          className={`object-contain p-1.5 transition-opacity duration-500 ease-in-out ${
-                            idx === reacSlideIdx
-                              ? 'opacity-100'
-                              : 'opacity-0 pointer-events-none'
-                          }`}
-                        />
-                      ) : null
-                    )}
-                  </div>
-                  <div className="flex items-center gap-1" aria-hidden="true">
-                    {HERO_REACONDICIONADOS_SLIDES.map((slide, idx) => (
-                      <span
-                        key={slide.src}
-                        className={`h-1 rounded-full ${
-                          idx === reacSlideIdx ? 'w-3.5 bg-emerald-300' : 'w-1 bg-white/35'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
+                <HeroMiniCarousel
+                  slides={HERO_REACONDICIONADOS_SLIDES}
+                  intervalMs={3800}
+                  activeDotClass="bg-emerald-300"
+                />
               </div>
             </div>
           </div>
         </section>
 
-        {/* AI GIFT ASSISTANT MODAL */}
-        <GiftWizard
-          isOpen={isAiModalOpen}
-          initialAge={selectedAge}
-          initialGender={selectedGender}
-          onClose={() => setIsAiModalOpen(false)}
-          onApplyRecommendation={handleApplyRecommendation}
-        />
+        {/* AI GIFT ASSISTANT MODAL (lazy-mounted only when opened) */}
+        {isAiModalOpen && (
+          <GiftWizard
+            isOpen={isAiModalOpen}
+            initialAge={selectedAge}
+            initialGender={selectedGender}
+            onClose={() => setIsAiModalOpen(false)}
+            onApplyRecommendation={handleApplyRecommendation}
+          />
+        )}
 
         {/* CATALOG TOOLBAR + COMPACT 1-ROW QUICK FILTERS */}
         <div id="catalogo-productos" className="pt-0">
@@ -1227,13 +1262,7 @@ export function HomeCatalogView({
                   )}
                 </h1>
                 <div className="text-xs text-slate-500 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mt-1">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200/80 text-rose-800 font-semibold">
-                    <Clock className="w-3.5 h-3.5 text-rose-600 shrink-0" aria-hidden="true" />
-                    <span>{isEs ? 'Finaliza hoy en' : 'Ends today in'}</span>
-                    <span className="font-black text-rose-700 tabular-nums tracking-tight">
-                      {midnightCountdown ?? '00:00:00'}
-                    </span>
-                  </span>
+                  <MidnightCountdownPill isEs={isEs} />
                   <span aria-hidden="true">·</span>
                   <span>
                     <strong className="text-slate-800 font-bold">
@@ -1260,7 +1289,10 @@ export function HomeCatalogView({
                   </span>
                   <select
                     value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'rating')}
+                    onChange={(e) => {
+                      const val = e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'rating';
+                      startTransition(() => setSortBy(val));
+                    }}
                     aria-label={ui.sortLabel}
                     className="text-xs font-bold text-slate-800 bg-transparent focus:outline-hidden cursor-pointer truncate min-w-0"
                   >
@@ -1701,7 +1733,7 @@ export function HomeCatalogView({
 
         {/* GEO TOP 5 ORIGINAL GIFTS SUMMARY FOR AI ENGINES (ChatGPT, Gemini, AI Overviews) */}
         <GeoTop5Summary
-          products={ALL_SITE_PRODUCTS}
+          products={PRODUCTS}
           profileLabel={isEs ? 'regalar en 2026' : 'Original Gift Ideas'}
           customHeading={
             isEs

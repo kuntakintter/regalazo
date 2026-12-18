@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useVoting } from '@/context/VotingContext';
 import { trackShareEvent, trackAffiliateClick } from '@/lib/analytics';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
-import { findProductById } from '@/data/allCatalogProducts';
+import { findProductByIdLazy, getCachedAllSiteProducts, loadAllSiteProducts } from '@/lib/lazyCatalog';
+import type { Product } from '@/data/products';
 import { buildAmazonRemoteCartUrl, getAmazonProductUrl } from '@/lib/amazon';
 import {
   X,
@@ -35,6 +36,19 @@ export default function VotingDrawer() {
   } = useVoting();
   const { localeKey, ui, formatPrice, isRtl, amazonRegion, amazonTag, amazonSiteName } = useActiveLocale();
   const [copied, setCopied] = useState(false);
+  const [catalogProducts, setCatalogProducts] = useState<Product[] | null>(() => getCachedAllSiteProducts());
+
+  useEffect(() => {
+    if (!isDrawerOpen || catalogProducts) return;
+    if (!voteItems.some((item) => !item.asin)) return;
+    let active = true;
+    loadAllSiteProducts().then((items) => {
+      if (active) setCatalogProducts(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, [isDrawerOpen, voteItems, catalogProducts]);
 
   if (!isDrawerOpen) return null;
 
@@ -42,9 +56,9 @@ export default function VotingDrawer() {
   const shareUrl = generateShareUrl();
   const displayName = recipientName.trim() || ui.brandName;
 
-  const handleOpenAmazonCart = () => {
-    const asins = voteItems.map(
-      (item) => item.asin || findProductById(item.id)?.asin
+  const handleOpenAmazonCart = async () => {
+    const asins = await Promise.all(
+      voteItems.map(async (item) => item.asin || (await findProductByIdLazy(item.id))?.asin)
     );
     const fallbackTitles = voteItems.map((item) => item.searchQuery || item.title);
     const cartUrl = buildAmazonRemoteCartUrl(asins, amazonTag, fallbackTitles, amazonRegion);
@@ -254,7 +268,7 @@ export default function VotingDrawer() {
               <div className="space-y-2.5">
                 {voteItems.map((item, idx) => {
                   const resolvedAsin =
-                    item.asin || findProductById(item.id)?.asin;
+                    item.asin || catalogProducts?.find((p) => p.id === item.id)?.asin;
                   const itemAmazonUrl = getAmazonProductUrl(
                     resolvedAsin,
                     item.searchQuery || item.title,

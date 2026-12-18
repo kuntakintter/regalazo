@@ -23,7 +23,7 @@ interface ProductCardProps {
   eager?: boolean;
 }
 
-export default function ProductCard({ product, rankBadge, eager = false }: ProductCardProps) {
+function ProductCard({ product, rankBadge, eager = false }: ProductCardProps) {
   const { ui, langCode, amazonRegion, formatPrice, tTerm } = useActiveLocale();
   const { toggleItem, isItemInList } = useVoting();
   const isInVote = isItemInList(product.id);
@@ -263,3 +263,5 @@ export default function ProductCard({ product, rankBadge, eager = false }: Produ
     </article>
   );
 }
+
+export default React.memo(ProductCard);

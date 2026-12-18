@@ -3,6 +3,7 @@ import { localizeRoutePath } from '@/lib/localizedSlugs';
 import { SEO_AGE_ROUTES } from '@/lib/seoRoutes';
 import {
   Product,
+  PRODUCTS,
   GENERAL_CATEGORY_MAPPING,
   CLOTHING_SUBFILTERS,
   ANIME_SERIES_SUBFILTERS,
@@ -11,7 +12,6 @@ import {
   isFiguresCategory,
   isWheelsMotorCategory,
 } from '@/data/products';
-import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import { matchesAnyKeywordWordSafe, matchesPriceFilter } from '@/lib/filterUtils';
 
 export const BASE_SITE_URL = 'https://www.unbuenregalo.es';
@@ -1134,7 +1134,7 @@ export function getHreflangAlternatesForPath(routePath: string = ''): Record<str
  */
 export function matchStrictProductsForFilter(
   meta: SeoFilterRouteMeta,
-  catalog: Product[] = ALL_SITE_PRODUCTS
+  catalog: Product[] = PRODUCTS
 ): Product[] {
   let matched: Product[] = [];
 
@@ -1221,7 +1221,7 @@ export function matchStrictProductsForFilter(
  */
 export function matchProductsForFilter(
   meta: SeoFilterRouteMeta,
-  catalog: Product[] = ALL_SITE_PRODUCTS
+  catalog: Product[] = PRODUCTS
 ): Product[] {
   const sortScore = (a: Product, b: Product) => {
     if (meta.filterKind === 'gender') {
@@ -1336,7 +1336,7 @@ export function matchProductsForFilter(
 export function matchProductsForAgeAndFilter(
   ageSlugOrId: string,
   meta: SeoFilterRouteMeta,
-  catalog: Product[] = ALL_SITE_PRODUCTS,
+  catalog: Product[] = PRODUCTS,
   strictOnly: boolean = false
 ): Product[] {
   const ageRoute = SEO_AGE_ROUTES[ageSlugOrId];

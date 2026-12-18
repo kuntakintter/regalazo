@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import HeaderMobile from '@/components/HeaderMobile';
 import HeaderDesktop from '@/components/HeaderDesktop';
 import { Product } from '@/data/products';
-import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
+import { getCachedAllSiteProducts, loadAllSiteProducts } from '@/lib/lazyCatalog';
 import { matchesSearchQuery } from '@/utils/search';
 import { AmazonLiveItem } from '@/components/HeaderMobile';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
@@ -31,6 +31,19 @@ export default function Header({
   const [isFocused, setIsFocused] = useState(false);
   const [amazonResults, setAmazonResults] = useState<AmazonLiveItem[]>([]);
   const [isLoadingAmazon, setIsLoadingAmazon] = useState(false);
+  const [fullCatalog, setFullCatalog] = useState<Product[] | null>(() => getCachedAllSiteProducts());
+
+  // Lazy-load full multi-niche catalog only when user actually searches (>= 2 chars)
+  useEffect(() => {
+    if (internalQuery.trim().length < 2 || fullCatalog) return;
+    let active = true;
+    loadAllSiteProducts().then((items) => {
+      if (active) setFullCatalog(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, [internalQuery, fullCatalog]);
 
   // Sync internal state when parent passes or updates searchQuery
   useEffect(() => {
@@ -51,9 +64,9 @@ export default function Header({
   // Filter matching products across all site catalogs (Age guides + Niche Hubs)
   const liveMatches = useMemo(() => {
     const q = internalQuery.trim();
-    if (q.length < 2) return [];
-    return ALL_SITE_PRODUCTS.filter((p) => matchesSearchQuery(p, q)).slice(0, 5);
-  }, [internalQuery]);
+    if (q.length < 2 || !fullCatalog) return [];
+    return fullCatalog.filter((p) => matchesSearchQuery(p, q)).slice(0, 5);
+  }, [internalQuery, fullCatalog]);
 
   // Live Amazon search with 320ms debounce
   useEffect(() => {

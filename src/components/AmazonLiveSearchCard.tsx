@@ -4,7 +4,8 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import { getAmazonSearchUrl } from '@/lib/amazon';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
-import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
+import { Product } from '@/data/products';
+import { getCachedAllSiteProducts, loadAllSiteProducts } from '@/lib/lazyCatalog';
 import { matchesSearchQuery } from '@/utils/search';
 import { Search, ExternalLink, ShoppingCart, Star, ShoppingBag, ArrowRight, Loader2, X } from 'lucide-react';
 import { AmazonLiveItem } from '@/components/HeaderMobile';
@@ -26,7 +27,19 @@ export default function AmazonLiveSearchCard({
   const [isFocused, setIsFocused] = useState(false);
   const [amazonResults, setAmazonResults] = useState<AmazonLiveItem[]>([]);
   const [isLoadingAmazon, setIsLoadingAmazon] = useState(false);
+  const [fullCatalog, setFullCatalog] = useState<Product[] | null>(() => getCachedAllSiteProducts());
   const cardSearchRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isFocused || customTerm.trim().length < 2 || fullCatalog) return;
+    let active = true;
+    loadAllSiteProducts().then((items) => {
+      if (active) setFullCatalog(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, [isFocused, customTerm, fullCatalog]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -46,9 +59,9 @@ export default function AmazonLiveSearchCard({
 
   const liveMatches = useMemo(() => {
     const q = customTerm.trim();
-    if (q.length < 2) return [];
-    return ALL_SITE_PRODUCTS.filter((p) => matchesSearchQuery(p, q)).slice(0, 5);
-  }, [customTerm]);
+    if (q.length < 2 || !fullCatalog) return [];
+    return fullCatalog.filter((p) => matchesSearchQuery(p, q)).slice(0, 5);
+  }, [customTerm, fullCatalog]);
 
   useEffect(() => {
     const q = customTerm.trim();
