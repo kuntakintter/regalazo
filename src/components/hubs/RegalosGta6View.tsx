@@ -458,12 +458,11 @@ export default function RegalosGta6View({
           <section className="mt-14 pt-10 border-t border-slate-800">
             <div className="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl">
               <div className="flex items-center gap-2.5 mb-2">
-                <MessageCircle className="w-6 h-6 text-pink-400 shrink-0" />
-                <h2 className="text-xl sm:text-2xl font-black text-white">{ui.faqTitle}</h2>
+                <MessageCircle className="w-6 h-6 text-pink-400 shrink-0" aria-hidden="true" />
+                <p className="text-sm font-black uppercase tracking-wider text-pink-300">
+                  Dudas frecuentes · GTA 6 &amp; Vice City
+                </p>
               </div>
-              <p className="text-xs sm:text-sm text-slate-400 mb-6">
-                {hubMeta.subtitle}
-              </p>
               <SeoFaq customFaqs={faqList} omitSchema={true} />
             </div>
           </section>

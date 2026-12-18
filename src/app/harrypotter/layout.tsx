@@ -2,12 +2,11 @@ import { Metadata } from 'next';
 import { buildSocialMetadata } from '@/lib/ogMetadata';
 
 export const metadata: Metadata = buildSocialMetadata({
-  title:
-    'Regalos de Harry Potter 2026–2027 (Especial Serie HBO): LEGO, Varitas, Juegos y Audiolibros Gratis | Un Buen Regalo',
+  title: 'Regalos Harry Potter (2026) y Serie HBO: LEGO, Varitas, Top',
   socialTitle:
     '⚡ Regalos de Harry Potter 2026–2027 · Especial Serie HBO (25 Dic) + 7 Audiolibros Gratis',
   description:
-    'Guía oficial de regalos de Harry Potter verificados en Amazon España desde 7,95 €: LEGO Hogwarts, varitas, Monopoly, Código Secreto, libro MinaLima y Hogwarts Legacy PS5, más cómo escuchar los 7 audiolibros gratis en Audible y ver la serie en Prime Video Channels.',
+    'Top regalos oficiales de Harry Potter en Amazon desde 7,95 €: LEGO Hogwarts, varitas, juegos, cómo ver la serie HBO (25 dic) y 7 audiolibros gratis.',
   canonicalUrl: 'https://www.unbuenregalo.es/harrypotter',
   imageUrl: 'https://www.unbuenregalo.es/images/products/hp-piedra-filosofal-minalima.webp',
   imageAlt: 'Regalos oficiales de Harry Potter y especial serie HBO en unbuenregalo.es',

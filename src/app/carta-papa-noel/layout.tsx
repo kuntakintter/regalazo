@@ -3,7 +3,7 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 
 export const metadata: Metadata = {
   title: 'Carta a Papá Noel Online Gratis (2026): Escribir e Imprimir',
-  description: 'Escribe tu carta a Papá Noel online gratis sin registro y envíala al Polo Norte. Elige juguetes ilustrados (+370 ideas LEGO, coches, juegos) e imprímela en 1 clic.',
+  description: 'Escribe tu carta a Papá Noel online gratis sin registro. Elige juguetes ilustrados (+370 ideas LEGO, coches, juegos) e imprímela en 1 clic con Sello.',
   keywords: [
     'carta a papa noel',
     'carta para papa noel',
@@ -35,10 +35,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://www.unbuenregalo.es/icon.png',
-        width: 512,
-        height: 512,
-        alt: 'Carta Mágica a Papá Noel Un Buen Regalo',
+        url: 'https://www.unbuenregalo.es/og-cover.png',
+        width: 1200,
+        height: 630,
+        alt: 'Carta Mágica a Papá Noel Online Gratis - Un Buen Regalo',
       },
     ],
   },
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: '🎅 Carta Oficial a Papá Noel 2026 | Un Buen Regalo',
     description: 'Escribe y envía tu carta mágica a Laponia con más de 370 juguetes y vehículos sobre ruedas.',
-    images: ['https://www.unbuenregalo.es/icon.png'],
+    images: ['https://www.unbuenregalo.es/og-cover.png'],
   },
   robots: {
     index: true,

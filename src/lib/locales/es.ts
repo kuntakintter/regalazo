@@ -356,7 +356,7 @@ export const ES_HUBS: Record<string, HubCopy> = {
     socialTitle: '🌴 Regalos GTA VI y GTA 6: Merch Oficial y Setup Vice City',
     description: '¿Buscas un regalo de GTA VI o GTA 6? Pósters enmarcados, mandos PS5 Nova Pink, neones Vice City y tarjetas de reserva en Amazon.',
     eyebrow: 'Colección Vice City & Leonida Edition',
-    h1: 'En Un Buen Regalo pensamos en los más Gamers: GTA VI y Regalos GTA 6, Merchandising y Setup Vice City',
+    h1: 'Regalos GTA 6 y GTA VI (2026): Merchandising Vice City y Setup PS5',
     subtitle: 'Pósters temáticos Vice City, ediciones oficiales de Grand Theft Auto, neones retro de palmera rosa y cian, mandos PlayStation 5 y accesorios gamer en Amazon.',
     breadcrumbLabel: 'Regalos GTA 6',
     keywords: ['regalo gta 6', 'regalos gta 6', 'regalos gta vi', 'merchandising gta 6', 'grand theft auto v', 'vice city neon'],

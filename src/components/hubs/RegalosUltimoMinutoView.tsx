@@ -19,6 +19,7 @@ import SeoFaq from '@/components/SeoFaq';
 import AmazonBountiesSection from '@/components/AmazonBountiesSection';
 import { ALL_SITE_PRODUCTS } from '@/data/allCatalogProducts';
 import { selectTopGifts } from '@/lib/giftRanking';
+import { generateProductItemListSchema } from '@/lib/schemaProduct';
 import {
   ALL_LAST_MINUTE_BOUNTY_IDS,
   AMAZON_BOUNTIES,
@@ -183,11 +184,30 @@ export default function RegalosUltimoMinutoView() {
     ],
   };
 
+  const itemListSchema = useMemo(
+    () =>
+      generateProductItemListSchema(
+        fastShipGifts,
+        'Suscripciones Gratis Amazon y Regalos de Último Minuto 2026',
+        {
+          currency: 'EUR',
+          countryCode: 'ES',
+          region: amazonRegion,
+          brandFallback: 'Un Buen Regalo',
+        }
+      ),
+    [fastShipGifts, amazonRegion]
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-[#f4f6f9] text-slate-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
 
       <Header currentTheme="classic" />

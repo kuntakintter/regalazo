@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Carta a los Reyes Magos Online Gratis (Imprimir 2027)',
   description:
-    'Escribe gratis tu carta oficial a los Reyes Magos (Melchor, Gaspar y Baltasar) online sin registro. Elige todos los juguetes ilustrados que quieras, descárgala para imprimir o envíala por WhatsApp.',
+    'Escribe gratis tu carta a los Reyes Magos (Melchor, Gaspar y Baltasar) online sin registro. Elige juguetes ilustrados e imprímela en 1 clic con Sello Real.',
   keywords: [
     'carta a los reyes magos',
     'carta a los reyes magos online gratis',
@@ -43,6 +43,17 @@ export const metadata: Metadata = {
     description:
       'Redacta tu carta oficial a los Reyes Magos de Oriente con juguetes ilustrados e imprímela gratis.',
     images: ['https://www.unbuenregalo.es/og-cover.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
@@ -133,6 +144,25 @@ export default function CartaReyesMagosLayout({
     ],
   };
 
+  const jsonLdBreadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Inicio',
+        item: 'https://www.unbuenregalo.es',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Carta a los Reyes Magos Gratis',
+        item: 'https://www.unbuenregalo.es/carta-reyes-magos',
+      },
+    ],
+  };
+
   return (
     <>
       <script
@@ -142,6 +172,10 @@ export default function CartaReyesMagosLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumbs) }}
       />
       <script
         type="application/ld+json"

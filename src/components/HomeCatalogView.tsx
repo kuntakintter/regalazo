@@ -1821,9 +1821,25 @@ export function HomeCatalogView({
                   <Link href="/regalos-para-amigos" className="text-indigo-700 font-bold hover:underline">
                     Regalos para Amigos
                   </Link>
-                  . Explora también nuestros catálogos temáticos de{' '}
+                  . Explora también nuestros catálogos estrella de{' '}
+                  <Link href="/regalos-ultimo-minuto" className="text-sky-700 font-bold hover:underline">
+                    Suscripciones Gratis de Amazon y Regalos de Último Minuto
+                  </Link>
+                  ,{' '}
+                  <Link href={localePath('/reacondicionados')} className="text-emerald-700 font-bold hover:underline">
+                    Reacondicionados Amazon hasta -50%
+                  </Link>
+                  ,{' '}
+                  <Link href={localePath('/competicion')} className="text-rose-700 font-bold hover:underline">
+                    Mundo de la Competición (F1, MotoGP y Simracing)
+                  </Link>
+                  ,{' '}
+                  <Link href="/harrypotter" className="text-amber-700 font-bold hover:underline">
+                    Regalos de Harry Potter y Especial Serie HBO
+                  </Link>
+                  ,{' '}
                   <Link href={localePath('/regalos-gta-6')} className="text-indigo-700 font-bold hover:underline">
-                    GTA 6
+                    Regalos GTA 6
                   </Link>
                   ,{' '}
                   <Link href={localePath('/motoristas')} className="text-indigo-700 font-bold hover:underline">

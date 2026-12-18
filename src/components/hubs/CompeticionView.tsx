@@ -8,6 +8,7 @@ import ProductCard from '@/components/ProductCard';
 import LiveAmazonProductCard from '@/components/LiveAmazonProductCard';
 import ThemeAtmosphere from '@/components/ThemeAtmosphere';
 import SeoFaq from '@/components/SeoFaq';
+import GeoTop5Summary from '@/components/GeoTop5Summary';
 import {
   COMPETICION_PRODUCTS,
   COMPETICION_CATEGORIES,
@@ -330,7 +331,8 @@ export default function CompeticionView({
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="max-w-3xl">
                 <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
-                  Mundo de la <span className="bg-gradient-to-r from-red-500 via-rose-500 to-amber-400 bg-clip-text text-transparent">Competición</span>
+                  Mundo de la <span className="bg-gradient-to-r from-red-500 via-rose-500 to-amber-400 bg-clip-text text-transparent">Competición</span>:{' '}
+                  <span className="block sm:inline text-xl sm:text-3xl md:text-4xl text-slate-100">Regalos F1, MotoGP y Simracing</span>
                 </h1>
                 <p className="mt-2 sm:mt-3 text-sm sm:text-base md:text-[17px] text-slate-300 leading-relaxed font-normal line-clamp-2 sm:line-clamp-none">
                   La guía definitiva de regalos para apasionados del motor: ropa y gorras oficiales de <strong>Fórmula 1</strong> y <strong>MotoGP</strong>, circuitos míticos de <strong>Scalextric</strong>, simuladores de <strong>Simracing</strong>, maquetas de coleccionista y detalles de garaje con compra directa en Amazon.
@@ -345,7 +347,7 @@ export default function CompeticionView({
                 </div>
                 <div className="flex items-center gap-2 p-2.5 sm:p-3 rounded-xl bg-slate-900/80 border border-slate-800 shadow-sm">
                   <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 shrink-0" />
-                  <span className="font-bold text-slate-200">Garantía Prime en {amazonSiteName}</span>
+                  <span className="font-bold text-slate-200">Compra verificada en {amazonSiteName}</span>
                 </div>
                 <div className="flex items-center gap-2 p-2.5 sm:p-3 rounded-xl bg-slate-900/80 border border-slate-800 shadow-sm">
                   <Flame className="w-4 h-4 sm:w-5 sm:h-5 text-rose-400 shrink-0" />
@@ -494,6 +496,16 @@ export default function CompeticionView({
           </div>
         </div>
 
+        {/* GEO TOP 5 SUMMARY (COLLAPSED ACCORDION WITH SCHEMA TABLE FOR GOOGLE & AI SEARCH) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+          <GeoTop5Summary
+            products={displayProducts}
+            profileLabel="fans de Fórmula 1, MotoGP y Simracing"
+            customHeading="Top 5 mejores regalos de Fórmula 1, MotoGP y Simracing en 2026"
+            isDark
+          />
+        </div>
+
         {/* PRODUCTS GRID */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
           {sortedDisplayProducts.length > 0 ? (
@@ -564,14 +576,11 @@ export default function CompeticionView({
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
           <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/70 border border-slate-800 shadow-xl">
             <div className="flex items-center gap-2.5 mb-2">
-              <MessageCircle className="w-6 h-6 text-indigo-400 shrink-0" />
-              <h2 className="text-xl sm:text-2xl font-black text-white">
-                Preguntas Frecuentes sobre Regalos de Carreras y Competición
-              </h2>
+              <MessageCircle className="w-6 h-6 text-indigo-400 shrink-0" aria-hidden="true" />
+              <p className="text-sm font-black uppercase tracking-wider text-indigo-300">
+                Guía experta · F1, MotoGP, Scalextric y Simracing
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-slate-400 mb-6">
-              Consejos de expertos para elegir el regalo perfecto si le apasiona la F1, las motos o el automovilismo.
-            </p>
             <SeoFaq customFaqs={faqItems} />
           </div>
         </div>
