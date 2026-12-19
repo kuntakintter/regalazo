@@ -85,6 +85,7 @@ const redirects = [
   '/blackfriday /black-friday 301',
   '/regalos-harry-potter /harrypotter 301',
   '/harry-potter /harrypotter 301',
+  '/en/regalos-ultimo-minuto /regalos-ultimo-minuto 301',
   '/hi/toddlers-1-to-3-years/gifts-for-teachers /hi 301',
   '/ro/cadouri-pentru-copii-de-5-ani/costume-and-petreceri /ro 301',
   '/fr/cadeaux-pour-enfants-de-7-ans/sur-roues-voitures-quads-and-trottinettes /fr/enfants-7-a-9-ans 301',

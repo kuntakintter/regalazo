@@ -168,6 +168,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/en/regalos-ultimo-minuto',
+        destination: '/regalos-ultimo-minuto',
+        permanent: true,
+      },
+      {
         source: '/:lang(en|en-gb|de|fr|it|pt|ru|nl|pl|zh|ja|ar|uk|sv|no|da|fi|el|tr|ro|bg|cs|hu|ko|hi)/regalos-15-a-30-euros',
         destination: '/:lang/regalos-de-15-a-30-euros',
         permanent: true,

@@ -4,8 +4,8 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import HombreClient from './HombreClient';
 
 export const metadata: Metadata = {
-  title: 'Regalos para Hombres (2026): Top 60 Ideas Originales Desde 12€',
-  description: '¿Qué regalar a un hombre en Navidad o cumpleaños? Top 60 regalos originales para hombres desde 12€ (tecnología, perfumes, gadgets y motor) con 4.5★+ y envío Prime 24h.',
+  title: 'Regalos para Hombres (2026): +60 Ideas Originales desde 12€',
+  description: '¿Qué regalar a un hombre en Navidad o cumpleaños? +60 regalos originales desde 12€: tecnología, perfumes, gadgets y motor valorados con 4.5★+.',
   keywords: [
     'regalos para hombres',
     'regalos para hombre',

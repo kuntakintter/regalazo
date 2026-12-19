@@ -5,7 +5,7 @@ import TienenDeTodoClient from './TienenDeTodoClient';
 
 export const metadata: Metadata = {
   title: 'Regalos para los que Tienen de Todo (2026): +40 Ideas Top',
-  description: '¿Qué regalar a quien ya lo tiene todo? Top +40 regalos originales, gadgets insólitos, experiencias y detalles sorprendentes (4.5★+ en Amazon) que nadie espera.',
+  description: '¿Qué regalar a quien ya lo tiene todo? +40 regalos originales, gadgets insólitos, experiencias y detalles sorprendentes (4.5★+ en Amazon).',
   keywords: [
     'un buen regalo para quien tiene de todo',
     'regalo para quien tiene de todo',

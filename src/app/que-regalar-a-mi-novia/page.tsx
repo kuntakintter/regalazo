@@ -4,8 +4,8 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import NoviaClient from './NoviaClient';
 
 export const metadata: Metadata = {
-  title: 'Qué Regalar a mi Novia (2026): +50 Ideas Originales desde 12€',
-  description: '¿Qué regalar a tu novia? Top +50 regalos originales y románticos para cumpleaños, aniversario o Navidad desde 12€: perfumes, skincare viral, Instax y planes.',
+  title: 'Qué Regalar a mi Novia (2026): +50 Ideas Originales',
+  description: '¿Qué regalar a tu novia? +50 regalos originales y románticos para cumpleaños, aniversario o Navidad desde 12€: perfumes, skincare e Instax.',
   keywords: [
     'un buen regalo para mi novia',
     'regalo para mi novia',
