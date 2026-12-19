@@ -149,6 +149,33 @@ export default function Footer({ currentTheme }: FooterProps) {
                   </Link>
                 </li>
               ))}
+              {localeKey === 'es' && (
+                <>
+                  <li className={`pt-2 font-bold text-[11px] uppercase tracking-wider ${isDark ? 'text-amber-300' : 'text-indigo-700'}`}>
+                    Edades más buscadas
+                  </li>
+                  <li>
+                    <Link href="/regalos-para-ninos-de-12-anos/regalos-para-ella" className="inline-block py-0.5 hover:underline">
+                      Regalos originales niña 12 años
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/regalos-para-ninos-de-14-anos" className="inline-block py-0.5 hover:underline">
+                      Regalos adolescentes 14 años
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/regalos-para-ninos-de-15-anos" className="inline-block py-0.5 hover:underline">
+                      Regalos adolescentes 15 años
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/regalos-para-jovenes-de-17-anos" className="inline-block py-0.5 hover:underline">
+                      Regalos jóvenes 17 años
+                    </Link>
+                  </li>
+                </>
+              )}
               <li>
                 <Link href={localePath('/')} className={`inline-block py-1 font-bold hover:underline ${isDark ? 'text-amber-300' : 'text-indigo-700'}`}>
                   🎁 {ui.navAllIdeas}
