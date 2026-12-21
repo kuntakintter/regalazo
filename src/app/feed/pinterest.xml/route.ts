@@ -204,10 +204,7 @@ function buildPinItemFromRouteSpec(
 
   const topThree = matchedItems
     .slice(0, 3)
-    .map((p, idx) => {
-      const pr = p.priceText ? ` (${applyCurrencyDisplay(p.priceText, currency)})` : '';
-      return `${idx + 1}. ${p.title}${pr}`;
-    })
+    .map((p, idx) => `${idx + 1}. ${p.title}`)
     .join(' · ');
 
   const firstWithImg = matchedItems.find(
