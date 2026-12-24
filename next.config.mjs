@@ -58,6 +58,12 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'unbuenregalo.vercel.app' }],
+        destination: 'https://www.unbuenregalo.es/:path*',
+        permanent: true,
+      },
+      {
         source: '/regalos-para-mi-novio',
         destination: '/que-regalar-a-mi-novio',
         permanent: true,
