@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { Product } from '@/data/products';
 import { getAmazonProductUrl } from '@/lib/amazon';
+import { useLiveAmazonPrice } from '@/lib/livePrices';
 import { useVoting } from '@/context/VotingContext';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
 import {
@@ -25,6 +26,7 @@ interface ProductCardProps {
 
 function ProductCard({ product, rankBadge, eager = false }: ProductCardProps) {
   const { ui, langCode, amazonRegion, formatPrice, tTerm } = useActiveLocale();
+  const liveData = useLiveAmazonPrice(product.asin, amazonRegion);
   const { toggleItem, isItemInList } = useVoting();
   const isInVote = isItemInList(product.id);
   const [copied, setCopied] = useState(false);
@@ -36,12 +38,20 @@ function ProductCard({ product, rankBadge, eager = false }: ProductCardProps) {
       : product.imageUrl
       ? [product.imageUrl]
       : [];
-  const currentImgSrc = imagesList[activeImgIndex] || product.imageUrl || '';
+  const rawCurrentImg = imagesList[activeImgIndex] || product.imageUrl || '';
   const [hasImgError, setHasImgError] = useState(false);
+  const [hasLiveImgError, setHasLiveImgError] = useState(false);
+  const usingLiveFallback = hasImgError && Boolean(liveData?.imageUrl) && !hasLiveImgError;
+  const currentImgSrc = usingLiveFallback ? liveData!.imageUrl! : rawCurrentImg;
 
   React.useEffect(() => {
     setHasImgError(false);
-  }, [currentImgSrc]);
+    setHasLiveImgError(false);
+  }, [rawCurrentImg]);
+
+  const displayRating = liveData && liveData.rating > 0 ? liveData.rating : product.rating;
+  const displayPriceText =
+    liveData && liveData.currentPriceText ? liveData.currentPriceText : product.priceText;
 
   const directProductUrl = getAmazonProductUrl(
     product.asin,
@@ -114,7 +124,7 @@ function ProductCard({ product, rankBadge, eager = false }: ProductCardProps) {
           aria-label={`${ui.viewOnAmazon}: ${product.title}`}
           className="block w-full h-full cursor-pointer relative"
         >
-          {currentImgSrc && !hasImgError ? (
+          {currentImgSrc && (!hasImgError || usingLiveFallback) ? (
             <Image
               src={currentImgSrc}
               alt={`${product.title} (${activeImgIndex + 1})`}
@@ -122,7 +132,10 @@ function ProductCard({ product, rankBadge, eager = false }: ProductCardProps) {
               loading={eager || rankBadge === 1 || rankBadge === 2 || rankBadge === 3 ? 'eager' : 'lazy'}
               fetchPriority={rankBadge === 1 || rankBadge === 2 || rankBadge === 3 ? 'high' : undefined}
               unoptimized={currentImgSrc.startsWith('http')}
-              onError={() => setHasImgError(true)}
+              onError={() => {
+                if (usingLiveFallback) setHasLiveImgError(true);
+                else setHasImgError(true);
+              }}
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               className="object-contain p-1 transition-transform duration-300 group-hover:scale-105"
             />
@@ -217,14 +230,14 @@ function ProductCard({ product, rankBadge, eager = false }: ProductCardProps) {
                 <Star
                   key={i}
                   className={`w-3.5 h-3.5 ${
-                    i < Math.floor(product.rating)
+                    i < Math.floor(displayRating)
                       ? 'fill-amber-400 text-amber-400'
                       : 'fill-slate-200 text-slate-200'
                   }`}
                 />
               ))}
             </div>
-            <span className="font-bold text-slate-900 ml-0.5">{product.rating}</span>
+            <span className="font-bold text-slate-900 ml-0.5">{displayRating}</span>
             <span className="text-[#007185] font-medium">
               ({product.reviewsCount ? product.reviewsCount.toLocaleString(langCode) : '120'})
             </span>
@@ -235,7 +248,7 @@ function ProductCard({ product, rankBadge, eager = false }: ProductCardProps) {
         <div className="pt-1 mt-auto">
           <div className="flex items-baseline justify-between gap-2 mb-3">
             <span className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
-              {formatPrice(product.priceText)}
+              {formatPrice(displayPriceText)}
             </span>
             <span className="text-[10.5px] font-semibold text-slate-500 whitespace-nowrap">
               {ui.podiumPriceLabel}
