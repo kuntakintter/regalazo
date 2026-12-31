@@ -129,15 +129,28 @@ export default function HarryPotterView() {
 
       <Header currentTheme="classic" />
 
-      {/* 1. FULL-BLEED HOGWARTS VELVET & GOLD FLAGSHIP HERO */}
-      <section className="relative w-full bg-gradient-to-br from-[#160b1c] via-[#2b1022] to-[#0f172a] text-white border-b-4 border-amber-400 overflow-hidden">
-        <div
+      {/* 1. FULL-BLEED ORIGINAL MAGICAL CASTLE FLAGSHIP HERO */}
+      <section className="relative w-full bg-[#120919] text-white border-b-4 border-amber-400 overflow-hidden">
+        <img
+          src="/images/harry-potter-castle-hero.webp"
+          alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-20 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-[58%_32%] opacity-90"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-10 w-[28rem] h-[28rem] rounded-full bg-rose-600/15 blur-3xl"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#120919]/88 via-[#1b0d24]/50 to-[#0b1020]/30"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#120919]/50 via-transparent to-[#0f172a]/70"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-20 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"
         />
 
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12 relative z-10">
@@ -184,19 +197,19 @@ export default function HarryPotterView() {
 
               {/* 3 Fact Tiles */}
               <div className="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-xl">
-                <div className="rounded-2xl bg-white/8 border border-white/12 px-3.5 py-2.5 backdrop-blur-xs">
+                <div className="rounded-2xl bg-[#120919]/55 border border-white/15 px-3.5 py-2.5 backdrop-blur-sm">
                   <div className="text-base sm:text-xl font-black text-[#ffd814]">25 Dic</div>
                   <div className="text-[11px] text-slate-300 font-medium leading-tight">
                     Doble episodio · semanal hasta 8 feb
                   </div>
                 </div>
-                <div className="rounded-2xl bg-white/8 border border-white/12 px-3.5 py-2.5 backdrop-blur-xs">
+                <div className="rounded-2xl bg-[#120919]/55 border border-white/15 px-3.5 py-2.5 backdrop-blur-sm">
                   <div className="text-base sm:text-xl font-black text-emerald-300">7 libros</div>
                   <div className="text-[11px] text-slate-300 font-medium leading-tight">
                     Gratis 30 días en Audible (ES)
                   </div>
                 </div>
-                <div className="rounded-2xl bg-white/8 border border-white/12 px-3.5 py-2.5 backdrop-blur-xs">
+                <div className="rounded-2xl bg-[#120919]/55 border border-white/15 px-3.5 py-2.5 backdrop-blur-sm">
                   <div className="text-base sm:text-xl font-black text-sky-300">Desde 7,95 €</div>
                   <div className="text-[11px] text-slate-300 font-medium leading-tight">
                     17 regalos verificados 4,5★–4,9★
@@ -225,7 +238,7 @@ export default function HarryPotterView() {
 
             {/* RIGHT 5 COLS: AUDIBLE HARRY POTTER + PRIME CHANNELS SPOTLIGHT CARD */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl overflow-hidden bg-slate-900/95 border border-amber-400/35 shadow-2xl shadow-black/50 backdrop-blur-md">
+              <div className="rounded-3xl overflow-hidden bg-slate-900/82 border border-amber-400/35 shadow-2xl shadow-black/60 backdrop-blur-md">
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
                   <img
                     src="/images/suscripciones/audible.webp"
