@@ -4,7 +4,7 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import NovioClient from './NovioClient';
 
 export const metadata: Metadata = {
-  title: 'Qué Regalar a mi Novio (2026): +50 Ideas Originales',
+  title: 'Qué Regalar a mi Novio (2027): +50 Ideas Originales',
   description: '¿No sabes qué regalar a tu novio? +50 regalos originales para cumpleaños, aniversario o Navidad desde 12€: gadgets, gaming y perfumes (4.5★+).',
   keywords: [
     'un buen regalo para mi novio',
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     'ideas de regalos para novios',
     'regalos aniversario novio',
     'que regalarle a mi novio en su cumpleanos',
-    'regalo original novio 2026',
+    'regalo original novio 2027',
     'sorpresas para mi novio',
     'detalles para mi novio'
   ],
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternatesForPath('/que-regalar-a-mi-novio'),
   },
   openGraph: {
-    title: 'Un Buen Regalo para mi Novio: ¿Qué Regalar? 【2026】 Ideas de Regalos Originales',
+    title: 'Un Buen Regalo para mi Novio: ¿Qué Regalar? 【2027】 Ideas de Regalos Originales',
     description: 'Selección de regalos para novios: tecnología, gaming, estilo, fragancias y escapadas románticas con opiniones contrastadas en Amazon.',
     url: 'https://www.unbuenregalo.es/que-regalar-a-mi-novio',
     siteName: 'Un Buen Regalo',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Un Buen Regalo para mi Novio: ¿Qué Regalar? 【2026】',
+    title: 'Un Buen Regalo para mi Novio: ¿Qué Regalar? 【2027】',
     description: 'Ideas de regalos para tu novio en su cumpleaños, aniversario o Navidad. Comparativas de precios y valoraciones.',
     images: ['https://www.unbuenregalo.es/og-cover.png'],
   },

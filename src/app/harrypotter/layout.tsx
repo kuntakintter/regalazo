@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { buildSocialMetadata } from '@/lib/ogMetadata';
 
 export const metadata: Metadata = buildSocialMetadata({
-  title: 'Regalos Harry Potter (2026) y Serie HBO: LEGO, Varitas, Top',
+  title: 'Regalos Harry Potter (2027) y Serie HBO: LEGO, Varitas, Top',
   socialTitle:
     '⚡ Regalos de Harry Potter 2026–2027 · Especial Serie HBO (25 Dic) + 7 Audiolibros Gratis',
   description:
@@ -14,7 +14,7 @@ export const metadata: Metadata = buildSocialMetadata({
     'regalos harry potter',
     'regalos de harry potter originales',
     'regalos harry potter reyes 2027',
-    'regalos harry potter navidad 2026',
+    'regalos harry potter navidad 2027',
     'serie harry potter hbo estreno españa',
     'donde ver serie harry potter amazon prime',
     'audiolibros harry potter gratis audible leonor watling',

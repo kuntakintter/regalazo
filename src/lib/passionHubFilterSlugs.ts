@@ -80,7 +80,7 @@ const RAW_HUB_CATEGORIES: Record<
   navidad: [
     { id: 'trenes', label: 'Trenes de Navidad para Árbol', icon: '🚂' },
     { id: 'decoracion', label: 'Decoración & Luces Navideñas', icon: '✨' },
-    { id: 'adviento', label: 'Calendarios de Adviento 2026', icon: '📅' },
+    { id: 'adviento', label: 'Calendarios de Adviento 2027', icon: '📅' },
     { id: 'amigo-invisible', label: 'Regalos Amigo Invisible (<15 €)', icon: '🎁' },
     { id: 'jerseis-luces', label: 'Jerséis Navideños con Luces & Ropa', icon: '🦌' },
     { id: 'gourmet', label: 'Bombones & Cestas Gourmet', icon: '🍫' },

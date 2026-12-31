@@ -4,7 +4,7 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import TienenDeTodoClient from './TienenDeTodoClient';
 
 export const metadata: Metadata = {
-  title: 'Regalos para los que Tienen de Todo (2026): +40 Ideas Top',
+  title: 'Regalos para los que Tienen de Todo (2027): +40 Ideas Top',
   description: '¿Qué regalar a quien ya lo tiene todo? +40 regalos originales, gadgets insólitos, experiencias y detalles sorprendentes (4.5★+ en Amazon).',
   keywords: [
     'un buen regalo para quien tiene de todo',
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     'que regalar a quien tiene de todo',
     'regalos originales sorprendentes',
     'ideas regalo para gente dificil',
-    'regalos curiosos 2026',
+    'regalos curiosos 2027',
     'regalos para padres que tienen de todo'
   ],
   alternates: {
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternatesForPath('/regalos-para-los-que-tienen-de-todo'),
   },
   openGraph: {
-    title: 'Un Buen Regalo para los que Tienen de Todo 【2026】 Ideas de Regalos que Sorprenden',
+    title: 'Un Buen Regalo para los que Tienen de Todo 【2027】 Ideas de Regalos que Sorprenden',
     description: 'Guía oficial de regalos insólitos y experiencias para personas que parecen tenerlo todo.',
     url: 'https://www.unbuenregalo.es/regalos-para-los-que-tienen-de-todo',
     siteName: 'Un Buen Regalo',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Un Buen Regalo para los que Tienen de Todo 【2026】 Ideas que Sorprenden',
+    title: 'Un Buen Regalo para los que Tienen de Todo 【2027】 Ideas que Sorprenden',
     description: 'Ideas sorprendentes y originales para personas que no necesitan nada.',
     images: ['https://www.unbuenregalo.es/og-cover.png'],
   },

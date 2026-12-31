@@ -225,7 +225,7 @@ export default function CompeticionView({
     () => ({
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: '🏁 Regalos de Competición, Motor y Carreras 【2026】 F1, MotoGP, Scalextric & Simracing',
+      name: '🏁 Regalos de Competición, Motor y Carreras 【2027】 F1, MotoGP, Scalextric & Simracing',
       description:
         'Guía especializada de regalos de carreras y motor: Fórmula 1, escuderías oficiales, MotoGP, pistas de Scalextric, volantes simracing y merchandising de pilotos con compra directa en Amazon.',
       url: pageUrl,
@@ -506,7 +506,7 @@ export default function CompeticionView({
           <GeoTop5Summary
             products={displayProducts}
             profileLabel="fans de Fórmula 1, MotoGP y Simracing"
-            customHeading="Top 5 mejores regalos de Fórmula 1, MotoGP y Simracing en 2026"
+            customHeading="Top 5 mejores regalos de Fórmula 1, MotoGP y Simracing en 2027"
             isDark
           />
         </div>

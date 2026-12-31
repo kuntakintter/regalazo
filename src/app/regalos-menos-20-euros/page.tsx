@@ -4,7 +4,7 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import Under20Client from './Under20Client';
 
 export const metadata: Metadata = {
-  title: 'Regalos por Menos de 20€ (2026): +60 Ideas Baratas y Top',
+  title: 'Regalos por Menos de 20€ (2027): +60 Ideas Baratas y Top',
   description: '¿Buscas un regalo barato por menos de 20 euros? Top +60 ideas originales y detalles económicos (4.5★+ en Amazon) para amigo invisible, cumpleaños y Navidad.',
   keywords: [
     'un buen regalo por menos de 20 euros',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternatesForPath('/regalos-menos-20-euros'),
   },
   openGraph: {
-    title: 'Un Buen Regalo por Menos de 20€ 【2026】 Ideas de Regalos Baratos y Originales',
+    title: 'Un Buen Regalo por Menos de 20€ 【2027】 Ideas de Regalos Baratos y Originales',
     description: 'Selección de regalos originales y económicos con los que triunfar por menos de 20€ en Amazon.',
     url: 'https://www.unbuenregalo.es/regalos-menos-20-euros',
     siteName: 'Un Buen Regalo',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Un Buen Regalo por Menos de 20€ 【2026】 Ideas Baratas y Originales',
+    title: 'Un Buen Regalo por Menos de 20€ 【2027】 Ideas Baratas y Originales',
     description: 'Ideas de regalos por menos de 20 euros para cumpleaños, amigo invisible y detalles.',
     images: ['https://www.unbuenregalo.es/og-cover.png'],
   },

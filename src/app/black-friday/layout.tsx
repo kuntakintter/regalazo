@@ -11,10 +11,10 @@ export const metadata: Metadata = buildSocialMetadata({
   imageUrl: snippet.imageUrl,
   imageAlt: snippet.imageAlt,
   keywords: [
-    'ofertas black friday 2026',
+    'ofertas black friday 2027',
     'chollos black friday amazon',
     'ofertas black friday descuentos reales',
-    'regalos black friday 2026',
+    'regalos black friday 2027',
     'mayores descuentos black friday',
     'black friday tecnologia hogar juguetes',
     'ofertas black friday menos de 20 euros',

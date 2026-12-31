@@ -183,7 +183,7 @@ export default function NavidadView({
     if (selectedCategory === 'adviento') {
       return isEs
         ? 'calendario de adviento chocolate juguetes lego belleza'
-        : 'advent calendar lego chocolate beauty 2026';
+        : 'advent calendar lego chocolate beauty 2027';
     }
     if (selectedCategory === 'jerseis-luces') {
       return isEs

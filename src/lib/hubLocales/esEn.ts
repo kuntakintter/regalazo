@@ -39,7 +39,7 @@ export const ES_HUB_LOCALE: HubLocalePack = {
     dailyOffers: 'Precios y Stock Actualizados',
     budgetAll: 'Todos',
     relatedGuidesTitle: 'Guías Relacionadas que Pueden Ayudarte',
-    editorialGuideEyebrow: 'Guía Práctica de Compra 2026',
+    editorialGuideEyebrow: 'Guía Práctica de Compra 2027',
   },
   motoristas: {
     trustBadges: [
@@ -219,7 +219,7 @@ export const ES_HUB_LOCALE: HubLocalePack = {
     extraBannerTitle: 'Especial GTA VI & Merchandising Vice City',
     extraBannerDesc: 'Neones de palmera, mandos DualSense Nova Pink, pósters enmarcados y tarjetas regalo.',
     extraBannerCta: 'Ver Regalos GTA 6',
-    verdictTitle: 'Veredicto Rápido 2026: Top 3 Regalos Gamer Según Presupuesto',
+    verdictTitle: 'Veredicto Rápido 2027: Top 3 Regalos Gamer Según Presupuesto',
     verdictSubtitle: 'Comparativa directa para elegir en 10 segundos tanto si buscas un detalle económico (< 30 €) como sonido competitivo.',
     verdictPicks: [
       {
@@ -282,12 +282,12 @@ export const ES_HUB_LOCALE: HubLocalePack = {
     ],
     filterQuestion: '¿Qué buscas para Halloween?',
     amazonCategoryLabel: 'Halloween Amazon',
-    amazonBadgeLabel: 'Top Terror 2026',
+    amazonBadgeLabel: 'Top Terror 2027',
     loadMoreLiveBtn: 'Cargar más ideas de Halloween en directo (+8)',
     loadingLiveBtn: 'Buscando disfraces y decoración Halloween...',
     liveSearchDefaultQuery: 'disfraces halloween mascara led decoracion terror',
     liveSearchQueryPrefix: 'regalos disfraces decoracion halloween',
-    guideTitle: 'Guía Halloween 2026: Ideas para Fiestas, Fachadas y Truco o Trato',
+    guideTitle: 'Guía Halloween 2027: Ideas para Fiestas, Fachadas y Truco o Trato',
     guideCards: [
       {
         icon: '🎭',
@@ -314,7 +314,7 @@ export const ES_HUB_LOCALE: HubLocalePack = {
     ],
     filterQuestion: '¿Qué buscas para estas Navidades?',
     amazonCategoryLabel: 'Navidad Amazon',
-    amazonBadgeLabel: 'Top Navidad 2026',
+    amazonBadgeLabel: 'Top Navidad 2027',
     loadMoreLiveBtn: 'Cargar más regalos de Navidad en directo (+8)',
     loadingLiveBtn: 'Buscando ideas navideñas en Amazon...',
     liveSearchDefaultQuery: 'regalos navidad tren arbol calendario adviento amigo invisible',
@@ -807,7 +807,7 @@ export const ES_HUB_LOCALE: HubLocalePack = {
     copyLinkBtn: '🔗 Copiar enlace secreto',
     copiedLinkBtn: '¡Enlace copiado!',
     newLetterBtn: 'Escribir otra carta',
-    letterHeading: 'CARTA OFICIAL AL POLO NORTE · NAVIDAD 2026',
+    letterHeading: 'CARTA OFICIAL AL POLO NORTE · NAVIDAD 2027',
     letterSalutation: 'Querido Papá Noel:',
     letterIntroTemplate: 'Me llamo {name}, tengo {age} años y te escribo desde {city}. Este año siento que {behavior}',
     letterWishesHeading: 'Lista ilustrada de mis deseos para esta Navidad:',
@@ -939,7 +939,7 @@ export const EN_HUB_LOCALE: HubLocalePack = {
     dailyOffers: 'Daily Updated Pricing',
     budgetAll: 'All',
     relatedGuidesTitle: 'Related Gift Guides You May Like',
-    editorialGuideEyebrow: 'Expert Buyer’s Guide 2026',
+    editorialGuideEyebrow: 'Expert Buyer’s Guide 2027',
   },
   motoristas: {
     trustBadges: [
@@ -1119,7 +1119,7 @@ export const EN_HUB_LOCALE: HubLocalePack = {
     extraBannerTitle: 'GTA VI & Vice City Neon Merch Collection',
     extraBannerDesc: 'Neon palm lights, Nova Pink PS5 DualSense controllers, framed prints & gift cards.',
     extraBannerCta: 'Explore GTA 6 Gifts',
-    verdictTitle: '2026 Quick Verdict: Top 3 Gamer Gifts by Budget',
+    verdictTitle: '2027 Quick Verdict: Top 3 Gamer Gifts by Budget',
     verdictSubtitle: 'Fast side-by-side picks whether you want an impressive stocking stuffer under €30/$30 or tournament audio.',
     verdictPicks: [
       {
@@ -1182,12 +1182,12 @@ export const EN_HUB_LOCALE: HubLocalePack = {
     ],
     filterQuestion: 'Shop Halloween categories:',
     amazonCategoryLabel: 'Halloween Amazon',
-    amazonBadgeLabel: 'Spooky Hit 2026',
+    amazonBadgeLabel: 'Spooky Hit 2027',
     loadMoreLiveBtn: 'Load More Live Halloween Ideas (+8)',
     loadingLiveBtn: 'Searching Halloween finds on Amazon...',
     liveSearchDefaultQuery: 'halloween costumes led purge mask outdoor spider web',
     liveSearchQueryPrefix: 'halloween costumes outdoor decor party',
-    guideTitle: 'Halloween 2026 Guide: Easy Party Costumes & Porch Transformations',
+    guideTitle: 'Halloween 2027 Guide: Easy Party Costumes & Porch Transformations',
     guideCards: [
       {
         icon: '🎭',
@@ -1214,7 +1214,7 @@ export const EN_HUB_LOCALE: HubLocalePack = {
     ],
     filterQuestion: 'Browse Christmas & Holiday gifts:',
     amazonCategoryLabel: 'Holiday Amazon',
-    amazonBadgeLabel: 'Holiday 2026',
+    amazonBadgeLabel: 'Holiday 2027',
     loadMoreLiveBtn: 'Load More Live Christmas Ideas (+8)',
     loadingLiveBtn: 'Searching Christmas picks on Amazon...',
     liveSearchDefaultQuery: 'christmas tree train set advent calendar secret santa gifts',
@@ -1707,7 +1707,7 @@ export const EN_HUB_LOCALE: HubLocalePack = {
     copyLinkBtn: '🔗 Copy Secret Link',
     copiedLinkBtn: 'Link Copied!',
     newLetterBtn: 'Write Another Letter',
-    letterHeading: 'OFFICIAL NORTH POLE DISPATCH · CHRISTMAS 2026',
+    letterHeading: 'OFFICIAL NORTH POLE DISPATCH · CHRISTMAS 2027',
     letterSalutation: 'Dear Santa Claus:',
     letterIntroTemplate: 'My name is {name}, I am {age} years old, and I am writing from {city}. This year I feel that {behavior}',
     letterWishesHeading: 'My illustrated Christmas wishlist:',
@@ -1720,7 +1720,7 @@ export const EN_HUB_LOCALE: HubLocalePack = {
     safetyBannerTitle: 'Safety Reminder for 12V/24V Ride-Ons & Scooters',
     safetyBannerDesc: 'Always pair electric quads, mini dirt bikes, and scooters with an ECE/EN certified kids helmet and pads.',
     viewToyOnAmazon: 'Check on Amazon',
-    whatsappLetterTemplate: '🎅✨ *Santa Letter from {name}!* See the 2026 wishlist picks here 👉 {url}',
+    whatsappLetterTemplate: '🎅✨ *Santa Letter from {name}!* See the 2027 wishlist picks here 👉 {url}',
     guideTitle: 'A Magical Free Family Holiday Tradition (No Account Required)',
     guideCards: [
       {

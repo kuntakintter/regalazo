@@ -74,7 +74,7 @@ const HUB_ITEMS_MAP: Record<string, ProductSummaryLike[]> = {
 const LOCALIZED_HASHTAGS: Record<string, string> = {
   es: '#Regalos #IdeasDeRegalo #UnBuenRegalo #QueRegalar',
   'es-us': '#Regalos #IdeasDeRegalo #UnBuenRegalo #QueRegalar',
-  en: '#GiftIdeas #BestGifts #Gifts2026 #GiftGuide',
+  en: '#GiftIdeas #BestGifts #Gifts2027 #GiftGuide',
   'en-gb': '#GiftIdeas #BestGifts #GiftsUK #GiftGuide',
   fr: '#IdeeCadeau #Cadeaux #MeilleursCadeaux #GuideCadeaux',
   de: '#Geschenkideen #Geschenke #BesteGeschenke #Geschenkefinder',
@@ -110,7 +110,7 @@ function buildPinItemFromRouteSpec(
 
   switch (spec.kind) {
     case 'home': {
-      title = `${ui.brandName} 【2026】 ${ui.badgeUpdated2026}`;
+      title = `${ui.brandName} 【2027】 ${ui.badgeUpdated2026}`;
       description = ui.footerTagline;
       matchedItems = ALL_SITE_PRODUCTS.slice(0, 6);
       break;

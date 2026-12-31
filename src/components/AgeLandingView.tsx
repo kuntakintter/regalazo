@@ -323,7 +323,7 @@ export default function AgeLandingView({
             profileLabel={meta.h1.split(':')[0].replace(/^Regalos\s+(?:para\s+)?/i, '').replace(/\s*\(202\d\).*$/i, '').trim()}
             customHeading={
               localeKey === 'es' || localeKey === 'es-us'
-                ? `Top 5 mejores ${meta.h1.split(':')[0].replace(/\s*\(202\d\).*$/i, '').trim().replace(/^./, (c) => c.toLowerCase())} en 2026`
+                ? `Top 5 mejores ${meta.h1.split(':')[0].replace(/\s*\(202\d\).*$/i, '').trim().replace(/^./, (c) => c.toLowerCase())} en 2027`
                 : undefined
             }
             rankOptions={{ allowBabyBasics: routeMeta.ageId === '0-3' }}

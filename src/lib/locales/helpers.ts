@@ -51,8 +51,8 @@ export const TERM_KEYS = [
   'Todo para Amantes del Café', 'Cafeteras Espresso & Moka', 'Molinillos Manuales & Eléctricos', 'Café de Especialidad & Filtro (V60)', 'Espumadores de Leche & Jarras', 'Básculas de Precisión con Crono', 'Tazas Térmicas & Mugs (Stanley)', 'Detalles cafeteros (<25 €)', 'De 25 € a 60 €', 'De 60 € a 150 €', 'Gama Alta Barista (+150 €)',
   'Todos los Peludos', 'Todos', 'Perros', 'Gatos', 'Conejos y Roedores', 'Conejos & Roedores',
   'Todo para Amantes de Mascotas', 'Juguetes KONG & Ansiedad al Comer', 'Comederos & Fuentes Inteligentes', 'Localizadores GPS & Seguridad', 'Camas Ortopédicas & Relax', 'Juguetes Interactivos & Puzzles', 'Transportines & Fundas de Coche', 'Cámaras con Dispensador & Cepillos', 'Detalles para peludos (<25 €)', 'De 60 € a 120 €', 'Gama Alta (+120 €)',
-  'Todo para Halloween 2026', 'Disfraces Terror & Cosplay', 'Decoración de Terror & Telarañas', 'Calabazas LED & Iluminación', 'Máscaras LED La Purga & Maquillaje FX', 'Caramelos Truco o Trato & Fiestas', 'Detalles de miedo (<15 €)', 'De 15 € a 30 € (Regalo ideal)', 'De 30 € a 60 € (Fiesta completa)', 'Gama Alta (+60 €)',
-  'Todo para Navidad & Reyes', 'Trenes de Navidad para Árbol', 'Decoración & Luces Navideñas', 'Calendarios de Adviento 2026', 'Regalos Amigo Invisible (<15 €)', 'Jerséis Navideños con Luces & Ropa', 'Bombones & Cestas Gourmet', 'Amigo Invisible (<15 €)', 'De 15 € a 30 € (Detalle perfecto)', 'De 30 € a 60 € (Regalo prémium)', 'Grandes Regalos de Reyes (+60 €)',
+  'Todo para Halloween 2027', 'Disfraces Terror & Cosplay', 'Decoración de Terror & Telarañas', 'Calabazas LED & Iluminación', 'Máscaras LED La Purga & Maquillaje FX', 'Caramelos Truco o Trato & Fiestas', 'Detalles de miedo (<15 €)', 'De 15 € a 30 € (Regalo ideal)', 'De 30 € a 60 € (Fiesta completa)', 'Gama Alta (+60 €)',
+  'Todo para Navidad & Reyes', 'Trenes de Navidad para Árbol', 'Decoración & Luces Navideñas', 'Calendarios de Adviento 2027', 'Regalos Amigo Invisible (<15 €)', 'Jerséis Navideños con Luces & Ropa', 'Bombones & Cestas Gourmet', 'Amigo Invisible (<15 €)', 'De 15 € a 30 € (Detalle perfecto)', 'De 30 € a 60 € (Regalo prémium)', 'Grandes Regalos de Reyes (+60 €)',
   'Todo el Catálogo GTA', 'Neón Vice City & Setup', 'Mandos PS5 & Periféricos', 'Ropa & Camisetas Retro', 'Coleccionismo & Soportes', 'Reserva & Tarjetas Saldo', 'Menos de 20 €', 'De 50 € a 100 €', 'Más de 100 €',
   'Todos los Juguetes', 'Sobre Ruedas & Motor', 'Cascos & Seguridad', 'LEGO & Bloques', 'Coches & Pistas', 'Muñecas & Peluches', 'Gaming & Robótica', 'Juegos de Mesa', 'Arte & Dibujo', 'Cuentos & Cómics', 'Deportes & Aire Libre', 'Bebés & Montessori',
   'Todo Sobre Ruedas', 'Coches Eléctricos (12V/24V)', 'Minimotos y Motos', 'Bicis, Karts y Patines', 'Todas las edades', '0 a 3 añitos', '4 a 6 años', '7 a 9 años', '10 a 12 años', 'Más de 13 años',
@@ -78,14 +78,14 @@ export function buildHubsFromLabels(
   const out: Record<string, HubCopy> = {};
   for (const [slug, [name, sub, kw0]] of Object.entries(labels)) {
     out[slug] = {
-      title: `${name} 【2026】 ${titleSuffix} | ${brand}`,
+      title: `${name} 【2027】 ${titleSuffix} | ${brand}`,
       socialTitle: `🎁 ${name} | ${brand}`,
       description: `${descPrefix} ${name}: ${sub}`,
       eyebrow: `${name} • ${eyebrowSuffix}`,
-      h1: `${h1Prefix} ${name} (2026)`,
+      h1: `${h1Prefix} ${name} (2027)`,
       subtitle: sub,
       breadcrumbLabel: name,
-      keywords: [kw0, name, `${name} 2026`],
+      keywords: [kw0, name, `${name} 2027`],
     };
   }
   return out;

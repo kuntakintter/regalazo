@@ -1735,10 +1735,10 @@ export function HomeCatalogView({
         {/* GEO TOP 5 ORIGINAL GIFTS SUMMARY FOR AI ENGINES (ChatGPT, Gemini, AI Overviews) */}
         <GeoTop5Summary
           products={PRODUCTS}
-          profileLabel={isEs ? 'regalar en 2026' : 'Original Gift Ideas'}
+          profileLabel={isEs ? 'regalar en 2027' : 'Original Gift Ideas'}
           customHeading={
             isEs
-              ? 'Top 5 mejores regalos originales recomendados en 2026'
+              ? 'Top 5 mejores regalos originales recomendados en 2027'
               : undefined
           }
           esPreposition="para"

@@ -308,7 +308,7 @@ export default function FilterLandingView({
               }
               customHeading={
                 localeKey === 'es' || localeKey === 'es-us'
-                  ? `Top 5 mejores ${meta.h1.split(':')[0].replace(/\s*\(202\d\).*$/i, '').trim().replace(/^./, (c) => c.toLowerCase())} en 2026`
+                  ? `Top 5 mejores ${meta.h1.split(':')[0].replace(/\s*\(202\d\).*$/i, '').trim().replace(/^./, (c) => c.toLowerCase())} en 2027`
                   : undefined
               }
               rankOptions={{

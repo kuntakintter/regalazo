@@ -1,7 +1,7 @@
 import { HubProduct } from './automovilData';
 
 export const HALLOWEEN_CATEGORIES = [
-  { id: 'all', label: 'Todo para Halloween 2026', icon: '🎃' },
+  { id: 'all', label: 'Todo para Halloween 2027', icon: '🎃' },
   { id: 'disfraces', label: 'Disfraces Terror & Cosplay', icon: '👻' },
   { id: 'decoracion', label: 'Decoración de Terror & Telarañas', icon: '🕷️' },
   { id: 'luces-calabaza', label: 'Calabazas LED & Iluminación', icon: '🕯️' },

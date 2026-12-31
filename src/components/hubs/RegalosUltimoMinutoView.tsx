@@ -99,7 +99,7 @@ const LAST_MINUTE_FAQS = [
   {
     question: '¿Qué puedo regalar hoy mismo si no me da tiempo a esperar un envío?',
     answer:
-      'Las mejores opciones con entrega instantánea en 2026 son las suscripciones digitales con prueba gratuita oficial de Amazon (Audible para audiolibros, Kindle Unlimited para eBooks, Amazon Music Unlimited para música HD y Prime Video Channels para cine), además de las cajas de experiencia Smartbox con bono imprimible al instante.',
+      'Las mejores opciones con entrega instantánea en 2027 son las suscripciones digitales con prueba gratuita oficial de Amazon (Audible para audiolibros, Kindle Unlimited para eBooks, Amazon Music Unlimited para música HD y Prime Video Channels para cine), además de las cajas de experiencia Smartbox con bono imprimible al instante.',
   },
   {
     question: '¿Puedo recibir un regalo físico para mañana en Navidad o Reyes?',
@@ -188,7 +188,7 @@ export default function RegalosUltimoMinutoView() {
     () =>
       generateProductItemListSchema(
         fastShipGifts,
-        'Suscripciones Gratis Amazon y Regalos de Último Minuto 2026',
+        'Suscripciones Gratis Amazon y Regalos de Último Minuto 2027',
         {
           currency: 'EUR',
           countryCode: 'ES',
@@ -427,17 +427,17 @@ export default function RegalosUltimoMinutoView() {
             <div>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#ffd814] mb-1">
                 <Award className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Comparativa oficial · Entrega inmediata 2026</span>
+                <span>Comparativa oficial · Entrega inmediata 2027</span>
               </span>
               <h2
                 id="geo-top5-ultimo-minuto"
                 itemProp="about"
                 className="text-lg sm:text-2xl font-black tracking-tight text-white"
               >
-                Top 5 mejores regalos de último minuto en 2026 (Entrega hoy mismo)
+                Top 5 mejores regalos de último minuto en 2027 (Entrega hoy mismo)
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">
-                Los 5 regalos de última hora más rápidos y mejor valorados en España en 2026: Audible (30 días gratis, o 3 meses para clientes Prime), Amazon Prime para envío físico en 24 h, Kindle Unlimited, Amazon Music Unlimited y Prime Student.
+                Los 5 regalos de última hora más rápidos y mejor valorados en España en 2027: Audible (30 días gratis, o 3 meses para clientes Prime), Amazon Prime para envío físico en 24 h, Kindle Unlimited, Amazon Music Unlimited y Prime Student.
               </p>
             </div>
             <span className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-bold self-start sm:self-center">

@@ -353,19 +353,19 @@ export function getLocalizedAgeMeta(
   const tagline = `${ui.verifiedCatalogNote} · ${label}`;
   const title = isEnSpecificYear
     ? specificYr === 1
-      ? 'Best Gifts for 1 Year Old (2026): Top Montessori & Baby Toys'
+      ? 'Best Gifts for 1 Year Old (2027): Top Montessori & Baby Toys'
       : specificYr && specificYr >= 16
-      ? `Best Gifts for ${specificYr} Year Olds (2026): Top Teen Gift Ideas`
-      : `Best Gifts for ${specificYr} Year Olds (2026): Top Toys & Gift Ideas`
+      ? `Best Gifts for ${specificYr} Year Olds (2027): Top Teen Gift Ideas`
+      : `Best Gifts for ${specificYr} Year Olds (2027): Top Toys & Gift Ideas`
     : `${label} ${ui.ageTitleSuffix}`;
   const description = isEnSpecificYear && specificYr === 1
-    ? 'Looking for the best gifts for a 1 year old? Compare top-rated Montessori wooden toys, walkers & 1st birthday gift ideas for boys and girls (2026).'
+    ? 'Looking for the best gifts for a 1 year old? Compare top-rated Montessori wooden toys, walkers & 1st birthday gift ideas for boys and girls (2027).'
     : applyCurrencyDisplay(
         ui.ageDescTemplate.replace('{label}', label).replace('{tagline}', tagline),
         targetCurrency
       );
   const h1 = isEnSpecificYear && specificYr === 1
-    ? 'Best Gifts for 1 Year Old (2026): Top-Rated Baby & Montessori Toys'
+    ? 'Best Gifts for 1 Year Old (2027): Top-Rated Baby & Montessori Toys'
     : `${ui.brandName}: ${label} (${ui.badgeUpdated2026})`;
 
   return {
@@ -375,7 +375,7 @@ export function getLocalizedAgeMeta(
     h1,
     subtitle: tagline,
     tagline,
-    keywords: [label, `${label} 2026`, ui.brandName],
+    keywords: [label, `${label} 2027`, ui.brandName],
     currency: targetCurrency,
     currencySymbol: targetSymbol,
   };
@@ -401,7 +401,7 @@ export function getLocalizedSubcategoryMeta(
     targetCurrency
   );
   const subTranslated = localizeTerm(key, subLabel, targetCurrency);
-  const year = '2026';
+  const year = '2027';
 
   if (key === 'es' || key === 'es-us') {
     const title = applyCurrencyDisplay(
@@ -608,7 +608,7 @@ export function getLocalizedFilterMeta(
     ? applyCurrencyDisplay(occasionOverride[key] || occasionOverride.en, targetCurrency)
     : localizeTerm(key, routeMeta.label, targetCurrency);
   const tagline = `${label} · ${ui.verifiedCatalogNote}`;
-  const year = '2026';
+  const year = '2027';
 
   const title = applyCurrencyDisplay(
     ui.filterTitleTemplate.replace('{label}', label).replace('{year}', year),
@@ -627,7 +627,7 @@ export function getLocalizedFilterMeta(
     h1,
     subtitle: description,
     tagline,
-    keywords: [label, `${label} 2026`, ui.brandName],
+    keywords: [label, `${label} 2027`, ui.brandName],
     currency: targetCurrency,
     currencySymbol: targetSymbol,
   };
@@ -666,7 +666,7 @@ export function getLocalizedAgeFilterMeta(
   const filterLabel = occasionOverride
     ? applyCurrencyDisplay(occasionOverride[key] || occasionOverride.en, targetCurrency)
     : localizeTerm(key, routeMeta.label, targetCurrency);
-  const year = '2026';
+  const year = '2027';
 
   if (key === 'es' || key === 'es-us') {
     if (ageRoute.specificYear && (filterSlug === 'regalos-para-el' || filterSlug === 'regalos-para-ella')) {
@@ -862,11 +862,11 @@ export function getHubStrings(localeKey: string | null | undefined, hubSlug: str
   if (key === 'es-us') {
     if (hubSlug === 'carta-papa-noel') {
       title =
-        'Carta a Santa Claus y Papá Noel 2026 Online (EE. UU. y Latinoamérica · $ USD): Escribir e Imprimir Gratis';
-      socialTitle = '🎅 Carta a Santa Claus y Papá Noel 2026 Online | Edición EE. UU. y América ($ USD)';
+        'Carta a Santa Claus y Papá Noel 2027 Online (EE. UU. y Latinoamérica · $ USD): Escribir e Imprimir Gratis';
+      socialTitle = '🎅 Carta a Santa Claus y Papá Noel 2027 Online | Edición EE. UU. y América ($ USD)';
       description =
         'Escribe y envía gratis la carta interactiva a Santa Claus y Papá Noel desde Estados Unidos y Latinoamérica con más de 370 juguetes verificados en Amazon (.com) en dólares ($ USD).';
-      h1 = 'Carta Mágica a Santa Claus y Papá Noel 2026 Online (Edición EE. UU. y Latinoamérica)';
+      h1 = 'Carta Mágica a Santa Claus y Papá Noel 2027 Online (Edición EE. UU. y Latinoamérica)';
       subtitle =
         'Buzón mágico al Polo Norte con catálogo interactivo de juguetes en dólares ($ USD) para niños y familias en EE. UU. y América.';
     } else if (!title.includes('EE. UU.') && !title.includes('USD')) {
@@ -877,11 +877,11 @@ export function getHubStrings(localeKey: string | null | undefined, hubSlug: str
   } else if (key === 'en-gb') {
     if (hubSlug === 'carta-papa-noel') {
       title =
-        'Letter to Father Christmas & Santa 2026 Online (UK & Europe Edition): Free Printable Wishlist';
-      socialTitle = '🎅 Free Online Letter to Father Christmas & Santa 2026 (UK & Europe Edition)';
+        'Letter to Father Christmas & Santa 2027 Online (UK & Europe Edition): Free Printable Wishlist';
+      socialTitle = '🎅 Free Online Letter to Father Christmas & Santa 2027 (UK & Europe Edition)';
       description =
         'Write, customise, and send your child’s magical letter to Father Christmas & Santa Claus online across the UK and Europe, complete with 370+ verified toys and North Pole postbox.';
-      h1 = 'Magical Letter to Father Christmas & Santa 2026 Online (UK & Europe Edition)';
+      h1 = 'Magical Letter to Father Christmas & Santa 2027 Online (UK & Europe Edition)';
       subtitle =
         'Interactive North Pole airmail letter creator and 370+ toy catalogue tailored for families in the United Kingdom and Europe.';
     } else if (!title.includes('UK')) {
@@ -943,7 +943,7 @@ export function getLocalizedPassionHubFilterMeta(
   const hub = getHubStrings(key, hubSlug);
   const filterTranslated = localizeTerm(key, filterLabelEs, targetCurrency);
   const hubLabel = applyCurrencyDisplay(hub.breadcrumbLabel, targetCurrency);
-  const year = '2026';
+  const year = '2027';
 
   if (key === 'es' || key === 'es-us') {
     const cleanFilter = applyCurrencyDisplay(filterLabelEs, targetCurrency);

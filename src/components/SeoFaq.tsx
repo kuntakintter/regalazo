@@ -12,7 +12,7 @@ export interface FaqItem {
 
 const ES_HOME_FAQS: FaqItem[] = [
   {
-    question: '¿Cuáles son los 10 mejores regalos y productos para regalar en 2026 según nuestra comparativa?',
+    question: '¿Cuáles son los 10 mejores regalos y productos para regalar en 2027 según nuestra comparativa?',
     answer:
       'En nuestra comparativa de los mejores regalos destacan productos con más de 4.7 estrellas. Encontrarás ideas para todas las edades, desde tartas de pañales hasta sets LEGO y periféricos gaming. También incluimos cafeteras espresso, accesorios para motoristas y experiencias de relax. Además, puedes comparar opciones y votar en grupo gratis por WhatsApp.',
   },
@@ -93,7 +93,7 @@ export default function SeoFaq({
       .join(', ');
     if (effectiveLocale === 'es' || effectiveLocale === 'es-us') {
       schemaFaqs.unshift({
-        question: `¿Cuáles son las mejores opciones en ${schemaTopicLabel} en 2026?`,
+        question: `¿Cuáles son las mejores opciones en ${schemaTopicLabel} en 2027?`,
         answer: applyCurrencyDisplay(
           `En nuestra comparativa verificada de ${schemaTopicLabel} destacan por valoración (4.5+ estrellas): ${topNames}. Todas las opciones cuentan con disponibilidad verificada y envío rápido.`,
           activeCurrency
@@ -101,7 +101,7 @@ export default function SeoFaq({
       });
     } else {
       schemaFaqs.unshift({
-        question: `${schemaTopicLabel} — Top 3 Recommended Picks (2026)?`,
+        question: `${schemaTopicLabel} — Top 3 Recommended Picks (2027)?`,
         answer: applyCurrencyDisplay(
           `Top-rated verified picks for ${schemaTopicLabel} (4.5+ stars): ${topNames}.`,
           activeCurrency

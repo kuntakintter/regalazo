@@ -189,7 +189,7 @@ function BlackFridayCountdown() {
     setMounted(true);
     const compute = () => {
       const now = new Date();
-      // Target Cyber Monday end (Nov 30, 2026 23:59:59) or next Black Friday if already past
+      // Target Cyber Monday end (Nov 30, 2027 23:59:59) or next Black Friday if already past
       let target = new Date('2026-11-27T23:59:59+01:00');
       if (now.getTime() > target.getTime()) {
         target = new Date('2026-11-30T23:59:59+01:00');
@@ -525,7 +525,7 @@ export default function BlackFridayView() {
       '@graph': [
         {
           '@type': 'CollectionPage',
-          name: 'Black Friday 2026: Ofertas Reales y Mayores Descuentos en Directo',
+          name: 'Black Friday 2027: Ofertas Reales y Mayores Descuentos en Directo',
           url: 'https://www.unbuenregalo.es/black-friday',
           description:
             'Explora miles de ofertas reales de Black Friday ordenadas por mayor descuento (%), con filtro por precio exacto, edades, categorías y buscador en directo en Amazon.',
@@ -533,7 +533,7 @@ export default function BlackFridayView() {
         },
         {
           '@type': 'ItemList',
-          name: 'Top Ofertas Verificadas Black Friday 2026 (Descuentos Reales en Amazon)',
+          name: 'Top Ofertas Verificadas Black Friday 2027 (Descuentos Reales en Amazon)',
           numberOfItems: displayedLiveProducts.length,
           itemListElement: topDeals.map((deal, idx) => {
             const pNum = parsePrice(deal.priceText) || 25;
@@ -560,8 +560,8 @@ export default function BlackFridayView() {
                   itemCondition: 'https://schema.org/NewCondition',
                   availability: 'https://schema.org/InStock',
                   url: deal.url,
-                  validFrom: '2026-01-01',
-                  priceValidUntil: '2026-12-31',
+                  validFrom: '2027-01-01',
+                  priceValidUntil: '2027-12-31',
                   hasMerchantReturnPolicy: {
                     '@type': 'MerchantReturnPolicy',
                     applicableCountry: 'ES',
@@ -621,7 +621,7 @@ export default function BlackFridayView() {
             {
               '@type': 'ListItem',
               position: 2,
-              name: 'Black Friday 2026',
+              name: 'Black Friday 2027',
               item: 'https://www.unbuenregalo.es/black-friday',
             },
           ],
@@ -662,7 +662,7 @@ export default function BlackFridayView() {
               Inicio
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-            <span className="text-amber-300 font-bold truncate min-w-0">Black Friday 2026</span>
+            <span className="text-amber-300 font-bold truncate min-w-0">Black Friday 2027</span>
           </nav>
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 mb-3 sm:mb-6">
@@ -670,7 +670,7 @@ export default function BlackFridayView() {
               <div className="hidden sm:flex flex-wrap items-center gap-2 mb-3">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black border-2 border-amber-400 text-amber-300 font-black text-xs uppercase tracking-wider shadow-md">
                   <span className="inline-flex items-center justify-center px-1 rounded bg-amber-400/20 text-amber-300 font-black">%</span>
-                  <span>BLACK FRIDAY 2026</span>
+                  <span>BLACK FRIDAY 2027</span>
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold text-[11px]">
                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1217,7 +1217,7 @@ export default function BlackFridayView() {
               <div className="flex items-center gap-2.5 mb-2">
                 <MessageCircle className="w-6 h-6 text-amber-400 shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-black text-white">
-                  Preguntas Frecuentes sobre Black Friday 2026
+                  Preguntas Frecuentes sobre Black Friday 2027
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-slate-400 mb-6">

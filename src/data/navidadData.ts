@@ -4,7 +4,7 @@ export const NAVIDAD_CATEGORIES = [
   { id: 'all', label: 'Todo para Navidad & Reyes', icon: '🎄' },
   { id: 'trenes', label: 'Trenes de Navidad para Árbol', icon: '🚂' },
   { id: 'decoracion', label: 'Decoración & Luces Navideñas', icon: '✨' },
-  { id: 'adviento', label: 'Calendarios de Adviento 2026', icon: '📅' },
+  { id: 'adviento', label: 'Calendarios de Adviento 2027', icon: '📅' },
   { id: 'amigo-invisible', label: 'Regalos Amigo Invisible (<15 €)', icon: '🎁' },
   { id: 'jerseis-luces', label: 'Jerséis Navideños con Luces & Ropa', icon: '🦌' },
   { id: 'gourmet', label: 'Bombones & Cestas Gourmet', icon: '🍫' },
@@ -314,14 +314,14 @@ export const NAVIDAD_PRODUCTS: HubProduct[] = [
   },
 
   // =========================================================================
-  // 3. CALENDARIOS DE ADVIENTO 2026
+  // 3. CALENDARIOS DE ADVIENTO 2027
   // =========================================================================
   {
     id: 'nav-calendario-adviento-lego-marvel',
     asin: 'B0BN168KMD',
     title: 'Hot Wheels Calendario de adviento Coches de juguete y accesorios sorpresa, regalo de Navidad +3 años (Mattel HKL74)',
     category: 'adviento',
-    categoryLabel: 'Calendarios de Adviento 2026',
+    categoryLabel: 'Calendarios de Adviento 2027',
     brand: 'LEGO',
     priceText: '39,97 €',
     priceNumeric: 34.99,
@@ -343,7 +343,7 @@ export const NAVIDAD_PRODUCTS: HubProduct[] = [
     asin: 'B08BS6T9VH',
     title: 'Cadbury Dairy Milk Chocolate Chunks Advent Calendar , 258 g',
     category: 'adviento',
-    categoryLabel: 'Calendarios de Adviento 2026',
+    categoryLabel: 'Calendarios de Adviento 2027',
     brand: 'Kinder',
     priceText: '32,92 €',
     priceNumeric: 22.5,

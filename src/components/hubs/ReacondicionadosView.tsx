@@ -677,8 +677,8 @@ export default function ReacondicionadosView({
                   itemCondition: 'https://schema.org/RefurbishedCondition',
                   availability: 'https://schema.org/InStock',
                   url: directUrl,
-                  validFrom: '2026-01-01',
-                  priceValidUntil: '2026-12-31',
+                  validFrom: '2027-01-01',
+                  priceValidUntil: '2027-12-31',
                   hasMerchantReturnPolicy: {
                     '@type': 'MerchantReturnPolicy',
                     applicableCountry: countryCode,
@@ -1211,8 +1211,8 @@ export default function ReacondicionadosView({
           profileLabel={isEs ? 'productos reacondicionados de Amazon' : 'Certified Amazon Renewed Tech'}
           customHeading={
             isEs
-              ? 'Top 5 mejores productos reacondicionados de Amazon en 2026'
-              : 'Top 5 Best Certified Amazon Renewed Deals in 2026'
+              ? 'Top 5 mejores productos reacondicionados de Amazon en 2027'
+              : 'Top 5 Best Certified Amazon Renewed Deals in 2027'
           }
           esPreposition="en"
         />

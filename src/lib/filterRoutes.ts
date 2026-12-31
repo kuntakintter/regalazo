@@ -68,7 +68,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Sobre Ruedas: Coches, Quads y Patinetes',
     label: 'Sobre Ruedas: Coches, Quads y Patinetes',
-    title: 'Un Buen Regalo Sobre Ruedas 【2026】 Coches Eléctricos, Quads, Minimotos y Patinetes',
+    title: 'Un Buen Regalo Sobre Ruedas 【2027】 Coches Eléctricos, Quads, Minimotos y Patinetes',
     h1: 'Regalo y Regalos Sobre Ruedas: Coches Eléctricos, Quads y Patinetes',
     description:
       'Encuentra un buen regalo sobre ruedas para niños y jóvenes: coches eléctricos 12V y 24V con mando, quads, minimotos cross 49cc, triciclos y patinetes eléctricos homologados.',
@@ -89,8 +89,8 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Smartphones y Telefonía',
     label: 'Smartphones y Telefonía',
-    title: 'Un Buen Regalo Tecnológico 【2026】 Smartphones, Móviles e Ideas de Telefonía',
-    h1: 'Regalo y Regalos de Smartphones y Telefonía Recomendados 2026',
+    title: 'Un Buen Regalo Tecnológico 【2027】 Smartphones, Móviles e Ideas de Telefonía',
+    h1: 'Regalo y Regalos de Smartphones y Telefonía Recomendados 2027',
     description:
       '¿Buscas regalar un móvil nuevo? Comparativa de smartphones para adolescentes, adultos y buques insignia (iPhone, Samsung Galaxy, Xiaomi y Pixel) con opiniones reales.',
     tagline: 'Teléfonos móviles por gama y presupuesto desde calidad-precio hasta buques insignia',
@@ -109,7 +109,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Cartas y Sobres Pokémon',
     label: 'Cartas y Sobres Pokémon',
-    title: 'Un Buen Regalo Pokémon TCG 【2026】 Cartas, Sobres Booster y Cajas Élite',
+    title: 'Un Buen Regalo Pokémon TCG 【2027】 Cartas, Sobres Booster y Cajas Élite',
     h1: 'Regalo y Regalos de Cartas y Sobres Pokémon Oficiales TCG',
     description:
       'Cajas de Entrenador Élite (ETB), latas metálicas con carta holográfica, sobres booster oficiales, mazos de combate y álbumes archivadores para coleccionistas Pokémon.',
@@ -129,7 +129,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Figuras de Colección y Cine',
     label: 'Figuras de Colección y Cine',
-    title: 'Un Buen Regalo Friki 【2026】 Figuras de Colección, Anime y Cine',
+    title: 'Un Buen Regalo Friki 【2027】 Figuras de Colección, Anime y Cine',
     h1: 'Regalo y Regalos de Figuras de Colección, Anime y Cine',
     description:
       'Las mejores figuras oficiales Banpresto de anime (Dragon Ball, One Piece, Naruto, Demon Slayer), Funko Pop!, réplicas metálicas Die-Cast y coleccionismo de cine.',
@@ -149,7 +149,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Juegos de Mesa y Cartas',
     label: 'Juegos de Mesa y Cartas',
-    title: 'Un Buen Regalo Familiar 【2026】 Los Mejores Juegos de Mesa y Cartas',
+    title: 'Un Buen Regalo Familiar 【2027】 Los Mejores Juegos de Mesa y Cartas',
     h1: 'Regalo y Regalos de Juegos de Mesa y Cartas para Todas las Edades',
     description:
       'Desde juegos cooperativos infantiles y Virus! hasta Catan, Dixit, Escape Room en casa y estrategia para parejas y adultos. Diversión asegurada sin pantallas.',
@@ -169,7 +169,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'LEGO y Construcción',
     label: 'LEGO y Construcción',
-    title: 'Un Buen Regalo LEGO 【2026】 Sets de Construcción DUPLO, Creator e Icons',
+    title: 'Un Buen Regalo LEGO 【2027】 Sets de Construcción DUPLO, Creator e Icons',
     h1: 'Regalo y Regalos de LEGO y Sets de Construcción por Edades',
     description:
       'Sets LEGO DUPLO desde 18 meses, LEGO Creator 3 en 1 para niños, LEGO Star Wars y maquetas LEGO Icons Botanicals de exposición para adultos.',
@@ -189,7 +189,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Scalextric y Circuitos de Coches',
     label: 'Scalextric y Circuitos de Coches',
-    title: 'Un Buen Regalo de Pistas 【2026】 Scalextric, Circuitos y Coches Teledirigidos RC',
+    title: 'Un Buen Regalo de Pistas 【2027】 Scalextric, Circuitos y Coches Teledirigidos RC',
     h1: 'Regalo y Regalos de Scalextric, Circuitos y Coches Teledirigidos RC',
     description:
       'Circuitos Mario Kart para pequeños pilotos, pistas Scalextric Compact y coches teledirigidos RC 4x4 acrobáticos para correr en familia.',
@@ -208,7 +208,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Videojuegos y Setup Gamer',
     label: 'Videojuegos y Setup Gamer',
-    title: 'Un Buen Regalo Gamer 【2026】 Videojuegos PS5 y Periféricos Setup PC',
+    title: 'Un Buen Regalo Gamer 【2027】 Videojuegos PS5 y Periféricos Setup PC',
     h1: 'Regalo y Regalos de Videojuegos PS5 y Setup Gamer',
     description:
       'Juegos estrella de PlayStation 5, mandos oficiales, ratones de precisión Logitech, auriculares gaming, alfombrillas XXL y teclados RGB.',
@@ -227,7 +227,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Libros y Lectura Infantil y Juvenil',
     label: 'Libros y Lectura Infantil y Juvenil',
-    title: 'Un Buen Regalo Literario 【2026】 Cuentos, Cómics, Manga y Novelas Superventas',
+    title: 'Un Buen Regalo Literario 【2027】 Cuentos, Cómics, Manga y Novelas Superventas',
     h1: 'Regalo y Regalos de Libros, Cuentos, Cómics y Manga Recomendados',
     description:
       'Desde cuentos sensoriales de tela para bebés y El Pollo Pepe hasta Diario de Greg, Harry Potter, Los Compas, manga One Piece y thrillers juveniles.',
@@ -246,7 +246,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Perfumería, Colonias y Fragancias',
     label: 'Perfumería, Colonias y Fragancias',
-    title: 'Un Buen Regalo de Perfumería 【2026】 Colonias, Perfumes de Autor y Skincare',
+    title: 'Un Buen Regalo de Perfumería 【2027】 Colonias, Perfumes de Autor y Skincare',
     h1: 'Regalo y Regalos de Perfumería, Colonias y Cuidado Personal',
     description:
       'Colonias suaves sin alcohol para bebé, fragancias juveniles CK One, perfumes icónicos de hombre y mujer (YSL Libre, Jean Paul Gaultier, Versace Eros) y rutinas skincare.',
@@ -265,7 +265,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Manualidades y Creatividad',
     label: 'Manualidades y Creatividad',
-    title: 'Un Buen Regalo Creativo 【2026】 Manualidades, Dibujo, Lettering y Bullet Journal',
+    title: 'Un Buen Regalo Creativo 【2027】 Manualidades, Dibujo, Lettering y Bullet Journal',
     h1: 'Regalo y Regalos de Manualidades, Dibujo, Lettering y Bullet Journal',
     description:
       'Pintura lavable, plastilina Play-Doh, kits de costura y pulseras, rotuladores Tombow y Ohuhu al alcohol, acuarelas, cuadernos Bullet Journal y diarios artesanales.',
@@ -284,7 +284,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Moda, Ropa y Accesorios',
     label: 'Moda, Ropa y Accesorios',
-    title: 'Un Buen Regalo de Moda 【2026】 Ropa, Sudaderas, Disfraces, Mochilas y Joyería',
+    title: 'Un Buen Regalo de Moda 【2027】 Ropa, Sudaderas, Disfraces, Mochilas y Joyería',
     h1: 'Regalo y Regalos de Moda, Ropa, Disfraces y Complementos',
     description:
       'Bodies de algodón para bebé, disfraces infantiles, pijamas kigurumi, sudaderas oversize, mochilas antirrobo USB, bolsos bandolera y joyería en plata 925.',
@@ -303,7 +303,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Cochecitos y Esenciales de Bebé',
     label: 'Cochecitos y Esenciales de Bebé',
-    title: 'Un Buen Regalo de Nacimiento 【2026】 Cochecitos, Colecho y Tartas de Pañales',
+    title: 'Un Buen Regalo de Nacimiento 【2027】 Cochecitos, Colecho y Tartas de Pañales',
     h1: 'Regalo y Regalos para Recién Nacido: Cochecitos, Cunas y Canastillas',
     description:
       'Tartas de pañales Dodot, sillas de paseo ligeras Chicco y Kinderkraft, cunas colecho, bañeras evolutivas, nutria relajante Fisher-Price y mordedores Montessori.',
@@ -322,7 +322,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Tecnología y Gadgets',
     label: 'Tecnología y Gadgets',
-    title: 'Un Buen Regalo Tech 【2026】 Drones, Audio Hi-Fi, Cámaras Instantáneas y Smart Home',
+    title: 'Un Buen Regalo Tech 【2027】 Drones, Audio Hi-Fi, Cámaras Instantáneas y Smart Home',
     h1: 'Regalo y Regalos de Tecnología, Drones, Audio y Gadgets Originales',
     description:
       'Drones con cámara 4K y robótica STEM, auriculares inalámbricos con cancelación de ruido Sony/Anker/JBL, cámaras Instax Mini y gadgets de hogar inteligente.',
@@ -341,7 +341,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Bicis y Patinetes con Ruedas',
     label: 'Bicis y Patinetes con Ruedas',
-    title: 'Un Buen Regalo Activo 【2026】 Bicis de Equilibrio, Triciclos y Patinetes LED',
+    title: 'Un Buen Regalo Activo 【2027】 Bicis de Equilibrio, Triciclos y Patinetes LED',
     h1: 'Regalo y Regalos de Bicicletas, Triciclos y Patinetes sobre Ruedas',
     description:
       'Triciclos evolutivos 5 en 1, bicicletas sin pedales de equilibrio, patinetes con ruedas LED, hoverboards con kart y patinetes eléctricos homologados.',
@@ -360,7 +360,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Fiestas y Revelación de Género',
     label: 'Fiestas y Revelación de Género',
-    title: 'Un Buen Regalo Baby Shower 【2026】 Artículos Fiesta Revelación de Género',
+    title: 'Un Buen Regalo Baby Shower 【2027】 Artículos Fiesta Revelación de Género',
     h1: 'Regalo y Regalos para Fiesta Revelación de Género y Baby Shower',
     description:
       'Cañones de confeti y humo holi biodegradables, globos gigantes sorpresa niño o niña y decoración para una celebración de revelación inolvidable.',
@@ -379,7 +379,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Escapadas y Experiencias',
     label: 'Escapadas y Experiencias',
-    title: 'Un Buen Regalo Experiencia 【2026】 Cajas Smartbox, Spa y Escapadas para Dos',
+    title: 'Un Buen Regalo Experiencia 【2027】 Cajas Smartbox, Spa y Escapadas para Dos',
     h1: 'Regalo y Regalos de Experiencias, Cajas Smartbox, Spa y Escapadas',
     description:
       '¿Prefieres regalar recuerdos en lugar de cosas materiales? Descubre cajas Smartbox de hotel y spa relax para dos personas y experiencias inolvidables.',
@@ -397,7 +397,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Gourmet, Café y Coctelería',
     label: 'Gourmet, Café y Coctelería',
-    title: 'Un Buen Regalo Gourmet 【2026】 Café Barista, Cafeteras y Kits de Coctelería',
+    title: 'Un Buen Regalo Gourmet 【2027】 Café Barista, Cafeteras y Kits de Coctelería',
     h1: 'Regalo y Regalos Gourmet: Café de Especialidad, Cafeteras y Coctelería',
     description:
       'Cafeteras italianas y espresso barista, molinillos manuales de precisión, prensas francesas de cobre y sets completos de coctelería Boston para impresionar.',
@@ -420,7 +420,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'clothing',
     filterValue: 'pijamas',
     label: 'Pijamas y Batas',
-    title: 'Un Buen Regalo Cómodo 【2026】 Pijamas Divertidos, Kigurumi, Sacos y Batas',
+    title: 'Un Buen Regalo Cómodo 【2027】 Pijamas Divertidos, Kigurumi, Sacos y Batas',
     h1: 'Regalo y Regalos de Pijamas, Kigurumis, Sacos y Batas de Invierno',
     description:
       'Pijamas enteros kigurumi de dinosaurio y animales, sacos de dormir de algodón orgánico TOG para bebé y conjuntos cálidos para regalar comodidad.',
@@ -438,7 +438,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'clothing',
     filterValue: 'chandal',
     label: 'Chándals y Deporte',
-    title: 'Un Buen Regalo Deportivo 【2026】 Sudaderas Hoodie, Chándals y Ropa de Deporte',
+    title: 'Un Buen Regalo Deportivo 【2027】 Sudaderas Hoodie, Chándals y Ropa de Deporte',
     h1: 'Regalo y Regalos de Sudaderas, Chándals y Moda Deportiva Urbana',
     description:
       'Sudaderas oversize de algodón pesado, chubasqueros infantiles impermeables, bolsas de deporte con zapatero y ropa cómoda para instituto o gimnasio.',
@@ -456,7 +456,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'clothing',
     filterValue: 'calzado',
     label: 'Zapatillas y Calzado',
-    title: 'Un Buen Regalo de Calzado 【2026】 Zapatillas Primeros Pasos, Patucos y Calcetines',
+    title: 'Un Buen Regalo de Calzado 【2027】 Zapatillas Primeros Pasos, Patucos y Calcetines',
     h1: 'Regalo y Regalos de Calzado, Zapatillas Attipas, Patucos y Calcetines',
     description:
       'Patucos de cuero blando para recién nacido, zapatillas ergonómicas Attipas de primeros pasos y packs originales de calcetines divertidos para amigo invisible.',
@@ -474,7 +474,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'clothing',
     filterValue: 'disfraces',
     label: 'Disfraces y Fiestas',
-    title: 'Un Buen Regalo de Disfraces 【2026】 Superhéroes, Princesas, Hinchables y Carnaval',
+    title: 'Un Buen Regalo de Disfraces 【2027】 Superhéroes, Princesas, Hinchables y Carnaval',
     h1: 'Regalo y Regalos de Disfraces Infantiles, Adultos y Fiestas Temáticas',
     description:
       'Capas y máscaras de superhéroes, vestidos de princesa con tiara y varita, disfraces hinchables de sumo divertidos y máscaras LED para Carnaval y Halloween.',
@@ -492,7 +492,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'clothing',
     filterValue: 'diario',
     label: 'Ropa de Diario y Básicos',
-    title: 'Un Buen Regalo Práctico 【2026】 Ropa de Diario, Bodies, Mochilas y Complementos',
+    title: 'Un Buen Regalo Práctico 【2027】 Ropa de Diario, Bodies, Mochilas y Complementos',
     h1: 'Regalo y Regalos de Ropa Básica, Bodies, Mochilas, Bandoleras y Gorras',
     description:
       'Packs de bodies y baberos de algodón orgánico, gorros beanie urbanos, mochilas antirrobo USB, riñoneras impermeables y bolsos bandolera vegano.',
@@ -514,7 +514,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'anime',
     filterValue: 'dragon-ball',
     label: 'Dragon Ball (Z / Super)',
-    title: 'Un Buen Regalo Dragon Ball 【2026】 Figuras Goku, Vegeta y Manga Super',
+    title: 'Un Buen Regalo Dragon Ball 【2027】 Figuras Goku, Vegeta y Manga Super',
     h1: 'Regalo y Regalos de Dragon Ball: Figuras Banpresto Goku Super Saiyan y Manga',
     description:
       'Estatuas oficiales Bandai Spirits Ichibansho de Son Goku Super Saiyan y volúmenes de manga Dragon Ball Super de Akira Toriyama para fans y vitrinas.',
@@ -532,7 +532,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'anime',
     filterValue: 'pokemon',
     label: 'Pokémon (Cartas TCG & Figuras)',
-    title: 'Un Buen Regalo Pokémon 【2026】 Cartas TCG, Lámpara Pikachu 3D y Figuras Charizard',
+    title: 'Un Buen Regalo Pokémon 【2027】 Cartas TCG, Lámpara Pikachu 3D y Figuras Charizard',
     h1: 'Regalo y Regalos de Pokémon: Cartas Oficiales, Lámpara Pikachu y Charizard',
     description:
       'Todo el universo Pokémon para acertar: cajas Elite Trainer Box, latas de sobres holográficas, archivadores, lámpara nocturna LED 3D de Pikachu y figura de Charizard.',
@@ -550,7 +550,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'anime',
     filterValue: 'one-piece',
     label: 'One Piece',
-    title: 'Un Buen Regalo One Piece 【2026】 Figuras Luffy Gear 5, Banpresto y Manga Tomo 1',
+    title: 'Un Buen Regalo One Piece 【2027】 Figuras Luffy Gear 5, Banpresto y Manga Tomo 1',
     h1: 'Regalo y Regalos de One Piece: Figuras Monkey D. Luffy Gear 5 y Manga',
     description:
       'Selección oficial de One Piece para seguidores de Eiichiro Oda: figura Ichibansho Luffy Gear 5 Dios del Sol, figura Banpresto batalla 18 cm y Tomo 1 del manga.',
@@ -568,7 +568,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'anime',
     filterValue: 'one-punch-man',
     label: 'One Punch Man',
-    title: 'Un Buen Regalo One Punch Man 【2026】 Figuras Saitama Banpresto y Pop Up Parade',
+    title: 'Un Buen Regalo One Punch Man 【2027】 Figuras Saitama Banpresto y Pop Up Parade',
     h1: 'Regalo y Regalos de One Punch Man: Figuras Oficiales de Saitama',
     description:
       'Figuras oficiales de Saitama en traje de héroe de Bandai Spirits Banpresto y Pop Up Parade de Good Smile Company para estantería o setup otaku.',
@@ -586,7 +586,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'anime',
     filterValue: 'demon-slayer',
     label: 'Demon Slayer (Kimetsu no Yaiba)',
-    title: 'Un Buen Regalo Demon Slayer 【2026】 Figuras Tanjiro Banpresto y Manga Kimetsu',
+    title: 'Un Buen Regalo Demon Slayer 【2027】 Figuras Tanjiro Banpresto y Manga Kimetsu',
     h1: 'Regalo y Regalos de Demon Slayer (Kimetsu no Yaiba): Figuras y Manga',
     description:
       'Estatuas oficiales de Tanjiro Kamado ejecutando la Danza del Dios del Fuego y el primer volumen de Guardianes de la Noche (Kimetsu no Yaiba) en español.',
@@ -604,7 +604,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'anime',
     filterValue: 'naruto',
     label: 'Naruto & Boruto',
-    title: 'Un Buen Regalo Naruto 【2026】 Figuras Kakashi Grandista Chidori y Manga Tomo 1',
+    title: 'Un Buen Regalo Naruto 【2027】 Figuras Kakashi Grandista Chidori y Manga Tomo 1',
     h1: 'Regalo y Regalos de Naruto Shippuden: Figuras Banpresto Kakashi y Manga',
     description:
       'Figuras coleccionables de Kakashi Hatake Grandista 20 cm y técnica Chidori junto al Tomo 1 oficial del manga Naruto de Masashi Kishimoto.',
@@ -622,7 +622,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'anime',
     filterValue: 'cine-retro',
     label: 'Cine y Retro',
-    title: 'Un Buen Regalo de Cine 【2026】 DeLorean, Harry Potter, Star Wars, Batman y Fast & Furious',
+    title: 'Un Buen Regalo de Cine 【2027】 DeLorean, Harry Potter, Star Wars, Batman y Fast & Furious',
     h1: 'Regalo y Regalos de Cine Retro, Star Wars, Harry Potter y Coches Die-Cast',
     description:
       'Réplica metálica DeLorean de Regreso al Futuro, Varita de Saúco Ollivanders, Dodge Charger de Toretto, Jeep de Jurassic Park, Batmóvil Tumbler, Jumanji y Star Wars.',
@@ -644,7 +644,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'wheels',
     filterValue: 'coches-electricos',
     label: 'Coches Eléctricos (12V / 24V)',
-    title: 'Un Buen Regalo Infantil 【2026】 Coches Eléctricos para Niños 12V/24V con Mando',
+    title: 'Un Buen Regalo Infantil 【2027】 Coches Eléctricos para Niños 12V/24V con Mando',
     h1: 'Regalo y Regalos de Coches Eléctricos para Niños 12V y 24V con Mando Parental',
     description:
       'Mercedes G63 AMG, Audi R8 Spyder, Audi TT RS, Audi Q8 e-tron, Jeep todoterreno rosa y Lamborghini Veneno biplaza 24V 4x4 con licencia oficial y mando a distancia.',
@@ -662,7 +662,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'wheels',
     filterValue: 'quads',
     label: 'Quads y Buggies 4x4',
-    title: 'Un Buen Regalo Aventurero 【2026】 Quads Eléctricos y Miniquads 49cc para Niños',
+    title: 'Un Buen Regalo Aventurero 【2027】 Quads Eléctricos y Miniquads 49cc para Niños',
     h1: 'Regalo y Regalos de Quads Eléctricos 12V/36V y Miniquads 49cc Infantiles',
     description:
       'Quads eléctricos HOMCOM 12V para pequeños pilotos, Raptor 36V 500W silencioso con limitador por llave y miniquad de gasolina 49cc para campo.',
@@ -680,7 +680,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'wheels',
     filterValue: 'minimotos',
     label: 'Minimotos y Motos Eléctricas',
-    title: 'Un Buen Regalo Motero 【2026】 Minimotos Cross 49cc y Motos Eléctricas BMW/Honda/Vespa',
+    title: 'Un Buen Regalo Motero 【2027】 Minimotos Cross 49cc y Motos Eléctricas BMW/Honda/Vespa',
     h1: 'Regalo y Regalos de Minimotos Cross 49cc y Motos Eléctricas 12V para Niños',
     description:
       'Minicross 49cc ROAN roja y azul, pocket bike Cobra 49cc y motos eléctricas infantiles 12V con ruedines de BMW G310 GS, Honda CBR1000RR y Vespa Piaggio oficial.',
@@ -698,7 +698,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'wheels',
     filterValue: 'patinetes-electricos',
     label: 'Patinetes Eléctricos y Hoverboards',
-    title: 'Un Buen Regalo de Movilidad 【2026】 Patinetes Eléctricos Homologados DGT y Hoverboards',
+    title: 'Un Buen Regalo de Movilidad 【2027】 Patinetes Eléctricos Homologados DGT y Hoverboards',
     h1: 'Regalo y Regalos de Patinetes Eléctricos Xiaomi, Cecotec, Segway y Hoverboards',
     description:
       'Patinete eléctrico Xiaomi Serie 6, Cecotec Bongo homologado DGT, Segway-Ninebot C2 Pro juvenil con luces RGB y packs hoverboard con asiento Go-Kart.',
@@ -716,7 +716,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'wheels',
     filterValue: 'bicis-patines',
     label: 'Bicis, Karts y Patines LED',
-    title: 'Un Buen Regalo Infantil 【2026】 Bicis sin Pedales, Triciclos 5 en 1 y Correpasillos',
+    title: 'Un Buen Regalo Infantil 【2027】 Bicis sin Pedales, Triciclos 5 en 1 y Correpasillos',
     h1: 'Regalo y Regalos de Bicicletas de Equilibrio, Triciclos Evolutivos y Karts',
     description:
       'Chicco First Bike, triciclo evolutivo Besrey 5 en 1, correpasillos metálicos vintage, cascos infantiles con luz LED trasera y asientos Go-Kart.',
@@ -738,8 +738,8 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'price',
     filterValue: '<15',
     label: 'Regalos Menos de 15 €',
-    title: 'Un Buen Regalo Barato 【2026】 Regalos por Menos de 15 Euros (Amigo Invisible)',
-    h1: 'Regalo y Regalos Originales por Menos de 15 Euros (Amigo Invisible 2026)',
+    title: 'Un Buen Regalo Barato 【2027】 Regalos por Menos de 15 Euros (Amigo Invisible)',
+    h1: 'Regalo y Regalos Originales por Menos de 15 Euros (Amigo Invisible 2027)',
     description:
       'Más de 40 ideas top ventas por menos de 15 € en Amazon: sobres y latas Pokémon, mangas, juegos de cartas, papelería creativa, cosmética viral y detalles económicos.',
     tagline: 'Detalles originales de alta valoración ideales para Amigo Invisible (< 15 €)',
@@ -757,7 +757,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'price',
     filterValue: '15-30',
     label: 'Regalos de 15 € a 30 €',
-    title: 'Un Buen Regalo Barato 【2026】 Ideas de Regalo de 15 a 30 Euros (Menos de 30€)',
+    title: 'Un Buen Regalo Barato 【2027】 Ideas de Regalo de 15 a 30 Euros (Menos de 30€)',
     h1: 'Regalo y Regalos Originales de 15 € a 30 € (Menos de 30 Euros)',
     description:
       'Selección equilibrada entre 15 € y 30 € para cumpleaños, amigo invisible o Navidad: juegos de mesa Catan Junior y Virus!, figuras anime, periféricos gaming y moda.',
@@ -776,7 +776,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'price',
     filterValue: '20-50',
     label: 'Regalos de 20 € a 50 €',
-    title: 'Un Buen Regalo Perfecto 【2026】 Ideas de Regalo de 20 € a 50 € Más Valoradas',
+    title: 'Un Buen Regalo Perfecto 【2027】 Ideas de Regalo de 20 € a 50 € Más Valoradas',
     h1: 'Regalo y Regalos Ideales de 20 € a 50 € para Cumpleaños y Ocasiones',
     description:
       'Nuestro rango más popular de regalos entre 20 € y 50 €: más de 110 productos verificados en LEGO, perfumes originales, cafeteras barista, figuras y juguetes Montessori.',
@@ -794,7 +794,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'price',
     filterValue: '30-60',
     label: 'Regalos de 30 € a 60 €',
-    title: 'Un Buen Regalo Especial 【2026】 Ideas de Regalo de 30 € a 60 € Mejor Valoradas',
+    title: 'Un Buen Regalo Especial 【2027】 Ideas de Regalo de 30 € a 60 € Mejor Valoradas',
     h1: 'Regalo y Regalos de 30 € a 60 € con 4.5+ Estrellas en Amazon',
     description:
       'Ideas con presencia real entre 30 € y 60 €: tartas de pañales Dodot, auriculares con cancelación de ruido, juegos de estrategia, LEGO y cajas experiencia Smartbox.',
@@ -812,7 +812,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'price',
     filterValue: '50-100',
     label: 'Regalos de 50 € a 100 €',
-    title: 'Un Buen Regalo Prémium 【2026】 Gran Regalo de 50 € a 100 €',
+    title: 'Un Buen Regalo Prémium 【2027】 Gran Regalo de 50 € a 100 €',
     h1: 'Regalo y Regalos Prémium de 50 € a 100 € para Ocasiones Señaladas',
     description:
       'Videojuegos PS5 de lanzamiento, estatuas anime Ichibansho, cámaras instantáneas Instax Mini, perfumes de lujo, cochecitos ligeros y drones STEM.',
@@ -830,7 +830,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'price',
     filterValue: '>60',
     label: 'Regalos de Más de 60 €',
-    title: 'Un Buen Regalo Inolvidable 【2026】 Regalos Especiales de Más de 60 €',
+    title: 'Un Buen Regalo Inolvidable 【2027】 Regalos Especiales de Más de 60 €',
     h1: 'Regalo y Regalos Especiales de Más de 60 € para Sorprender en Grande',
     description:
       'Desde regalos en grupo compartidos hasta detalles de gama alta por encima de 60 €: patinetes eléctricos, vehículos infantiles 12V, smartphones, audio Hi-Fi y drones.',
@@ -848,7 +848,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'price',
     filterValue: '>100',
     label: 'Regalos de Más de 100 €',
-    title: 'Un Buen Regalo de Lujo 【2026】 Grandes Regalos de Más de 100 Euros',
+    title: 'Un Buen Regalo de Lujo 【2027】 Grandes Regalos de Más de 100 Euros',
     h1: 'Regalo y Regalos de Lujo y Ocasión Especial de Más de 100 €',
     description:
       'Regalos estrella de Reyes, 18 cumpleaños, nacimientos o colectas de amigos: coches eléctricos 12V/24V, quads, minimotos 49cc, patinetes DGT, drones 4K y smartphones.',
@@ -870,7 +870,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'gender',
     filterValue: 'boy',
     label: 'Regalos para Él',
-    title: 'Un Buen Regalo para Él 【2026】 Ideas para Niño, Chico, Novio y Hombre',
+    title: 'Un Buen Regalo para Él 【2027】 Ideas para Niño, Chico, Novio y Hombre',
     h1: 'Regalo y Regalos para Él: Niño, Joven, Novio y Hombre (Todas las Edades)',
     description:
       'Explora los regalos más recomendados para él según su edad y gustos: setup gamer PS5, figuras de anime, drones 4K, coches de colección, perfumes icónicos y gadgets.',
@@ -889,7 +889,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'gender',
     filterValue: 'girl',
     label: 'Regalos para Ella',
-    title: 'Un Buen Regalo para Ella 【2026】 Ideas para Niña, Chica, Novia y Mujer',
+    title: 'Un Buen Regalo para Ella 【2027】 Ideas para Niña, Chica, Novia y Mujer',
     h1: 'Regalo y Regalos para Ella: Niña, Joven, Novia y Mujer (Todas las Edades)',
     description:
       'Las ideas mejor valoradas para ella: fotografía instantánea Instax, cuidado facial coreano y skincare, joyería en plata 925, bolsos bandolera, fragancias de autor y libros.',
@@ -912,7 +912,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'price',
     filterValue: '<20',
     label: 'Regalos Amigo Invisible (<15 €)',
-    title: 'Un Buen Regalo de Amigo Invisible 【2026】 Ideas Originales por Menos de 15€ y 20€',
+    title: 'Un Buen Regalo de Amigo Invisible 【2027】 Ideas Originales por Menos de 15€ y 20€',
     h1: 'Regalo y Regalos Originales de Amigo Invisible (Menos de 15 € y 20 €)',
     description:
       'Más de 50 ideas de amigo invisible para compañeros de trabajo, amigos y familia: detalles divertidos, juegos de cartas rápidos, tazas térmicas, gadgets y packs gourmet baratos.',
@@ -931,8 +931,8 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'price',
     filterValue: '20-50',
     label: 'Regalos de 20 € a 50 €',
-    title: 'Un Buen Regalo de Cumpleaños 【2026】 Ideas Originales por Edad (Hombre, Mujer y Niños)',
-    h1: 'Regalo y Regalos de Cumpleaños Originales para Todas las Edades (2026)',
+    title: 'Un Buen Regalo de Cumpleaños 【2027】 Ideas Originales por Edad (Hombre, Mujer y Niños)',
+    h1: 'Regalo y Regalos de Cumpleaños Originales para Todas las Edades (2027)',
     description:
       'Selección con los regalos de cumpleaños mejor valorados en Amazon para niños, adolescentes, novios, padres y amigos con envío Prime en 24 horas.',
     tagline: 'Ideas de cumpleaños memorables filtradas por edad, gustos y presupuesto',
@@ -950,15 +950,15 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Drones RC, Robótica y STEM',
     label: 'Drones RC, Robótica y STEM',
-    title: 'Un Buen Regalo de Primera Comunión 【2026】 Ideas para Niño y Niña (8 a 10 Años)',
-    h1: 'Regalo y Regalos de Primera Comunión para Niños y Niñas (2026)',
+    title: 'Un Buen Regalo de Primera Comunión 【2027】 Ideas para Niño y Niña (8 a 10 Años)',
+    h1: 'Regalo y Regalos de Primera Comunión para Niños y Niñas (2027)',
     description:
       'Los regalos estrella de Primera Comunión para niños y niñas de 8 a 10 años: cámaras instantáneas Instax, drones con cámara, patinetes eléctricos juveniles, relojes y LEGO.',
     tagline: 'Los regalos más ilusionantes para recordar el día de su Primera Comunión',
     keywords: [
       'regalos primera comunion nino nina',
       'un buen regalo para comunion',
-      'que regalar en una primera comunion 2026',
+      'que regalar en una primera comunion 2027',
       'ideas regalo comunion original',
     ],
     liveSearchQuery: 'regalos primera comunion nino nina camara instax drone reloj patinete',
@@ -969,7 +969,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Perfumes, Fragancias y Belleza',
     label: 'Perfumes, Fragancias y Belleza',
-    title: 'Un Buen Regalo de San Valentín y Aniversario 【2026】 Ideas Románticas para Pareja',
+    title: 'Un Buen Regalo de San Valentín y Aniversario 【2027】 Ideas Románticas para Pareja',
     h1: 'Regalo y Regalos de San Valentín y Aniversario para Novio, Novia y Parejas',
     description:
       'Ideas románticas y elegantes para celebrar vuestro aniversario o San Valentín: escapadas para dos, perfumes de autor, joyería en plata de ley y flores LEGO eternas.',
@@ -988,7 +988,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'gender',
     filterValue: 'boy',
     label: 'Regalos para Él',
-    title: 'Un Buen Regalo para el Día del Padre 【2026】 Ideas Originales para Papá',
+    title: 'Un Buen Regalo para el Día del Padre 【2027】 Ideas Originales para Papá',
     h1: 'Regalo y Regalos para el Día del Padre: Ideas Útiles y Originales para Papá',
     description:
       'Sorprende a papá en el Día del Padre o en su cumpleaños: cafeteras espresso barista, gadgets de automóvil y moto, relojes elegantes, perfumes masculinos y kits gourmet.',
@@ -1007,7 +1007,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'gender',
     filterValue: 'girl',
     label: 'Regalos para Ella',
-    title: 'Un Buen Regalo para el Día de la Madre 【2026】 Ideas Especiales para Mamá',
+    title: 'Un Buen Regalo para el Día de la Madre 【2027】 Ideas Especiales para Mamá',
     h1: 'Regalo y Regalos para el Día de la Madre: Detalles Inolvidables para Mamá',
     description:
       'Las mejores ideas de regalo para mamá en el Día de la Madre o cumpleaños: cofres de alta cosmética y perfume, joyería fina, tazas artesanales, bienestar en casa y escapadas.',
@@ -1026,7 +1026,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Gourmet, Café y Coctelería',
     label: 'Gourmet, Café y Coctelería',
-    title: 'Un Buen Regalo para Padres 【2026】 Qué Regalar a un Padre que Tiene de Todo',
+    title: 'Un Buen Regalo para Padres 【2027】 Qué Regalar a un Padre que Tiene de Todo',
     h1: 'Regalo y Regalos para Padres: Ideas Gourmet, Tecnología y Experiencias',
     description:
       '¿Qué regalar a tu padre por Navidad, Reyes o su 50, 60 o 70 cumpleaños? Cafeteras italianas y espresso, estuches gourmet, herramientas pro y escapadas en pareja.',
@@ -1045,7 +1045,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Perfumes, Fragancias y Belleza',
     label: 'Perfumes, Fragancias y Belleza',
-    title: 'Un Buen Regalo para Madres 【2026】 Qué Regalar a una Madre Especial',
+    title: 'Un Buen Regalo para Madres 【2027】 Qué Regalar a una Madre Especial',
     h1: 'Regalo y Regalos para Madres: Belleza, Joyería, Relax y Experiencias',
     description:
       'Encuentra el detalle perfecto para tu madre en su cumpleaños, Reyes o Navidad: alta perfumería, cofres ritual de spa, difusores de aromas, bolsos y cajas experiencia.',
@@ -1064,7 +1064,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'category',
     filterValue: 'Escapadas y Experiencias',
     label: 'Escapadas y Experiencias',
-    title: 'Un Buen Regalo para Abuelos y Abuelas 【2026】 Ideas Emotivas y Confort',
+    title: 'Un Buen Regalo para Abuelos y Abuelas 【2027】 Ideas Emotivas y Confort',
     h1: 'Regalo y Regalos para Abuelos y Abuelas: Ideas Prácticas y con Cariño',
     description:
       'Ideas entrañables y útiles para abuelos y abuelas: marcos de fotos digitales WiFi, mantas térmicas de confort, cestas gourmet, cafeteras clásicas y escapadas tranquilas.',
@@ -1083,7 +1083,7 @@ export const SEO_FILTER_ROUTES: Record<string, SeoFilterRouteMeta> = {
     filterKind: 'price',
     filterValue: '15-30',
     label: 'Regalos de 15 € a 30 €',
-    title: 'Un Buen Regalo para Profesores y Maestros 【2026】 Ideas Fin de Curso en Grupo',
+    title: 'Un Buen Regalo para Profesores y Maestros 【2027】 Ideas Fin de Curso en Grupo',
     h1: 'Regalo y Regalos de Fin de Curso para Profesores, Maestras y Educadores',
     description:
       'Agradece su dedicación con un detalle inolvidable (individual o en grupo por WhatsApp): tazas térmicas Stanley, sets de papelería premium, packs de café gourmet y experiencias.',

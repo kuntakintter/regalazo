@@ -11,7 +11,7 @@ export const metadata: Metadata = buildSocialMetadata({
   imageUrl: snippet.imageUrl,
   imageAlt: snippet.imageAlt,
   keywords: [
-    'especial halloween 2026',
+    'especial halloween 2027',
     'disfraces halloween',
     'decoracion halloween',
     'mascara led purga halloween',

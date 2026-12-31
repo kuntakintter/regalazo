@@ -232,7 +232,7 @@ export default function TopPodium({ products, filterLabel, isDark = false, showT
   const podiumSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: `${ui.podiumTitlePrefix}${filterLabel ? ` ${filterLabel}` : ''} (2026)`,
+    name: `${ui.podiumTitlePrefix}${filterLabel ? ` ${filterLabel}` : ''} (2027)`,
     description: ui.podiumSubtitle,
     numberOfItems: top10ComparisonList.length,
     itemListElement: top10ComparisonList.map((prod, idx) => ({

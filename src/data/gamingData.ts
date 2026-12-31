@@ -46,7 +46,7 @@ export const GAMING_PRODUCTS: HubProduct[] = [
     rating: 4.4,
     reviewsCount: 5594,
     imageUrl: 'https://m.media-amazon.com/images/I/61S0ZRxKJFL._AC_UL320_.jpg',
-    badge: 'Superventas PS5 2026',
+    badge: 'Superventas PS5 2027',
     description: 'Juega a tu consola PlayStation 5 desde cualquier habitación o fuera de casa por Wi-Fi con pantalla Full HD de 8 pulgadas a 60 fps y todos los controles hápticos y gatillos adaptativos de un mando DualSense.',
     pros: [
       'Integra los gatillos adaptativos y la vibración háptica completa del DualSense',

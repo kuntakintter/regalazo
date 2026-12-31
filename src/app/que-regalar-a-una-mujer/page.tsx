@@ -4,7 +4,7 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import MujerClient from './MujerClient';
 
 export const metadata: Metadata = {
-  title: 'Regalos para Mujeres (2026): +60 Ideas Originales (12€+)',
+  title: 'Regalos para Mujeres (2027): +60 Ideas Originales (12€+)',
   description: '¿Qué regalar a una mujer? +60 regalos originales para novia, madre, hermana o amiga desde 12€: cosmética viral, perfumes, relax e Instax (4.5★+).',
   keywords: [
     'regalos para mujeres',
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     'un buen regalo para una mujer',
     'regalo para una mujer',
     'regalos de cumpleanos para mujer',
-    'regalo mujer original 2026',
+    'regalo mujer original 2027',
     'detalles para mujeres'
   ],
   alternates: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternatesForPath('/que-regalar-a-una-mujer'),
   },
   openGraph: {
-    title: 'Regalos para Mujeres 【2026】 ¿Qué Regalar a una Mujer? +60 Ideas Originales (Desde 12€)',
+    title: 'Regalos para Mujeres 【2027】 ¿Qué Regalar a una Mujer? +60 Ideas Originales (Desde 12€)',
     description: 'Guía de regalos originales para mujeres: cosmética viral, perfumes top, bienestar, estilo y detalles desde 12€ con valoración 4.5★+.',
     url: 'https://www.unbuenregalo.es/que-regalar-a-una-mujer',
     siteName: 'Un Buen Regalo',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Regalos para Mujeres 【2026】 ¿Qué Regalar a una Mujer? +60 Ideas Originales',
+    title: 'Regalos para Mujeres 【2027】 ¿Qué Regalar a una Mujer? +60 Ideas Originales',
     description: 'Ideas de regalos originales para mujeres: novia, madre, hermana o amigas desde 12€. Comparativa de valoraciones y precios Amazon.',
     images: ['https://www.unbuenregalo.es/og-cover.png'],
   },

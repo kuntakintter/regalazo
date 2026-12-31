@@ -18,7 +18,7 @@ import AnalyticsAndSeoBooster from '@/components/AnalyticsAndSeoBooster';
 import { getHreflangAlternates, I18N_SEO_ROUTES } from '@/lib/i18nRoutes';
 
 export const metadata: Metadata = {
-  title: 'Un Buen Regalo (2026): ¿Qué Regalar? +500 Ideas Originales',
+  title: 'Un Buen Regalo (2027): ¿Qué Regalar? +500 Ideas Originales',
   description: '¿No sabes qué regalar? Compara +500 regalos originales (4.5★+ en Amazon) por edad, precio y aficiones + votación en grupo gratis por WhatsApp.',
   icons: {
     icon: [
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     'los 10 mejores regalos',
     'los 10 mejores productos',
     'comparativa mejores regalos',
-    'ranking mejores regalos 2026',
+    'ranking mejores regalos 2027',
     'top 10 regalos originales',
     'a good gift',
     'top 10 best gifts',
@@ -296,7 +296,7 @@ export default function RootLayout({
         '@type': 'SiteNavigationElement',
         '@id': 'https://www.unbuenregalo.es/#nav-amigo-invisible',
         position: 11,
-        name: 'Regalos Amigo Invisible 2026',
+        name: 'Regalos Amigo Invisible 2027',
         description: 'Top ideas originales y divertidas para el Amigo Invisible de 10 €, 15 € y 20 €.',
         url: 'https://www.unbuenregalo.es/regalos-amigo-invisible',
       },
@@ -304,7 +304,7 @@ export default function RootLayout({
         '@type': 'SiteNavigationElement',
         '@id': 'https://www.unbuenregalo.es/#nav-navidad',
         position: 12,
-        name: 'Navidad y Reyes 2026',
+        name: 'Navidad y Reyes 2027',
         description: 'Guía oficial de regalos de Navidad, Reyes Magos, calendarios de adviento y decoración navideña.',
         url: 'https://www.unbuenregalo.es/navidad',
       },

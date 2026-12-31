@@ -15,7 +15,7 @@ interface GeoTop5SummaryProps {
   products: Product[];
   /** Human-readable profile/topic label, e.g. "hombres", "niñas de 12 años", "menos de 20 €" */
   profileLabel: string;
-  /** Optional custom full H2 override (otherwise builds "Top 5 mejores regalos para {profileLabel} en 2026") */
+  /** Optional custom full H2 override (otherwise builds "Top 5 mejores regalos para {profileLabel} en 2027") */
   customHeading?: string;
   /** Optional custom preposition before profileLabel in Spanish (default: "para", use "" if label already includes preposition) */
   esPreposition?: string;
@@ -26,11 +26,11 @@ interface GeoTop5SummaryProps {
 function getGeoCopy(localeKey: string) {
   if (localeKey === 'es' || localeKey === 'es-us') {
     return {
-      eyebrow: 'Selección editorial rápida · Actualizado 2026',
+      eyebrow: 'Selección editorial rápida · Actualizado 2027',
       buildHeading: (label: string, prep: string) =>
         prep
-          ? `Top 5 mejores regalos ${prep} ${label} en 2026`
-          : `Top 5 mejores regalos ${label} en 2026`,
+          ? `Top 5 mejores regalos ${prep} ${label} en 2027`
+          : `Top 5 mejores regalos ${label} en 2027`,
       buildIntro: (
         label: string,
         prep: string,
@@ -67,8 +67,8 @@ function getGeoCopy(localeKey: string) {
 
   if (localeKey.startsWith('en')) {
     return {
-      eyebrow: 'Quick Editorial Pick · Updated 2026',
-      buildHeading: (label: string) => `Top 5 Best Gifts: ${label} (2026)`,
+      eyebrow: 'Quick Editorial Pick · Updated 2027',
+      buildHeading: (label: string) => `Top 5 Best Gifts: ${label} (2027)`,
       buildIntro: (
         label: string,
         _prep: string,
@@ -101,8 +101,8 @@ function getGeoCopy(localeKey: string) {
 
   if (localeKey === 'fr') {
     return {
-      eyebrow: 'Sélection rapide · Mis à jour 2026',
-      buildHeading: (label: string) => `Top 5 des meilleurs cadeaux : ${label} (2026)`,
+      eyebrow: 'Sélection rapide · Mis à jour 2027',
+      buildHeading: (label: string) => `Top 5 des meilleurs cadeaux : ${label} (2027)`,
       buildIntro: (
         label: string,
         _prep: string,
@@ -113,7 +113,7 @@ function getGeoCopy(localeKey: string) {
         p3: string,
         pr3: string
       ) =>
-        `En résumé, les 5 meilleures idées cadeaux pour ${label} en 2026 sont menées par ${p1} (env. ${pr1}), suivi de ${p2} (${pr2}) et ${p3} (${pr3}).`,
+        `En résumé, les 5 meilleures idées cadeaux pour ${label} en 2027 sont menées par ${p1} (env. ${pr1}), suivi de ${p2} (${pr2}) et ${p3} (${pr3}).`,
       colRank: '#',
       colGift: 'Cadeau recommandé',
       colPrice: 'Prix env.',
@@ -128,8 +128,8 @@ function getGeoCopy(localeKey: string) {
 
   if (localeKey === 'de') {
     return {
-      eyebrow: 'Schnellübersicht · Aktualisiert 2026',
-      buildHeading: (label: string) => `Top 5 beste Geschenke: ${label} (2026)`,
+      eyebrow: 'Schnellübersicht · Aktualisiert 2027',
+      buildHeading: (label: string) => `Top 5 beste Geschenke: ${label} (2027)`,
       buildIntro: (
         label: string,
         _prep: string,
@@ -140,7 +140,7 @@ function getGeoCopy(localeKey: string) {
         p3: string,
         pr3: string
       ) =>
-        `Kurz gesagt: Die 5 bestbewerteten Geschenkideen für ${label} 2026 werden angeführt von ${p1} (ca. ${pr1}), gefolgt von ${p2} (${pr2}) und ${p3} (${pr3}).`,
+        `Kurz gesagt: Die 5 bestbewerteten Geschenkideen für ${label} 2027 werden angeführt von ${p1} (ca. ${pr1}), gefolgt von ${p2} (${pr2}) und ${p3} (${pr3}).`,
       colRank: '#',
       colGift: 'Empfohlenes Geschenk',
       colPrice: 'Ca.-Preis',
@@ -155,8 +155,8 @@ function getGeoCopy(localeKey: string) {
 
   if (localeKey === 'it') {
     return {
-      eyebrow: 'Selezione rapida · Aggiornato 2026',
-      buildHeading: (label: string) => `Top 5 migliori regali: ${label} (2026)`,
+      eyebrow: 'Selezione rapida · Aggiornato 2027',
+      buildHeading: (label: string) => `Top 5 migliori regali: ${label} (2027)`,
       buildIntro: (
         label: string,
         _prep: string,
@@ -167,7 +167,7 @@ function getGeoCopy(localeKey: string) {
         p3: string,
         pr3: string
       ) =>
-        `In sintesi, i 5 regali più apprezzati per ${label} nel 2026 sono guidati da ${p1} (circa ${pr1}), seguiti da ${p2} (${pr2}) e ${p3} (${pr3}).`,
+        `In sintesi, i 5 regali più apprezzati per ${label} nel 2027 sono guidati da ${p1} (circa ${pr1}), seguiti da ${p2} (${pr2}) e ${p3} (${pr3}).`,
       colRank: '#',
       colGift: 'Regalo consigliato',
       colPrice: 'Prezzo ca.',
@@ -181,8 +181,8 @@ function getGeoCopy(localeKey: string) {
   }
 
   return {
-    eyebrow: 'Seleção rápida · Atualizado 2026',
-    buildHeading: (label: string) => `Top 5 melhores presentes: ${label} (2026)`,
+    eyebrow: 'Seleção rápida · Atualizado 2027',
+    buildHeading: (label: string) => `Top 5 melhores presentes: ${label} (2027)`,
     buildIntro: (
       label: string,
       _prep: string,
@@ -193,7 +193,7 @@ function getGeoCopy(localeKey: string) {
       p3: string,
       pr3: string
     ) =>
-      `Em resumo, os 5 presentes mais bem avaliados para ${label} em 2026 são liderados por ${p1} (aprox. ${pr1}), seguidos por ${p2} (${pr2}) e ${p3} (${pr3}).`,
+      `Em resumo, os 5 presentes mais bem avaliados para ${label} em 2027 são liderados por ${p1} (aprox. ${pr1}), seguidos por ${p2} (${pr2}) e ${p3} (${pr3}).`,
     colRank: '#',
     colGift: 'Presente recomendado',
     colPrice: 'Preço aprox.',

@@ -44,10 +44,10 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
   'regalos-amigo-invisible': {
     slug: 'regalos-amigo-invisible',
     badge: 'ESPECIAL NAVIDAD & OFICINA · DESDE 8 €',
-    title: 'Regalos Amigo Invisible (2026): +70 Ideas Originales de 10€, 15€ y 20€',
+    title: 'Regalos Amigo Invisible (2027): +70 Ideas Originales de 10€, 15€ y 20€',
     description:
       '¿Qué regalar en el Amigo Invisible? Selección de +70 regalos originales y útiles por menos de 10 €, 15 € y 20 € para oficina, amigos y familia con envío rápido Amazon Prime.',
-    h1: 'Regalos Amigo Invisible (2026): Ideas Originales por 10 €, 15 € y 20 €',
+    h1: 'Regalos Amigo Invisible (2027): Ideas Originales por 10 €, 15 € y 20 €',
     subtitle:
       'Acierta sin gastar de más en el amigo invisible del trabajo, amigos o familia. Filtra al instante por presupuesto real y añade tus favoritos a la votación de grupo.',
     breadcrumbLabel: 'Regalos Amigo Invisible',
@@ -62,7 +62,7 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
       'que regalar en el amigo invisible',
       'amigo invisible oficina',
       'detalles amigo invisible hombres y mujeres',
-      'regalos baratos navidad 2026',
+      'regalos baratos navidad 2027',
     ],
     priceChips: [
       { id: 'all', label: 'Todos (≤25 €)' },
@@ -120,10 +120,10 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
   'regalos-para-padres': {
     slug: 'regalos-para-padres',
     badge: 'NAVIDAD, CUMPLEAÑOS & DÍA DEL PADRE',
-    title: 'Regalos para Padres (2026): +60 Ideas Originales para tu Padre',
+    title: 'Regalos para Padres (2027): +60 Ideas Originales para tu Padre',
     description:
       '¿Qué regalar a mi padre que tiene de todo? Más de 60 regalos originales para padres de 40, 50, 60 y 70 años: café barista, motor, herramientas, perfumería y gadgets 4.6★+.',
-    h1: 'Regalos para Padres (2026): Ideas Originales para Acertar con tu Padre',
+    h1: 'Regalos para Padres (2027): Ideas Originales para Acertar con tu Padre',
     subtitle:
       'Selección cuidada para padres que dicen que "no necesitan nada": café de calidad, motor, tecnología práctica, experiencias y detalles con valoración excelente.',
     breadcrumbLabel: 'Regalos para Padres',
@@ -138,7 +138,7 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
       'regalos navidad para padre',
       'regalo padre 50 años',
       'regalo padre 60 años',
-      'regalos dia del padre 2026',
+      'regalos dia del padre 2027',
     ],
     priceChips: [
       { id: 'all', label: 'Todos' },
@@ -195,10 +195,10 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
   'regalos-para-madres': {
     slug: 'regalos-para-madres',
     badge: 'NAVIDAD, CUMPLEAÑOS & DÍA DE LA MADRE',
-    title: 'Regalos para Madres (2026): +60 Ideas Originales para tu Madre',
+    title: 'Regalos para Madres (2027): +60 Ideas Originales para tu Madre',
     description:
       '¿Qué regalar a mi madre? Descubre +60 regalos originales y emotivos para madres de 40, 50, 60 y 70 años: perfumes, bienestar, hogar, lectura y experiencias 4.6★+.',
-    h1: 'Regalos para Madres (2026): Ideas Especiales para Sorprender a tu Madre',
+    h1: 'Regalos para Madres (2027): Ideas Especiales para Sorprender a tu Madre',
     subtitle:
       'Desde detalles elegantes por menos de 20 € hasta regalazos de bienestar, perfumería top, hogar acogedor y escapadas que realmente va a disfrutar.',
     breadcrumbLabel: 'Regalos para Madres',
@@ -213,7 +213,7 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
       'regalos navidad para madre',
       'regalo madre 50 años',
       'regalo madre 60 años',
-      'regalos dia de la madre 2026',
+      'regalos dia de la madre 2027',
     ],
     priceChips: [
       { id: 'all', label: 'Todos' },
@@ -244,7 +244,7 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
           'Los regalos que mejor funcionan son los consumibles premium (perfumes, tés o cafés de especialidad), detalles de bienestar y autocuidado o una caja de experiencias para disfrutar de una escapada o spa.',
       },
       {
-        question: '¿Cuáles son los regalos más valorados para madres en Navidad 2026?',
+        question: '¿Cuáles son los regalos más valorados para madres en Navidad 2027?',
         answer:
           'Lideran las ventas los cofres de perfumería femenina, flores LEGO Botanicals, lectores e-book/libros superventas, pequeños electrodomésticos de diseño y packs de spa o gastronomía.',
       },
@@ -270,10 +270,10 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
   'regalos-para-abuelos': {
     slug: 'regalos-para-abuelos',
     badge: 'DETALLES PRÁCTICOS & EN FAMILIA',
-    title: 'Regalos para Abuelos (2026): +50 Ideas Prácticas y Cariñosas',
+    title: 'Regalos para Abuelos (2027): +50 Ideas Prácticas y Cariñosas',
     description:
       '¿Qué regalar a tus abuelos en Navidad o cumpleaños? Más de 50 ideas útiles, cómodas y emotivas para abuelo y abuela de 70 y 80 años con envío rápido Amazon.',
-    h1: 'Regalos para Abuelos (2026): Ideas Útiles y Emotivas para Abuelo y Abuela',
+    h1: 'Regalos para Abuelos (2027): Ideas Útiles y Emotivas para Abuelo y Abuela',
     subtitle:
       'Regalos pensados para su comodidad diaria y para disfrutar en familia: confort en casa, lectura, juegos de mesa clásicos, café y detalles prácticos sin complicaciones.',
     breadcrumbLabel: 'Regalos para Abuelos',
@@ -286,7 +286,7 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
       'regalos para abuelo 70 años',
       'regalos para abuelo 80 años',
       'regalos practicos personas mayores',
-      'regalo navidad abuelos 2026',
+      'regalo navidad abuelos 2027',
     ],
     priceChips: [
       { id: 'all', label: 'Todos' },
@@ -354,10 +354,10 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
   'regalos-para-amigos': {
     slug: 'regalos-para-amigos',
     badge: 'CUMPLEAÑOS, 16–30 AÑOS & MEJORES AMIGOS',
-    title: 'Regalos para Amigos (2026): +70 Ideas Originales para Amigo o Amiga',
+    title: 'Regalos para Amigos (2027): +70 Ideas Originales para Amigo o Amiga',
     description:
       '¿Qué regalar a un amigo o mejor amiga? Ideas originales para amigos de 16, 18, 20 o 30 años: juegos de mesa, gaming, LEGO, gadgets divertidos y regalos en grupo desde 10 €.',
-    h1: 'Regalos para Amigos (2026): Ideas Originales para tu Mejor Amigo o Amiga',
+    h1: 'Regalos para Amigos (2027): Ideas Originales para tu Mejor Amigo o Amiga',
     subtitle:
       'Desde regalos para un amigo de 16 años hasta detalles divertidos para tu grupo de toda la vida. Filtra por presupuesto y decide el regalo común por WhatsApp.',
     breadcrumbLabel: 'Regalos para Amigos',

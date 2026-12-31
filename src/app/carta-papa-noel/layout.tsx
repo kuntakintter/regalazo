@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 
 export const metadata: Metadata = {
-  title: 'Carta a Papá Noel Online Gratis (2026): Escribir e Imprimir',
+  title: 'Carta a Papá Noel Online Gratis (2027): Escribir e Imprimir',
   description: 'Escribe tu carta a Papá Noel online gratis sin registro. Elige juguetes ilustrados (+370 ideas LEGO, coches, juegos) e imprímela en 1 clic con Sello.',
   keywords: [
     'carta a papa noel',
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
     'carta para papa noel para rellenar',
     'carta papa noel para imprimir',
     'carta reyes magos y papa noel online',
-    'catalogo de juguetes navidad 2026',
-    'juguetes navidad 2026',
+    'catalogo de juguetes navidad 2027',
+    'juguetes navidad 2027',
     'coches electricos para niños',
     'minimotos infantiles 49cc',
     'patinetes electricos niños',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternatesForPath('/carta-papa-noel'),
   },
   openGraph: {
-    title: '🎅 Carta Oficial a Papá Noel 2026: Escribe, Rellena y Envía al Polo Norte',
+    title: '🎅 Carta Oficial a Papá Noel 2027: Escribe, Rellena y Envía al Polo Norte',
     description: 'Carta interactiva a Papá Noel con sobre de correo aéreo y catálogo de más de 370 juguetes: coches eléctricos, minimotos, LEGO, patinetes y videojuegos.',
     url: 'https://www.unbuenregalo.es/carta-papa-noel',
     siteName: 'Un Buen Regalo',
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '🎅 Carta Oficial a Papá Noel 2026 | Un Buen Regalo',
+    title: '🎅 Carta Oficial a Papá Noel 2027 | Un Buen Regalo',
     description: 'Escribe y envía tu carta mágica a Laponia con más de 370 juguetes y vehículos sobre ruedas.',
     images: ['https://www.unbuenregalo.es/og-cover.png'],
   },
@@ -97,7 +97,7 @@ export default function CartaPapaNoelLayout({
       },
       {
         '@type': 'Question',
-        name: '¿Qué tipo de juguetes incluye el catálogo de Navidad 2026?',
+        name: '¿Qué tipo de juguetes incluye el catálogo de Navidad 2027?',
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'El catálogo incluye más de 370 juguetes divididos en 11 categorías con 34 productos cada una: Sobre Ruedas & Motor (coches eléctricos Lamborghini y Mercedes con mando, minimotos de cross 49cc, pocket bikes de circuito, quads y patinetes eléctricos), Cascos & Seguridad (cascos de motocross homologados, petos, rodilleras y coderas), LEGO & Construcción, Coches & Pistas Hot Wheels y Scalextric, Muñecas & Peluches, Gaming & Robótica, Juegos de Mesa, Arte & Dibujo, Cuentos & Cómics, Deportes & Aire Libre y Bebés & Montessori.',
@@ -143,7 +143,7 @@ export default function CartaPapaNoelLayout({
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Carta a Papá Noel 2026',
+        name: 'Carta a Papá Noel 2027',
         item: 'https://www.unbuenregalo.es/carta-papa-noel',
       },
     ],

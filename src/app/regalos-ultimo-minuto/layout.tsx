@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { buildSocialMetadata } from '@/lib/ogMetadata';
 
 export const metadata: Metadata = buildSocialMetadata({
-  title: 'Suscripciones Gratis Amazon y Regalos Último Minuto (2026)',
+  title: 'Suscripciones Gratis Amazon y Regalos Último Minuto (2027)',
   socialTitle: '⚡ Suscripciones Gratis Amazon (30 Días) y Regalos de Último Minuto',
   description:
     'Activa Audible, Amazon Prime, Kindle y Music 30 días gratis sin permanencia + regalos de último minuto con entrega al instante o envío en 24 h.',

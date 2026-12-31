@@ -67,7 +67,7 @@ function appendCtrPriceSnippet(
 const STATIC_HUB_FALLBACK_IMAGES: Record<string, { url: string; alt: string }> = {
   'carta-papa-noel': {
     url: 'https://www.unbuenregalo.es/og-cover.png',
-    alt: 'Carta Oficial a Papá Noel 2026 - Un Buen Regalo',
+    alt: 'Carta Oficial a Papá Noel 2027 - Un Buen Regalo',
   },
   votar: {
     url: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1200&h=630&q=80',

@@ -4,7 +4,7 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import NoviaClient from './NoviaClient';
 
 export const metadata: Metadata = {
-  title: 'Qué Regalar a mi Novia (2026): +50 Ideas Originales',
+  title: 'Qué Regalar a mi Novia (2027): +50 Ideas Originales',
   description: '¿Qué regalar a tu novia? +50 regalos originales y románticos para cumpleaños, aniversario o Navidad desde 12€: perfumes, skincare e Instax.',
   keywords: [
     'un buen regalo para mi novia',
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     'ideas de regalos para novias',
     'regalos aniversario novia',
     'que regalarle a mi novia en su cumpleanos',
-    'regalo original novia 2026',
+    'regalo original novia 2027',
     'sorpresas para mi novia',
     'detalles romanticos para mi novia'
   ],
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternatesForPath('/que-regalar-a-mi-novia'),
   },
   openGraph: {
-    title: 'Un Buen Regalo para mi Novia: ¿Qué Regalar? 【2026】 Ideas de Regalos Originales',
+    title: 'Un Buen Regalo para mi Novia: ¿Qué Regalar? 【2027】 Ideas de Regalos Originales',
     description: 'Guía de regalos para novias: belleza de culto, perfumes virales, joyería fina, hogar acogedor y planes para dos con opiniones verificadas.',
     url: 'https://www.unbuenregalo.es/que-regalar-a-mi-novia',
     siteName: 'Un Buen Regalo',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Un Buen Regalo para mi Novia: ¿Qué Regalar? 【2026】',
+    title: 'Un Buen Regalo para mi Novia: ¿Qué Regalar? 【2027】',
     description: 'Ideas de regalos para tu novia en su cumpleaños, aniversario o San Valentín. Precios y opiniones reales en Amazon.',
     images: ['https://www.unbuenregalo.es/og-cover.png'],
   },

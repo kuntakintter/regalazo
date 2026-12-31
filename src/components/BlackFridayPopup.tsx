@@ -104,7 +104,7 @@ export default function BlackFridayPopup() {
             <span className="inline-flex items-center justify-center px-1 rounded bg-amber-400/20 text-amber-300 font-black">
               %
             </span>
-            <span>BLACK FRIDAY 2026 ACTIVO</span>
+            <span>BLACK FRIDAY 2027 ACTIVO</span>
           </span>
 
           <h2

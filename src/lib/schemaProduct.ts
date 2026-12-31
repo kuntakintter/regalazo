@@ -68,8 +68,8 @@ export function generateProductItemListSchema(
             itemCondition: itemConditionUrl,
             availability: 'https://schema.org/InStock',
             url: directUrl,
-            validFrom: '2026-01-01',
-            priceValidUntil: '2026-12-31',
+            validFrom: '2027-01-01',
+            priceValidUntil: '2027-12-31',
             hasMerchantReturnPolicy: {
               '@type': 'MerchantReturnPolicy',
               applicableCountry: countryCode,

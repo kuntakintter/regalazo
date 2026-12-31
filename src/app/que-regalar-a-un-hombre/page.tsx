@@ -4,7 +4,7 @@ import { getHreflangAlternatesForPath } from '@/lib/filterRoutes';
 import HombreClient from './HombreClient';
 
 export const metadata: Metadata = {
-  title: 'Regalos para Hombres (2026): +60 Ideas Originales desde 12€',
+  title: 'Regalos para Hombres (2027): +60 Ideas Originales desde 12€',
   description: '¿Qué regalar a un hombre en Navidad o cumpleaños? +60 regalos originales desde 12€: tecnología, perfumes, gadgets y motor valorados con 4.5★+.',
   keywords: [
     'regalos para hombres',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     'que regalar a un hombre que tiene de todo',
     'un buen regalo para un hombre',
     'regalo para hombre',
-    'regalo hombre original 2026',
+    'regalo hombre original 2027',
     'detalles para hombres'
   ],
   alternates: {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     languages: getHreflangAlternatesForPath('/que-regalar-a-un-hombre'),
   },
   openGraph: {
-    title: 'Regalos para Hombres 【2026】 ¿Qué Regalar a un Hombre? +60 Ideas Originales (Desde 12€)',
+    title: 'Regalos para Hombres 【2027】 ¿Qué Regalar a un Hombre? +60 Ideas Originales (Desde 12€)',
     description: 'Guía definitiva de regalos para hombres: gadgets virales, tecnología, motor, gaming y chollos desde 12€ con valoración 4.5★+ en Amazon.',
     url: 'https://www.unbuenregalo.es/que-regalar-a-un-hombre',
     siteName: 'Un Buen Regalo',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Regalos para Hombres 【2026】 ¿Qué Regalar a un Hombre? +60 Ideas Originales',
+    title: 'Regalos para Hombres 【2027】 ¿Qué Regalar a un Hombre? +60 Ideas Originales',
     description: 'Ideas de regalos originales para hombres: novio, padre, hermano o amigos desde 12€. Comparativa de precios y valoraciones Amazon.',
     images: ['https://www.unbuenregalo.es/og-cover.png'],
   },
