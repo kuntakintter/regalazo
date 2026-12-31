@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ChevronDown, FolderTree, Compass } from 'lucide-react';
 import { SEO_AGE_ROUTES, getSubcategorySlugMap } from '@/lib/seoRoutes';
 import { ALL_STATIC_HUB_SLUGS, SEO_FILTER_ROUTES } from '@/lib/filterRoutes';
-import { I18N_SEO_ROUTES } from '@/lib/i18nRoutes';
+import { I18N_SEO_ROUTES, INDEXABLE_LOCALE_SLUGS } from '@/lib/i18nRoutes';
 import { getHubStrings, getLocalizedAgeMeta } from '@/lib/i18nContent';
 import { useActiveLocale } from '@/hooks/useActiveLocale';
 
@@ -117,7 +117,7 @@ export default function FooterDirectory({ isDark = false }: { isDark?: boolean }
               {ui.directoryHubsTitle}
             </h3>
             <div className="flex flex-wrap gap-1.5">
-              {ALL_STATIC_HUB_SLUGS.map((hubSlug) => {
+              {ALL_STATIC_HUB_SLUGS.filter((s) => s !== 'carta-papa-noel').map((hubSlug) => {
                 const hub = getHubStrings(localeKey, hubSlug);
                 return (
                   <Link
@@ -175,7 +175,9 @@ export default function FooterDirectory({ isDark = false }: { isDark?: boolean }
               >
                 🇪🇸 Español (€ EUR)
               </Link>
-              {Object.values(I18N_SEO_ROUTES).map((route) => (
+              {Object.values(I18N_SEO_ROUTES)
+                .filter((route) => INDEXABLE_LOCALE_SLUGS.has(route.slug))
+                .map((route) => (
                 <Link
                   key={route.slug}
                   href={`/${route.slug}`}

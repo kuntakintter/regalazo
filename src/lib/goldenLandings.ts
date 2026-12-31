@@ -325,7 +325,6 @@ export const GOLDEN_LANDINGS: Record<GoldenLandingSlug, GoldenLandingConfig> = {
     relatedSlugs: [
       { href: '/regalos-para-padres', label: 'Regalos para Padres' },
       { href: '/regalos-para-madres', label: 'Regalos para Madres' },
-      { href: '/carta-papa-noel', label: 'Carta a Papá Noel' },
       { href: '/carta-reyes-magos', label: 'Carta a los Reyes Magos' },
     ],
     filterProducts: (all) =>
