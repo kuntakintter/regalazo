@@ -160,7 +160,7 @@ export default function HarryPotterView() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffd814] text-slate-950 font-black text-[11px] uppercase tracking-wider shadow-md">
                   <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>ESTRENO SERIE HBO · 25 DICIEMBRE 2027</span>
+                  <span>ESTRENO SERIE HBO · 25 DICIEMBRE 2026</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-amber-300/30 text-amber-100 font-bold text-[11px]">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />

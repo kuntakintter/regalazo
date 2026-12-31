@@ -189,7 +189,7 @@ function BlackFridayCountdown() {
     setMounted(true);
     const compute = () => {
       const now = new Date();
-      // Target Cyber Monday end (Nov 30, 2027 23:59:59) or next Black Friday if already past
+      // Target Cyber Monday end (Nov 30, 2026 23:59:59) or next Black Friday if already past
       let target = new Date('2026-11-27T23:59:59+01:00');
       if (now.getTime() > target.getTime()) {
         target = new Date('2026-11-30T23:59:59+01:00');
