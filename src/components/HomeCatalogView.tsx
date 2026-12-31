@@ -173,6 +173,25 @@ function getDailyHash(id: string, seed: number): number {
   return ((hash ^ (hash >>> 16)) >>> 0) / 4294967296;
 }
 
+const HERO_HARRY_POTTER_SLIDES = [
+  {
+    src: '/images/products/hp-lego-clase-herbologia-76445.webp',
+    alt: 'LEGO Harry Potter Clase de Herbología 76445',
+  },
+  {
+    src: '/images/products/hp-varita-deluxe-30cm.webp',
+    alt: 'Varita Oficial Harry Potter Deluxe',
+  },
+  {
+    src: '/images/products/hp-piedra-filosofal-minalima.webp',
+    alt: 'Harry Potter y la Piedra Filosofal Edición MinaLima',
+  },
+  {
+    src: '/images/products/hp-funko-pop-harry.webp',
+    alt: 'Funko Pop Harry Potter',
+  },
+] as const;
+
 const HERO_COMPETICION_SLIDES = [
   {
     src: 'https://m.media-amazon.com/images/I/71SJzfPx9FL._AC_UL320_.jpg',
@@ -1148,44 +1167,67 @@ export function HomeCatalogView({
               </div>
             </div>
 
-            {/* CARD 2 (MIDDLE 3 COLS): MUNDO DE LA COMPETICIÓN */}
-            <div className="lg:col-span-3 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#141418] via-[#2b0b12] to-[#5c0d17] text-white shadow-md ring-1 ring-red-500/35 p-5 flex flex-col justify-between min-h-[210px] sm:min-h-[248px] group">
-              <div className="relative z-10">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#dc2626] text-white font-black text-[10px] uppercase tracking-wider mb-3">
-                  F1 · MOTOGP · SIMRACING
-                </span>
-                <h2 className="text-xl sm:text-[22px] font-black tracking-tight leading-[1.15] text-white mb-1.5">
-                  {isEs ? (
-                    <>
-                      Mundo de la{' '}
-                      <span className="block text-[#fde047]">Competición</span>
-                    </>
-                  ) : (
-                    'Motorsport Hub'
-                  )}
-                </h2>
-                <p className="text-xs text-slate-200/90 leading-snug mb-3">
-                  {isEs
-                    ? '+315 regalos de Ferrari, Alonso, Márquez 93 y Scalextric.'
-                    : 'F1, MotoGP, Ferrari & SimRacing official gifts.'}
-                </p>
-              </div>
+            {/* CARD 2 (MIDDLE 3 COLS): ESPECIAL HARRY POTTER (ES) / MOTORSPORT HUB (EN) */}
+            {isEs ? (
+              <div className="lg:col-span-3 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#150e29] via-[#2b174f] to-[#4c1d1d] text-white shadow-md ring-1 ring-amber-400/40 p-5 flex flex-col justify-between min-h-[210px] sm:min-h-[248px] group">
+                <div className="relative z-10">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#ffd814] text-slate-950 font-black text-[10px] uppercase tracking-wider mb-3">
+                    ⚡ SERIE HBO · EP 3 EL 4 ENE
+                  </span>
+                  <h2 className="text-xl sm:text-[22px] font-black tracking-tight leading-[1.15] text-white mb-1.5">
+                    Especial{' '}
+                    <span className="block text-[#ffd814]">Harry Potter</span>
+                  </h2>
+                  <p className="text-xs text-slate-200/90 leading-snug mb-3">
+                    Cómo ver la serie en España + regalos de LEGO, varitas y libros.
+                  </p>
+                </div>
 
-              <div className="relative z-10 flex items-end justify-between gap-2 mt-auto">
-                <Link
-                  href={localePath('/competicion')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-black text-xs shadow-sm transition-colors cursor-pointer shrink-0"
-                >
-                  <span>{isEs ? 'Explorar' : 'Explore'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-                <HeroMiniCarousel
-                  slides={HERO_COMPETICION_SLIDES}
-                  intervalMs={3200}
-                  activeDotClass="bg-[#fde047]"
-                />
+                <div className="relative z-10 flex items-end justify-between gap-2 mt-auto">
+                  <Link
+                    href="/harrypotter"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-black text-xs shadow-sm transition-colors cursor-pointer shrink-0"
+                  >
+                    <span>Explorar</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                  <HeroMiniCarousel
+                    slides={HERO_HARRY_POTTER_SLIDES}
+                    intervalMs={3200}
+                    activeDotClass="bg-[#ffd814]"
+                  />
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="lg:col-span-3 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#141418] via-[#2b0b12] to-[#5c0d17] text-white shadow-md ring-1 ring-red-500/35 p-5 flex flex-col justify-between min-h-[210px] sm:min-h-[248px] group">
+                <div className="relative z-10">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#dc2626] text-white font-black text-[10px] uppercase tracking-wider mb-3">
+                    F1 · MOTOGP · SIMRACING
+                  </span>
+                  <h2 className="text-xl sm:text-[22px] font-black tracking-tight leading-[1.15] text-white mb-1.5">
+                    Motorsport Hub
+                  </h2>
+                  <p className="text-xs text-slate-200/90 leading-snug mb-3">
+                    F1, MotoGP, Ferrari &amp; SimRacing official gifts.
+                  </p>
+                </div>
+
+                <div className="relative z-10 flex items-end justify-between gap-2 mt-auto">
+                  <Link
+                    href={localePath('/competicion')}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-black text-xs shadow-sm transition-colors cursor-pointer shrink-0"
+                  >
+                    <span>Explore</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                  <HeroMiniCarousel
+                    slides={HERO_COMPETICION_SLIDES}
+                    intervalMs={3200}
+                    activeDotClass="bg-[#fde047]"
+                  />
+                </div>
+              </div>
+            )}
 
             {/* CARD 3 (RIGHT 3 COLS): REACONDICIONADOS HASTA -50% */}
             <div className="lg:col-span-3 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#064e3b] via-[#043f30] to-[#022c22] text-white shadow-md ring-1 ring-emerald-400/35 p-5 flex flex-col justify-between min-h-[210px] sm:min-h-[248px] group">
