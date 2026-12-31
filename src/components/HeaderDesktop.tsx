@@ -545,15 +545,7 @@ export default function HeaderDesktop({
               ⚡ Harry Potter
             </Link>
 
-            {/* 7. CARTA PAPÁ NOEL */}
-            <Link
-              href={localePath('/carta-papa-noel')}
-              className="px-3 py-1.5 rounded-md text-[13px] font-semibold text-amber-300 hover:bg-white/10 hover:text-amber-200 transition-colors whitespace-nowrap shrink-0"
-            >
-              {ui.navLetter}
-            </Link>
-
-            {/* 8. CARTA REYES MAGOS */}
+            {/* 7. CARTA REYES MAGOS (Carta Papá Noel hidden until next Christmas season) */}
             {(localeKey === 'es' || localeKey === 'es-us') && (
               <Link
                 href="/carta-reyes-magos"

@@ -518,18 +518,18 @@ function CartaContent({ variant = 'santa' }: { variant?: 'santa' | 'reyes' }) {
           <div className="pt-2 flex justify-center min-h-[64px]">
             <ChristmasCountdown target={isReyes ? 'reyes' : 'santa'} />
           </div>
-          <div className="pt-1 print:hidden">
-            <Link
-              href={localePath(isReyes ? '/carta-papa-noel' : '/carta-reyes-magos')}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-200 hover:text-white underline underline-offset-4 transition-colors"
-            >
-              <span>
-                {isReyes
-                  ? '🎅 ¿Buscas la Carta a Papá Noel? Escríbela gratis aquí →'
-                  : '👑 ¿También escribís la Carta a los Reyes Magos? Hazla gratis aquí →'}
-              </span>
-            </Link>
-          </div>
+          {!isReyes && (
+            <div className="pt-1 print:hidden">
+              <Link
+                href="/carta-reyes-magos"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-200 hover:text-white underline underline-offset-4 transition-colors"
+              >
+                <span>
+                  👑 ¿También escribís la Carta a los Reyes Magos? Hazla gratis aquí →
+                </span>
+              </Link>
+            </div>
+          )}
         </header>
 
         {/* ACCESSIBLE INLINE VALIDATION ALERT */}

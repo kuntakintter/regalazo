@@ -93,12 +93,12 @@ export default function AgeStageInterlinking({
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </Link>
           <Link
-            href={lPath('/carta-papa-noel')}
+            href="/carta-reyes-magos"
             className="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-slate-950 flex items-center justify-between gap-2 transition-all group"
           >
             <span className="flex items-center gap-2 text-xs font-black truncate">
-              <span>🎅</span>
-              <span className="truncate">Carta Oficial a Papá Noel</span>
+              <span>👑</span>
+              <span className="truncate">Carta a los Reyes Magos</span>
             </span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </Link>
@@ -227,12 +227,12 @@ export default function AgeStageInterlinking({
           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </Link>
         <Link
-          href={lPath('/carta-papa-noel')}
+          href="/carta-reyes-magos"
           className="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-slate-950 flex items-center justify-between gap-2 transition-all group"
         >
           <span className="flex items-center gap-2 text-xs font-black truncate">
-            <span>🎅</span>
-            <span className="truncate">Carta Oficial a Papá Noel</span>
+            <span>👑</span>
+            <span className="truncate">Carta a los Reyes Magos</span>
           </span>
           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </Link>

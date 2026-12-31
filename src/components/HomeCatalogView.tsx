@@ -1074,10 +1074,10 @@ export function HomeCatalogView({
               </div>
               <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
                 <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#fde047] text-slate-950 font-black text-[10px] uppercase tracking-wider shadow-xs">
-                  {isEs ? 'ESPECIAL NAVIDAD 2026 · GRATIS' : ui.badgeUpdated2026}
+                  {isEs ? 'ESPECIAL REYES MAGOS 2027 · GRATIS' : ui.badgeUpdated2026}
                 </span>
                 <div className="hidden sm:block scale-90 origin-right">
-                  <ChristmasCountdown />
+                  <ChristmasCountdown target={isEs ? 'reyes' : 'santa'} />
                 </div>
               </div>
 
@@ -1086,8 +1086,8 @@ export function HomeCatalogView({
                   <h2 className="text-2xl sm:text-[27px] font-black tracking-tight leading-[1.12] text-white mb-2">
                     {isEs ? (
                       <>
-                        Cartas Mágicas a{' '}
-                        <span className="block text-[#ffd814]">Papá Noel y Reyes Magos</span>
+                        Carta Mágica a los{' '}
+                        <span className="block text-[#ffd814]">Reyes Magos</span>
                       </>
                     ) : (
                       santaHub.breadcrumbLabel
@@ -1099,19 +1099,20 @@ export function HomeCatalogView({
                       : santaHub.subtitle}
                   </p>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link
-                      href={localePath('/carta-papa-noel')}
-                      className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] text-slate-950 font-black text-xs sm:text-[13px] shadow-sm transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <span>{isEs ? '🎅 Carta Papá Noel' : ui.navLetter}</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </Link>
-                    {isEs && (
+                    {isEs ? (
                       <Link
                         href="/carta-reyes-magos"
-                        className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-[#162149] hover:bg-[#1e2d63] text-amber-200 font-black text-xs sm:text-[13px] border border-amber-300/60 shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] text-slate-950 font-black text-xs sm:text-[13px] shadow-sm transition-colors cursor-pointer whitespace-nowrap"
                       >
                         <span>👑 Carta Reyes Magos</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <Link
+                        href={localePath('/votar')}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] text-slate-950 font-black text-xs sm:text-[13px] shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        <span>{votingHub.breadcrumbLabel}</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
                     )}
@@ -1126,11 +1127,11 @@ export function HomeCatalogView({
                   }
                 >
                   <Image
-                    src={isEs ? '/images/cast-papa-noel-reyes.webp' : '/images/cast-papa-noel-rodolfo.webp'}
+                    src={isEs ? '/images/cast-reyes-magos.png' : '/images/cast-reyes-magos.png'}
                     alt={
                       isEs
-                        ? 'Papá Noel, Rodolfo y los Reyes Magos Melchor, Gaspar y Baltasar'
-                        : 'Santa Claus and Rudolph'
+                        ? 'Los Reyes Magos Melchor, Gaspar y Baltasar'
+                        : 'The Three Wise Men'
                     }
                     fill
                     sizes={
@@ -1759,10 +1760,6 @@ export function HomeCatalogView({
                     {votingHub.breadcrumbLabel}
                   </Link>
                   {' · '}
-                  <Link href={localePath('/carta-papa-noel')} className="text-indigo-700 font-bold hover:underline">
-                    {santaHub.breadcrumbLabel}
-                  </Link>
-                  {' · '}
                   <Link href={localePath('/regalos-gta-6')} className="text-indigo-700 font-bold hover:underline">
                     {gtaHub.breadcrumbLabel}
                   </Link>
@@ -1794,10 +1791,6 @@ export function HomeCatalogView({
                     votación de regalos en grupo por WhatsApp
                   </Link>{' '}
                   o escribir la{' '}
-                  <Link href={localePath('/carta-papa-noel')} className="text-indigo-700 font-bold hover:underline">
-                    Carta a Papá Noel online
-                  </Link>{' '}
-                  y la{' '}
                   <Link href="/carta-reyes-magos" className="text-indigo-700 font-bold hover:underline">
                     Carta a los Reyes Magos gratis
                   </Link>

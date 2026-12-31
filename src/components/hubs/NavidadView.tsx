@@ -415,10 +415,10 @@ export default function NavidadView({
               </div>
             </div>
             <Link
-              href={localePath('/carta-papa-noel')}
+              href={localeKey === 'es' || localeKey === 'es-us' ? '/carta-reyes-magos' : localePath('/carta-papa-noel')}
               className="shrink-0 px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all hover:scale-105 flex items-center gap-2 whitespace-nowrap"
             >
-              <span>{niche.extraBannerCta || ui.navLetter}</span>
+              <span>{localeKey === 'es' || localeKey === 'es-us' ? '👑 Carta Reyes Magos' : (niche.extraBannerCta || ui.navLetter)}</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>

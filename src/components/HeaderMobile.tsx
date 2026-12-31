@@ -508,32 +508,15 @@ export default function HeaderMobile({
           </Link>
         </div>
 
-        {/* Accesos directos de Navidad en móvil: Carta Papá Noel y Carta Reyes Magos */}
-        {(localeKey === 'es' || localeKey === 'es-us') ? (
-          <div className="mb-2 grid grid-cols-2 gap-2">
-            <Link
-              href={localePath('/carta-papa-noel')}
-              className="w-full h-8.5 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-red-950/90 hover:bg-red-900 text-amber-200 text-[11px] font-black shadow-sm border border-amber-400/50 active:scale-98 transition-colors"
-            >
-              <span className="text-xs leading-none" aria-hidden="true">🎅</span>
-              <span className="tracking-tight truncate">Carta Papá Noel</span>
-            </Link>
+        {/* Acceso directo de Reyes en móvil (Carta Papá Noel oculta hasta la próxima Navidad) */}
+        {(localeKey === 'es' || localeKey === 'es-us') && (
+          <div className="mb-2">
             <Link
               href="/carta-reyes-magos"
               className="w-full h-8.5 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-indigo-950/95 hover:bg-indigo-900 text-amber-200 text-[11px] font-black shadow-sm border border-amber-400/60 active:scale-98 transition-colors"
             >
               <span className="text-xs leading-none" aria-hidden="true">👑</span>
               <span className="tracking-tight truncate">Carta Reyes Magos</span>
-            </Link>
-          </div>
-        ) : (
-          <div className="mb-2">
-            <Link
-              href={localePath('/carta-papa-noel')}
-              className="w-full h-8.5 flex items-center justify-center gap-1.5 px-2 rounded-xl bg-red-950/90 hover:bg-red-900 text-amber-200 text-[11px] font-black shadow-sm border border-amber-400/50 active:scale-98 transition-colors"
-            >
-              <span className="text-xs leading-none" aria-hidden="true">🎅</span>
-              <span className="tracking-tight truncate">{ui.navLetter}</span>
             </Link>
           </div>
         )}
