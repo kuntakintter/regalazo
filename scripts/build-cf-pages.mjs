@@ -86,17 +86,12 @@ const redirects = [
   '/regalos-harry-potter /harrypotter 301',
   '/harry-potter /harrypotter 301',
   '/en/regalos-ultimo-minuto /regalos-ultimo-minuto 301',
-  '/hi/toddlers-1-to-3-years/gifts-for-teachers /hi 301',
-  '/ro/cadouri-pentru-copii-de-5-ani/costume-and-petreceri /ro 301',
-  '/fr/cadeaux-pour-enfants-de-7-ans/sur-roues-voitures-quads-and-trottinettes /fr/enfants-7-a-9-ans 301',
-  '/es-us/regalos-para-ninos-de-15-anos/perfumeria-colonias-y-fragancias /regalos-para-ninos-de-15-anos 301',
   '/es-us / 301',
   '/es-us/ / 301',
   '/es-us/* /:splat 301',
-  '/en-gb/gifts-for-10-year-old-kids/hoodies-tracksuits-and-sportswear /en-gb/gifts-for-10-year-old-kids 301',
-  '/de/geschenke-fuer-12-jaehrige-kinder/trainingsanzuege-and-sport /de/geschenke-fuer-12-jaehrige-kinder 301',
-  '/de/geschenke-fuer-12-jaehrige-kinder/auf-raedern-elektroautos-quads-and-roller /de/geschenke-fuer-12-jaehrige-kinder 301',
-  '/de/geschenke-fuer-12-jaehrige-kinder/buecher-comics-and-manga /de/geschenke-fuer-12-jaehrige-kinder 301',
+  '/en-gb /en 301',
+  '/en-gb/ /en 301',
+  '/en-gb/* /en/:splat 301',
   '/__next._tree.txt /4af0ebafeccf6a3aa51203d44de90ad6.txt 200',
   '/*/__next._tree.txt /4af0ebafeccf6a3aa51203d44de90ad6.txt 200',
   '/*/*/__next._tree.txt /4af0ebafeccf6a3aa51203d44de90ad6.txt 200',
@@ -147,7 +142,7 @@ function pruneTxtAndRscDirs(dir) {
 }
 pruneTxtAndRscDirs('out');
 // Remove shadowed legacy alternate HTML so Cloudflare Pages executes our 301 redirects instead of serving 200 OK
-for (const shadowed of ['out/en/votar', 'out/en/votar.html', 'out/es-us', 'out/es-us.html']) {
+for (const shadowed of ['out/en/votar', 'out/en/votar.html', 'out/es-us', 'out/es-us.html', 'out/en-gb', 'out/en-gb.html']) {
   if (fs.existsSync(shadowed)) {
     fs.rmSync(shadowed, { recursive: true, force: true });
   }
@@ -156,47 +151,8 @@ console.log(
   `🧹 Pruned ${prunedCount} internal RSC .txt files and ${prunedDirs} RSC/empty directories (preserves clean *.html files without trailing-slash 308 redirects).`
 );
 
-// 6. Append 301 redirects for legacy English age-stage slugs under localized Latin-script prefixes
-// (nl, pl, sv, no, da, fi, tr, ro, cs, hu) to resolve all legacy 404 & alternate-canonical URLs in GSC.
-const enEdadesSitemapPath = path.join('out', 'sitemaps', 'sitemap-en-edades.xml');
-if (fs.existsSync(enEdadesSitemapPath)) {
-  const xml = fs.readFileSync(enEdadesSitemapPath, 'utf8');
-  const targetLangs = new Set(['nl', 'pl', 'sv', 'no', 'da', 'fi', 'tr', 'ro', 'cs', 'hu']);
-  const enStages = new Set([
-    'babies-0-to-12-months',
-    'toddlers-1-to-3-years',
-    'kids-4-to-6-years',
-    'kids-7-to-9-years',
-    'tweens-10-to-12-years',
-    'teens-13-to-15-years',
-    'youth-16-to-18-years',
-    'adults-over-18-years',
-    'gender-reveal-party-gifts',
-  ]);
-  const dynRules = new Set();
-  const statRules = new Set();
-  const blocks = xml.match(/<url>[\s\S]*?<\/url>/g) || [];
-  for (const b of blocks) {
-    const m = b.match(/<loc>https:\/\/www\.unbuenregalo\.es\/en\/([^/<]+)(?:\/[^<]+)?<\/loc>/);
-    if (!m || !enStages.has(m[1])) continue;
-    const enSlug = m[1];
-    const altRe = /href="https:\/\/www\.unbuenregalo\.es\/([^/"<]+)\/([^/"<]+)(?:\/[^"<]+)?"/g;
-    let am;
-    while ((am = altRe.exec(b)) !== null) {
-      const lang = am[1];
-      const locSlug = am[2];
-      if (targetLangs.has(lang) && locSlug !== enSlug) {
-        dynRules.add(`/${lang}/${enSlug}/* /${lang}/${locSlug}/:splat 301`);
-        statRules.add(`/${lang}/${enSlug} /${lang}/${locSlug} 301`);
-      }
-    }
-  }
-  const extraRedirects = [...statRules, ...dynRules].join('\n') + '\n';
-  fs.appendFileSync(path.join('out', '_redirects'), extraRedirects, 'utf8');
-  console.log(
-    `🔀 Added ${statRules.size} static + ${dynRules.size} dynamic legacy age-stage 301 rules to out/_redirects.`
-  );
-}
+// 6. Legacy retired locales (de, fr, it, pt, ru, nl, pl, zh, ja, ar, uk, sv, no, da, fi, el, tr, ro, bg, cs, hu, ko, hi)
+// now return HTTP 410 Gone at the edge via functions/_middleware.js instead of chaining 301 redirects to dead URLs.
 
 // 7. Notify IndexNow (Bing, Yandex, DuckDuckGo, Seznam & ChatGPT Search index)
 try {
@@ -252,7 +208,7 @@ try {
       'https://www.unbuenregalo.es/jovenes-16-a-18-anos',
       'https://www.unbuenregalo.es/adultos-mas-de-18-anos',
       'https://www.unbuenregalo.es/en',
-      'https://www.unbuenregalo.es/en-gb/letter-to-santa',
+      'https://www.unbuenregalo.es/en/letter-to-santa',
       'https://www.unbuenregalo.es/llms.txt',
       'https://www.unbuenregalo.es/llms-full.txt',
       'https://www.unbuenregalo.es/sitemap.xml',

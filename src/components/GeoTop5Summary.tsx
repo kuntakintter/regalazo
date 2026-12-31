@@ -35,14 +35,23 @@ function getGeoCopy(localeKey: string) {
         label: string,
         prep: string,
         p1: string,
-        pr1: string,
+        _pr1: string,
         p2: string,
-        pr2: string,
-        p3: string,
-        pr3: string
+        _pr2: string,
+        p3: string
       ) => {
         const target = prep ? `${prep} ${label}` : label;
-        return `En resumen, los 5 regalos mejor valorados ${target} en 2026 están liderados por ${p1} (aprox. ${pr1}), seguido de ${p2} (${pr2}) y ${p3} (${pr3}), seleccionados por relación calidad-precio y valoraciones reales.`;
+        const seed = [...label].reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % 4;
+        if (seed === 0) {
+          return `Nuestra selección destacada ${target} reúne opciones con valoraciones contrastadas y utilidad real, entre las que sobresalen ${p1}, ${p2} y ${p3}.`;
+        }
+        if (seed === 1) {
+          return `Si buscas acertar ${target} sin caer en tópicos, estas propuestas combinan buena acogida entre compradores y disponibilidad en Amazon: ${p1}, ${p2} y ${p3}.`;
+        }
+        if (seed === 2) {
+          return `Comparamos las alternativas más prácticas ${target} priorizando calidad, opiniones verificadas y facilidad de uso, encabezadas por ${p1}, ${p2} y ${p3}.`;
+        }
+        return `Selección rápida ${target} pensada para decidir en minutos entre regalos con buena puntuación, incluyendo ${p1}, ${p2} y ${p3}.`;
       },
       colRank: '#',
       colGift: 'Regalo recomendado',
@@ -64,13 +73,20 @@ function getGeoCopy(localeKey: string) {
         label: string,
         _prep: string,
         p1: string,
-        pr1: string,
+        _pr1: string,
         p2: string,
-        pr2: string,
-        p3: string,
-        pr3: string
-      ) =>
-        `In short, the 5 highest-rated gift ideas for ${label} in 2026 are led by ${p1} (approx. ${pr1}), followed by ${p2} (${pr2}) and ${p3} (${pr3}), chosen for verified buyer ratings and value for money.`,
+        _pr2: string,
+        p3: string
+      ) => {
+        const seed = [...label].reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % 3;
+        if (seed === 0) {
+          return `Our curated picks for ${label} highlight practical options with strong buyer ratings, including ${p1}, ${p2}, and ${p3}.`;
+        }
+        if (seed === 1) {
+          return `Comparing standout gift choices for ${label} across real reviews and everyday usefulness: ${p1}, ${p2}, and ${p3}.`;
+        }
+        return `A quick shortlist for ${label} to help you pick confidently without endless scrolling, led by ${p1}, ${p2}, and ${p3}.`;
+      },
       colRank: '#',
       colGift: 'Recommended Gift',
       colPrice: 'Approx. Price',

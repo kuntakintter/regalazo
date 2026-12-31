@@ -321,6 +321,11 @@ export default function PersonaHubView({
   const [selectedPrice, setSelectedPrice] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>('featured');
   const [searchQuery, setSearchQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState<number>(24);
+
+  React.useEffect(() => {
+    setVisibleCount(24);
+  }, [selectedCategory, selectedPrice, sortBy, searchQuery]);
 
   const labels = getHubLabels(localeKey, activeCurrency);
   const personaLabels: PersonaHubCopy = labels[personaKey];
@@ -376,7 +381,7 @@ export default function PersonaHubView({
 
   const itemListSchema = useMemo(
     () =>
-      generateProductItemListSchema(sortedProducts, hubMeta.h1, {
+      generateProductItemListSchema(sortedProducts.slice(0, 24), hubMeta.h1, {
         currency: activeCurrency,
         countryCode,
         region: amazonRegion,
@@ -648,18 +653,38 @@ export default function PersonaHubView({
           </div>
         </div>
 
-        {/* PRODUCTS GRID */}
+        {/* PRODUCTS GRID (SSR-capped at 24 cards for lean HTML, fast mobile LCP, and clean crawl profile) */}
         {sortedProducts.length > 0 ? (
-          <section className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5 lg:gap-3 mb-12">
-            {sortedProducts.map((product, idx) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                currentTheme="classic"
-                rankBadge={sortBy === 'featured' ? (idx === 0 ? 1 : idx === 1 ? 2 : idx === 2 ? 3 : undefined) : undefined}
-              />
-            ))}
-          </section>
+          <>
+            <section className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5 lg:gap-3 mb-6">
+              {sortedProducts.slice(0, visibleCount).map((product, idx) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  currentTheme="classic"
+                  rankBadge={sortBy === 'featured' ? (idx === 0 ? 1 : idx === 1 ? 2 : idx === 2 ? 3 : undefined) : undefined}
+                />
+              ))}
+            </section>
+            {sortedProducts.length > visibleCount && (
+              <div className="flex flex-col items-center gap-2 mb-12">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 24)}
+                  className="px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-black shadow-sm transition-colors cursor-pointer"
+                >
+                  {localeKey === 'es' || localeKey === 'es-us'
+                    ? `Ver más regalos (${sortedProducts.length - visibleCount} restantes)`
+                    : `Show more gifts (${sortedProducts.length - visibleCount} more)`}
+                </button>
+                <p className="text-[11px] text-slate-600">
+                  {localeKey === 'es' || localeKey === 'es-us'
+                    ? `Mostrando ${Math.min(visibleCount, sortedProducts.length)} de ${sortedProducts.length} ideas seleccionadas`
+                    : `Showing ${Math.min(visibleCount, sortedProducts.length)} of ${sortedProducts.length} curated ideas`}
+                </p>
+              </div>
+            )}
+          </>
         ) : (
           <div className="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 mb-12">
             <p className="text-slate-700 text-sm font-semibold mb-2">{labels.common.noLocalTitle}</p>
@@ -712,6 +737,26 @@ export default function PersonaHubView({
               </div>
             ))}
           </div>
+
+          {(localeKey === 'es' || localeKey === 'es-us') && (
+            <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-700">
+              <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-1">
+                <p className="font-black text-emerald-900">Cuándo es un acierto seguro</p>
+                <p className="leading-relaxed">
+                  Prioriza regalos que resuelvan un uso diario o un hobby real que ya practica. Filtra por presupuesto arriba y comprueba siempre la disponibilidad y el precio final en Amazon antes de comprar.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1">
+                <p className="font-black text-amber-950">Qué conviene evitar</p>
+                <p className="leading-relaxed">
+                  Evita tallas cerradas, gadgets que dependan de un ecosistema que no usa o detalles genéricos de compromiso. Si dudas entre 2 o 3 opciones, créales una votación rápida por WhatsApp con el botón del corazón.
+                </p>
+              </div>
+              <p className="sm:col-span-2 text-[11px] text-slate-500">
+                Selección revisada por el equipo editorial de Un Buen Regalo · Precios sincronizados en vivo desde Amazon España.
+              </p>
+            </div>
+          )}
         </section>
 
         {/* FAQ SECTION */}

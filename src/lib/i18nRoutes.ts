@@ -899,7 +899,7 @@ export const I18N_SEO_ROUTES: Record<string, I18nRouteConfig> = {
   },
 };
 
-export const INDEXABLE_LOCALE_SLUGS = new Set(['en', 'en-gb']);
+export const INDEXABLE_LOCALE_SLUGS = new Set(['en']);
 
 export function isIndexableLocale(localeKey: string): boolean {
   return localeKey === 'es' || INDEXABLE_LOCALE_SLUGS.has(localeKey);

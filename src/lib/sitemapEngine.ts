@@ -47,12 +47,11 @@ export interface SitemapLocaleDescriptor {
   hreflang: string;
 }
 
-// Concentrate 100% of Googlebot crawl budget & domain authority on Spain (es) + English (en/en-gb).
-// Eliminates /es-us cannibalization against Spain EUR pages and stops 24 auto-translated languages
-// from diluting site-wide Helpful Content quality. All languages remain usable via the switcher.
+// Concentrate 100% of Googlebot crawl budget & domain authority on Spain (es) + English (en).
+// Eliminates duplicate /en-gb/ URLs (301-redirected to /en) and /es-us cannibalization against Spain EUR pages,
+// and stops 23 retired auto-translated languages (410 Gone via functions/_middleware.js) from diluting site quality.
 const CORE_SITEMAP_LOCALE_SLUGS = new Set([
   'en',
-  'en-gb',
 ]);
 
 export const ALL_SITEMAP_LOCALES: SitemapLocaleDescriptor[] = [

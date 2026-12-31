@@ -201,7 +201,10 @@ export default function LanguageSelector({ dark = false }: { dark?: boolean }) {
   const activeLangObj = LANGUAGES.find((l) => l.localeKey === localeKey) || LANGUAGES[0];
   const activeCodeBadge = activeLangObj.code.split('-')[0].toUpperCase();
 
+  // Only show live active editions (ES + EN) so users never hit 410 retired locales or duplicate /en-gb redirects
+  const ACTIVE_SELECTOR_LOCALES = new Set<LocaleKey>(['es', 'en']);
   const filteredLanguages = LANGUAGES.filter((l) => {
+    if (!ACTIVE_SELECTOR_LOCALES.has(l.localeKey)) return false;
     const q = searchFilter.toLowerCase().trim();
     if (!q) return true;
     return (

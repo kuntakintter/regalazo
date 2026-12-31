@@ -59,8 +59,13 @@ export default function CompeticionView({
   const [selectedBrand, setSelectedBrand] = useState<string>('all');
   const [selectedPrice, setSelectedPrice] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>('featured');
+  const [visibleCount, setVisibleCount] = useState<number>(24);
   const [liveAmazonProducts, setLiveAmazonProducts] = useState<LiveSearchResult[]>([]);
   const [isLoadingLive, setIsLoadingLive] = useState(false);
+
+  React.useEffect(() => {
+    setVisibleCount(24);
+  }, [selectedCategory, selectedBrand, selectedPrice, sortBy]);
 
   const isEs = localeKey === 'es' || localeKey === 'es-us';
 
@@ -243,7 +248,7 @@ export default function CompeticionView({
   const productListSchema = useMemo(
     () =>
       generateProductItemListSchema(
-        displayProducts,
+        displayProducts.slice(0, 24),
         '🏁 Regalos Top de Competición y Carreras',
         { currency: 'EUR' }
       ),
@@ -511,7 +516,7 @@ export default function CompeticionView({
           {sortedDisplayProducts.length > 0 ? (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-                {sortedDisplayProducts.map((product) => (
+                {sortedDisplayProducts.slice(0, visibleCount).map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
 
@@ -525,6 +530,21 @@ export default function CompeticionView({
                   />
                 ))}
               </div>
+
+              {sortedDisplayProducts.length > visibleCount && (
+                <div className="mt-8 flex flex-col items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 24)}
+                    className="px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+                  >
+                    Cargar más productos del catálogo ({sortedDisplayProducts.length - visibleCount} restantes)
+                  </button>
+                  <p className="text-[11px] text-slate-400">
+                    Mostrando {Math.min(visibleCount, sortedDisplayProducts.length)} de {sortedDisplayProducts.length} regalos seleccionados
+                  </p>
+                </div>
+              )}
 
               {/* BOTÓN PROMINENTE DE VER MÁS REGALOS DE COMPETICIÓN */}
               <div className="mt-10 mb-8 flex flex-col items-center justify-center gap-3">

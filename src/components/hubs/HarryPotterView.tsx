@@ -38,9 +38,9 @@ const PRICE_FILTERS = [
 
 const HARRY_POTTER_FAQS = [
   {
-    question: '¿Cuándo se estrena la serie de Harry Potter de HBO en España y dónde se puede ver?',
+    question: '¿Cuándo sale el episodio 3 de la serie de Harry Potter de HBO en España y dónde verla?',
     answer:
-      'La primera temporada de la serie de Harry Potter (basada en La Piedra Filosofal) se estrena el 25 de diciembre de 2026 con doble episodio en España en HBO Max, y continúa con un episodio semanal cada lunes hasta el 8 de febrero de 2027. En España puedes contratar Max directamente desde la app de Amazon Prime Video a través de Prime Video Channels (requiere tener Amazon Prime activo; el canal Max se paga aparte).',
+      'Los episodios 1 y 2 ya están disponibles en España en HBO Max desde el 25 de diciembre de 2026 (9:00 h). El episodio 3 se estrena el lunes 4 de enero de 2027 a las 2:00 h de la madrugada en España, y continúa con un capítulo nuevo cada lunes (Ep 4: 11 ene · Ep 5: 18 ene · Ep 6: 25 ene · Ep 7: 1 feb · Ep 8 final de temporada: 8 feb). Puedes contratar Max desde la app de Amazon Prime Video a través de Prime Video Channels (cuota aparte).',
   },
   {
     question: '¿Cómo escuchar los 7 audiolibros de Harry Potter en español gratis?',
@@ -50,12 +50,12 @@ const HARRY_POTTER_FAQS = [
   {
     question: '¿Cuáles son los mejores regalos de Harry Potter por menos de 20 € para Amigo Invisible?',
     answer:
-      'Entre los regalos oficiales más valorados por debajo de 20 € destacan UNO Harry Potter (9,98 €, más de 33.000 reseñas), la Varita Oficial Deluxe de 30 cm (14,99 €), el Funko Pop! de Harry Potter (15,95 €), la taza grande de Hogwarts (14,23 €), el Marco Espejo de Oesed (19,99 €) y El Libro de Hechizos con varita luminosa UV (19,90 €).',
+      'Entre las opciones oficiales más populares por debajo de 20 € destacan UNO Harry Potter, la Varita Oficial Deluxe de 30 cm, el Funko Pop! de Harry Potter, la taza grande de Hogwarts, el Marco Espejo de Oesed y El Libro de Hechizos con varita luminosa UV. Revisa arriba el precio actualizado en vivo de cada ficha en Amazon.',
   },
   {
     question: '¿Qué set de LEGO Harry Potter o regalo grande acierta seguro en Reyes 2027?',
     answer:
-      'Para un regalo principal de Reyes, los más buscados y mejor valorados son el LEGO Castillo de Hogwarts: Clase de Herbología 76445 (48,90 €), el Autobús Noctámbulo 76446 (41,99 €), el Ford Anglia Volador de 868 piezas 76470 (68,99 €), la edición ilustrada interactiva MinaLima de La Piedra Filosofal (37,95 €) y el videojuego Hogwarts Legacy para PS5 (39,95 €).',
+      'Para un regalo principal de Reyes, los favoritos de los fans son el LEGO Castillo de Hogwarts: Clase de Herbología (76445), el Autobús Noctámbulo (76446), el Ford Anglia Volador (76470), la edición ilustrada interactiva MinaLima de La Piedra Filosofal y Hogwarts Legacy para PS5.',
   },
 ];
 
@@ -513,7 +513,7 @@ export default function HarryPotterView() {
                   <span>2. Añade el canal Max en Prime Video</span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  La serie se estrena el <strong>25 de diciembre a las 09:00 h</strong> (episodios 1 y 2) y cada lunes hasta el 8 de febrero en HBO Max. Desde <strong>Prime Video Channels</strong> puedes suscribirte a Max (cuota aparte) y unificar todo en la misma app.
+                  <strong>Episodios 1 y 2 ya disponibles</strong> en HBO Max España. El <strong>episodio 3 llega el lunes 4 de enero de 2027 (2:00 h)</strong> y continúa cada lunes hasta el final (Ep 8, 8 de febrero). Desde <strong>Prime Video Channels</strong> puedes añadir Max (cuota aparte) y unificar todo en la misma app.
                 </p>
               </div>
               <a

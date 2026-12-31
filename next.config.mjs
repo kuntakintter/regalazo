@@ -174,6 +174,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/en-gb',
+        destination: '/en',
+        permanent: true,
+      },
+      {
+        source: '/en-gb/:path*',
+        destination: '/en/:path*',
+        permanent: true,
+      },
+      {
         source: '/en/regalos-ultimo-minuto',
         destination: '/regalos-ultimo-minuto',
         permanent: true,
